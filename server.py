@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -248,7 +248,11 @@ app.mount("/assets", StaticFiles(directory=WEB), name="assets")
 
 @app.get("/{path:path}")
 def spa(path: str):
-    return FileResponse(WEB / "index.html")
+    # Version-stamp asset URLs so every deploy is fetched fresh, whatever a browser has cached.
+    v = int(max((WEB / f).stat().st_mtime for f in ("app.js", "styles.css")))
+    html = (WEB / "index.html").read_text()
+    html = html.replace('assets/app.js"', f'assets/app.js?v={v}"').replace('assets/styles.css"', f'assets/styles.css?v={v}"')
+    return HTMLResponse(html)
 
 
 if __name__ == "__main__":
