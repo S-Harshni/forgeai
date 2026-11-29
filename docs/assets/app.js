@@ -108,12 +108,33 @@ function renderHome(main) {
   const cases = done.reduce((a, r) => a + (r.total || 0), 0);
   const gaps = done.length;
   main.innerHTML = `
-    <section class="hero">${constellation()}
-      <svg class="mark" viewBox="0 0 32 32"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2558f0"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
-        <rect width="32" height="32" rx="9" fill="url(#hg)" stroke="none"/><path d="M10 23V9h12M10 16h9" stroke="#fff" stroke-width="3"/></svg>
-      <h1>Brief. Build. Prove.</h1>
-      <p class="lead">Turn one paragraph and a folder of documents into a working assistant — tested on an exam it writes itself, repaired where it fails, and shipped with an honest score.</p>
-      <div class="cta"><a class="btn" href="#/new">Build an agent</a>${done[0] ? `<a class="btn ghost" href="#/run/${done[0].name}">See a finished run</a>` : ""}</div>
+    <section class="hero2">${constellation()}
+      <div class="hero2-copy">
+        <div class="eyebrow">The agent that builds agents</div>
+        <h1>Brief. Build. Prove.</h1>
+        <p class="lead">One paragraph and a folder of documents in. A working assistant out — tested on an exam it writes itself, repaired where it fails, shipped with an honest score.</p>
+        <div class="cta">
+          <a class="btn" href="#samples" id="cta-sample">Build a sample agent live</a>
+          <a class="btn ghost" href="#/new">Use your own documents</a>
+        </div>
+        <div class="proof">
+          <span><b>${done.length}</b> agents shipped</span><span><b>${cases}</b> self-written exam questions</span><span><b>${pct(avg)}</b> average score</span>
+        </div>
+      </div>
+      <div class="agent-console" id="console-card">
+        <div class="console-head"><span class="console-dot"></span>Talk to an agent ForgeAI built<span class="muted" id="console-meta"></span></div>
+        <div class="pills" id="console-pills"></div>
+        <div class="console-body" id="console-body"></div>
+        <div class="chips" id="console-chips"></div>
+        <form class="console-input" id="console-form"><input id="console-q" autocomplete="off" placeholder="Ask anything about this agent’s documents…">
+          <button class="btn" type="submit" id="console-send">Ask</button></form>
+      </div>
+    </section>
+    <section class="samples" id="samples">
+      <div class="eyebrow">No documents handy?</div>
+      <h1 style="font-size:30px;margin-bottom:6px">Watch the factory build one — one click, no uploads</h1>
+      <p class="muted" style="margin:0 0 20px;font-size:16px">Pick a brief. ForgeAI interviews itself, checks the documents, writes the agent and its exam, and grades it — live, in about five minutes.</p>
+      <div class="grid g3" id="sample-cards"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
     </section>
     <section class="band">
       <div><div class="v">${done.length}</div><div class="k">Agents built and tested</div></div>
@@ -143,6 +164,102 @@ function renderHome(main) {
           .map(([i, t, d]) => `<div class="card feature"><div class="ic">${icon(i)}</div><h2>${t}</h2><p>${d}</p></div>`).join("")}
       </div>
     </div>`;
+  $("#cta-sample").addEventListener("click", (e) => { e.preventDefault(); $("#samples").scrollIntoView({ behavior: "smooth" }); });
+  initConsole(done);
+  initSamples();
+}
+
+/* ---------------------------------------------------- hero agent console */
+const LIVE_URL = "https://forgeai-frk3.onrender.com";
+const PREFERRED = ["ship_spares", "hr_policy", "selftest_it_helpdesk"];
+async function initConsole(done) {
+  const rank = (n) => { const i = PREFERRED.indexOf(n); return i < 0 ? 99 : i; };
+  const agents = [...done].sort((a, b) => rank(a.name) - rank(b.name));
+  if (!agents.length) { $("#console-card").innerHTML = `<p class="muted" style="padding:20px">No agents built yet.</p>`; return; }
+  const cs = (state.console ||= { agent: agents[0].name, msgs: {} });
+  const pills = $("#console-pills");
+  pills.innerHTML = agents.map((r) => `<button type="button" data-a="${r.name}" class="${r.name === cs.agent ? "on" : ""}">${esc(pretty(r.name))}<span>${pct(r.score)}</span></button>`).join("");
+  pills.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; cs.agent = b.dataset.a; initConsole(done); };
+  let run;
+  try { run = await getRun(cs.agent); } catch { return; }
+  const meta = agents.find((a) => a.name === cs.agent);
+  $("#console-meta").innerHTML = ` · ${esc(meta.tools.length ? meta.tools.map((t) => TOOL_LABEL[t] || t).join(", ") : "documents only")} · <a href="#/run/${cs.agent}">full report →</a>`;
+  const ts = run.transcripts || [];
+  // Show range: one answer that uses a tool, one plain grounded answer, one question it must refuse.
+  const ok = ts.filter((t) => t.verdict?.passed);
+  const withTool = ok.filter((t) => !t.refused && (t.tool_calls || []).some((c) => !String(c.result).startsWith("REJECTED")));
+  const plain = ok.filter((t) => !t.refused && !withTool.includes(t));
+  const refusal = ok.filter((t) => t.refused && !/cake/i.test(t.question));
+  const pick = [...withTool.slice(0, 1), ...plain.slice(0, withTool.length ? 1 : 2), ...refusal.slice(0, 1), ...plain.slice(2)].slice(0, 3);
+  $("#console-chips").innerHTML = pick.map((t) => `<button type="button" data-q="${esc(t.question)}">${esc(t.question)}</button>`).join("");
+  $("#console-chips").onclick = (e) => { const b = e.target.closest("button"); if (b) askConsole(b.dataset.q); };
+  $("#console-form").onsubmit = (e) => { e.preventDefault(); askConsole($("#console-q").value); };
+  paintConsole();
+}
+function paintConsole() {
+  const cs = state.console, body = $("#console-body");
+  if (!body) return;
+  const msgs = cs.msgs[cs.agent] || [];
+  body.innerHTML = msgs.length ? msgs.map((m) => m.role === "user" ? `<div class="cmsg user">${esc(m.text)}</div>` :
+    m.pending ? `<div class="cmsg bot"><div class="typing"><span></span><span></span><span></span></div></div>` :
+    m.error ? `<div class="cmsg bot err">${esc(m.error)}</div>` :
+    `<div class="cmsg bot"><div class="ans" data-full="${esc(m.r.answer)}">${m.shown ? esc(m.r.answer) : ""}</div>
+      <div class="cmeta">${m.r.refused ? `<span class="chip neutral">Declined — not in the documents</span>` : ""}
+        ${(m.r.sources || []).map((s) => `<span class="src" title="${esc(s.text)}">${esc(s.id)}</span>`).join("")}
+        ${(m.r.tool_calls || []).filter((t) => !String(t.result).startsWith("REJECTED")).map((t) => `<span class="chip info">${esc(TOOL_LABEL[t.tool] || t.tool)}: ${esc(String(t.result).replace(/^Today is /, "").slice(0, 60))}</span>`).join("")}
+        <span class="muted mono lat">${m.r.replay ? "recorded answer" : (m.r.latency_ms / 1000).toFixed(1) + "s"}</span></div></div>`).join("")
+    : `<div class="console-empty">Pick a question below — or type your own. Answers come only from this agent’s documents, with sources.</div>`;
+  body.scrollTop = body.scrollHeight;
+  const last = msgs[msgs.length - 1];
+  if (last && last.r && !last.shown) typeOut(body.querySelector(".cmsg.bot:last-child .ans"), last);
+}
+function typeOut(el, m) {
+  const full = m.r.answer; let i = 0;
+  m.shown = true;
+  const tick = () => { if (!el.isConnected) return; i = Math.min(full.length, i + 3); el.textContent = full.slice(0, i); if (i < full.length) setTimeout(tick, 12); else el.parentElement.querySelector(".cmeta").classList.add("in"); };
+  el.parentElement.querySelector(".cmeta").classList.remove("in");
+  tick();
+}
+async function askConsole(q) {
+  q = (q || "").trim(); if (!q) return;
+  const cs = state.console, agent = cs.agent;
+  const msgs = (cs.msgs[agent] ||= []);
+  msgs.push({ role: "user", text: q }, { role: "bot", pending: true });
+  $("#console-q").value = ""; $("#console-send").disabled = true; paintConsole();
+  try {
+    const r = await api(`/api/runs/${agent}/chat`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) });
+    msgs[msgs.length - 1] = { role: "bot", r };
+  } catch (e) { msgs[msgs.length - 1] = { role: "bot", error: e.message }; }
+  if ($("#console-send")) $("#console-send").disabled = false;
+  if (cs.agent === agent) paintConsole();
+}
+
+/* ------------------------------------------------- one-click sample builds */
+async function initSamples() {
+  let list;
+  try { list = STATIC ? await getJSON("data/samples.json") : await api("/api/samples"); } catch { list = []; }
+  const box = $("#sample-cards"); if (!box) return;
+  box.innerHTML = list.map((s) => `
+    <div class="card sample">
+      <div class="muted" style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">${esc(s.tagline)}</div>
+      <h2 style="margin:6px 0 10px;font-size:21px">${esc(s.title)}</h2>
+      <p class="brief-mini">“${esc(s.brief)}”</p>
+      <div class="docs">${s.docs.map((d) => `<span class="chip outline">${esc(d)}</span>`).join("")}</div>
+      ${STATIC ? `<a class="btn" href="${LIVE_URL}/#samples" target="_blank" rel="noopener">Build it on the live app ↗</a>`
+        : `<button class="btn" data-s="${s.id}">Build it live</button>`}
+      <div class="hint" data-msg="${s.id}"></div>
+    </div>`).join("");
+  box.onclick = async (e) => {
+    const b = e.target.closest("button[data-s]"); if (!b) return;
+    b.disabled = true; b.textContent = "Starting…";
+    try {
+      const r = await api("/api/forge/sample", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sample: b.dataset.s, max_iters: 1 }) });
+      location.hash = `#/build/${r.name}`;
+    } catch (err) {
+      b.disabled = false; b.textContent = "Build it live";
+      box.querySelector(`[data-msg="${b.dataset.s}"]`).textContent = err.message;
+    }
+  };
 }
 
 /* ------------------------------------------------------------- run page */

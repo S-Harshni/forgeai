@@ -129,7 +129,7 @@ def chat(name: str, body: Ask):
 @app.post("/api/forge")
 async def forge(brief: str = Form(...), name: str = Form(...), max_iters: int = Form(3),
                 files: list[UploadFile] = File(...)):
-    if any(j["proc"].poll() is None for j in _jobs.values()):
+    if _busy():
         raise HTTPException(429, "Another agent is being built right now - please try again in a few minutes.")
     if len(files) > MAX_FILES:
         raise HTTPException(400, f"Upload at most {MAX_FILES} documents.")
@@ -152,11 +152,56 @@ async def forge(brief: str = Form(...), name: str = Form(...), max_iters: int = 
         n += 1
     if not n:
         raise HTTPException(400, "upload at least one document")
+    return _launch(brief, docs, name, max_iters)
+
+
+def _busy() -> bool:
+    return any(j["proc"].poll() is None for j in _jobs.values())
+
+
+def _launch(brief: str, docs: Path, name: str, max_iters: int) -> dict:
     cmd = [sys.executable, str(ROOT / "forge.py"), "--brief", brief, "--docs", str(docs),
            "--out", str(RUNS / name), "--auto", "--max-iters", str(max(0, min(3, max_iters)))]
     proc = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
     _jobs[name] = {"proc": proc, "started": time.time()}
     return {"name": name}
+
+
+# One-click sample builds: visitors without their own documents can still watch the factory work.
+SAMPLES = {
+    "hr": {"title": "HR policy assistant", "dir": "demos/hr_policy", "tagline": "3 policy PDFs · flags a payroll gap"},
+    "procurement": {"title": "Ship-spares procurement", "dir": "demos/ship_spares",
+                    "tagline": "CSV catalogue + supplier PDFs · picks lookup, calculator, date"},
+    "it": {"title": "IT helpdesk", "dir": "demos/_holdout_it", "tagline": "Word + text files · a brief it never saw while being built"},
+}
+
+
+@app.get("/api/samples")
+def samples():
+    out = []
+    for key, s in SAMPLES.items():
+        d = ROOT / s["dir"]
+        out.append({"id": key, "title": s["title"], "tagline": s["tagline"],
+                    "brief": (d / "brief.txt").read_text().strip(),
+                    "docs": sorted(p.name for p in (d / "docs").iterdir() if p.is_file() and not p.name.startswith("."))})
+    return out
+
+
+class SampleReq(BaseModel):
+    sample: str
+    max_iters: int = 1
+
+
+@app.post("/api/forge/sample")
+def forge_sample(body: SampleReq):
+    s = SAMPLES.get(body.sample)
+    if not s:
+        raise HTTPException(404, "unknown sample")
+    if _busy():
+        raise HTTPException(429, "Another agent is being built right now - please try again in a few minutes.")
+    name = f"{body.sample}_live_{int(time.time()) % 100000}"
+    d = ROOT / s["dir"]
+    return _launch((d / "brief.txt").read_text().strip(), d / "docs", name, body.max_iters)
 
 
 @app.get("/api/jobs/{name}")

@@ -30,6 +30,7 @@ def main():
     (OUT / "index.html").write_text(html)
     (OUT / ".nojekyll").write_text("")
 
+    (OUT / "data" / "samples.json").write_text(json.dumps(server.samples()))
     runs = [r for r in server.list_runs() if r["complete"]]
     for r in runs:
         r["running"] = False
