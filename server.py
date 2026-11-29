@@ -71,6 +71,8 @@ def list_runs():
             "passed": final and final["passed"], "total": final and final["total"],
             "baseline": its[0]["summary"]["overall"] if its else None,
             "complete": (d / "report.md").exists(),
+            "gaps": (_read_json(d / "requirements.json", {}) or {}).get("unsupported_topics", []),
+            "cases": len((_read_json(d / "evals.json", {}) or {}).get("cases", [])),
             "running": d.name in _jobs and _jobs[d.name]["proc"].poll() is None,
             "mtime": (d / "run.log").stat().st_mtime if (d / "run.log").exists() else 0,
         })
@@ -249,9 +251,9 @@ app.mount("/assets", StaticFiles(directory=WEB), name="assets")
 @app.get("/{path:path}")
 def spa(path: str):
     # Version-stamp asset URLs so every deploy is fetched fresh, whatever a browser has cached.
-    v = int(max((WEB / f).stat().st_mtime for f in ("app.js", "styles.css")))
+    v = int(max(p.stat().st_mtime for p in [WEB / "styles.css", *WEB.glob("js/**/*.js")]))
     html = (WEB / "index.html").read_text()
-    html = html.replace('assets/app.js"', f'assets/app.js?v={v}"').replace('assets/styles.css"', f'assets/styles.css?v={v}"')
+    html = html.replace('assets/js/main.js"', f'assets/js/main.js?v={v}"').replace('assets/styles.css"', f'assets/styles.css?v={v}"')
     return HTMLResponse(html)
 
 

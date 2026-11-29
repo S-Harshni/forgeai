@@ -26,7 +26,7 @@ def main():
     shutil.copytree(ROOT / "web", OUT / "assets")
     (OUT / "assets" / "index.html").unlink()
     html = (ROOT / "web" / "index.html").read_text()
-    html = html.replace('<script src="assets/app.js">', '<script>window.FORGE_STATIC = true;</script>\n<script src="assets/app.js">')
+    html = html.replace('<script type="module" src="assets/js/main.js">', '<script>window.FORGE_STATIC = true;</script>\n<script type="module" src="assets/js/main.js">')
     (OUT / "index.html").write_text(html)
     (OUT / ".nojekyll").write_text("")
 

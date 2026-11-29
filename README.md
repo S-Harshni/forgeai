@@ -56,7 +56,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | **Try it** | Chat with the produced agent. Answers show clickable citations (with the cited text), the tool-call trace, and abstentions. |
 | **Report** | The full `report.md`. |
 
-The frontend is plain HTML, CSS and JS in `web/` with no build step. The API is in `server.py`.
+The frontend is plain HTML, CSS and native ES modules in `web/` (`web/js/core.js`, a shared conversation component, an SVG chart and one module per page), with no build step. The API is in `server.py`.
 
 To refresh the hosted demo after new runs, run `.venv/bin/python export_static.py` and commit `docs/`. GitHub Pages serves `main:/docs`.
 
@@ -186,7 +186,7 @@ The 7B model gained one case for 2–2.7× the latency, so the default stays 3B:
 ## Repository layout
 ```
 forge.py            factory CLI          chat.py         generic chat runner (CLI)
-server.py           web API + app        web/            frontend (no build step)
+server.py           web API + app        web/            frontend: index.html, styles.css, js/ modules (no build step)
 forgeai/llm.py      Ollama client, JSON validation/retry, budget
 forgeai/ingest.py   pdf/txt/md/csv/docx/json loading + chunking
 forgeai/retrieval.py BM25 + optional embeddings, absolute relevance score
