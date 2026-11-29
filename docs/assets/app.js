@@ -70,6 +70,7 @@ async function route() {
   renderRail();
   const main = $("#main");
   if (page === "new") return renderNew(main);
+  if (page === "review") return renderReview(main);
   if (page === "build") return renderBuild(main, name);
   if (page === "run" && name) {
     main.innerHTML = `<div class="skeleton"></div>`;
@@ -117,6 +118,7 @@ function renderHome(main) {
           <a class="btn" href="#samples" id="cta-sample">Build a sample agent live</a>
           <a class="btn ghost" href="#/new">Use your own documents</a>
         </div>
+        <a class="review-link" href="#/review"><span>Reviewing the OceanAI assignment?</span> See each requirement and its evidence →</a>
         <div class="proof">
           <span><b>${done.length}</b> agents shipped</span><span><b>${cases}</b> self-written exam questions</span><span><b>${pct(avg)}</b> average score</span>
         </div>
@@ -167,6 +169,85 @@ function renderHome(main) {
   $("#cta-sample").addEventListener("click", (e) => { e.preventDefault(); $("#samples").scrollIntoView({ behavior: "smooth" }); });
   initConsole(done);
   initSamples();
+}
+
+/* ------------------------------------------------------ reviewer guide */
+const GH = "https://github.com/S-Harshni/forgeai/blob/main/";
+const GHT = "https://github.com/S-Harshni/forgeai/tree/main/";
+async function renderReview(main) {
+  main.innerHTML = `<div class="skeleton"></div>`;
+  const names = ["hr_policy", "ship_spares", "selftest_it_helpdesk"].filter((n) => state.runs.some((r) => r.name === n && r.complete));
+  const runs = {};
+  await Promise.all(names.map(async (n) => { try { runs[n] = await getRun(n); } catch {} }));
+  const hr = runs.hr_policy, sp = runs.ship_spares;
+  const fin = (r) => r && finalOf(r);
+  const gaps = (r) => (r?.requirements?.unsupported_topics || []).join(", ") || "none";
+  const nq = (r) => (r?.requirements?.clarifications || []).length;
+  const its = (r) => Math.max(0, (r?.iterations || []).length - 1);
+  const reverted = (r) => (r?.iterations || []).filter((i) => i.kept === false).length;
+  const ev = (label, href, ext) => `<a class="ev ${ext ? "ext" : ""}" href="${href}" ${ext ? 'target="_blank" rel="noopener"' : ""}>${label}${ext ? " ↗" : ""}</a>`;
+  const core = [
+    ["Intake interviewer", "Reads the brief and inspects the folder, asks ≤ 5 clarifying questions (CLI dialogue, or auto-answered with every assumption logged), writes scope, audience, tone, must-answer and must-refuse topics.",
+      `HR run asked ${nq(hr)} questions; ship run asked ${nq(sp)}.`,
+      [ev("Assumptions on the HR overview", "#/run/hr_policy"), ev("requirements.json", GH + "runs/hr_policy/requirements.json", 1), ev("intake.py", GH + "forgeai/intake.py", 1), ev("intake prompts", GHT + "prompts", 1)]],
+    ["Groundability guard", "Every requested topic is checked against the documents: retrieval relevance, a verified quote from a second model, and a check that the topic's words exist in the corpus at all. Gaps move to must-refuse before any agent is generated.",
+      `Flagged — HR: ${gaps(hr)} · Ship: ${gaps(sp)}.`,
+      [ev("HR gap", "#/run/hr_policy"), ev("Ship gap", "#/run/ship_spares"), ev("guard code", GH + "forgeai/intake.py", 1)]],
+    ["Agent generator", "Declarative agent definition: sectioned system prompt, chunking and retrieval parameters, an output contract, and tools from a 4-tool registry gated by evidence in the brief.",
+      `HR got no tools; ship got CSV lookup, calculator and date — and no weather.`,
+      [ev("Ship agent definition", "#/run/ship_spares/agent"), ev("Tool decisions", "#/run/ship_spares"), ev("agent.json", GH + "runs/ship_spares/agent.json", 1), ev("tools.py", GH + "forgeai/tools.py", 1)]],
+    ["Eval generator", "Generated from the documents — answerable (with source + key facts), multi-document, ambiguous and out-of-scope. Distrusted: facts must be in the source, a second model must reproduce them, ambiguous and mislabeled cases are thrown out.",
+      `${hr?.evals.length ?? "?"} cases (HR) and ${sp?.evals.length ?? "?"} (ship), none hand-written.`,
+      [ev("Explore the HR exam", "#/run/hr_policy/evals"), ev("evals.json", GH + "runs/hr_policy/evals.json", 1), ev("generation prompts", GHT + "prompts", 1)]],
+    ["Judge", "Deterministic checks first (exact numbers, citations, invented-figure detection, refusal). The LLM judge is a different model family, rules on one fact at a time (no position or verbosity effects), and is calibrated on known answers.",
+      `Judge agreement on known-answer checks — HR ${pct(hr?.calibration?.agreement)}, ship ${pct(sp?.calibration?.agreement)}.`,
+      [ev("Open a judged case", "#/run/ship_spares/evals"), ev("judge.py", GH + "forgeai/judge.py", 1), ev("calibration", GH + "runs/ship_spares/judge_calibration.json", 1)]],
+    ["Critic–optimizer loop", "Each failure is classified (retrieval miss / prompt defect / hallucination / wrong refusal), one targeted patch is applied, the exam re-runs; ≤ 3 iterations. Only dev cases drive decisions; patches that don’t help are reverted.",
+      `Ship: ${its(sp)} patches tried, ${reverted(sp)} reverted · IT self-test: ${its(runs.selftest_it_helpdesk)} tried.`,
+      [ev("Repair log + chart", "#/run/selftest_it_helpdesk/optimizer"), ev("iterations.json", GH + "runs/ship_spares/iterations.json", 1), ev("optimizer.py", GH + "forgeai/optimizer.py", 1)]],
+    ["Honest reporting", "Agent definition, per-iteration scorecard, and a report stating what still fails and why — including flags on failures that look like eval defects, and a warning when a perfect score is weak evidence.",
+      `Final: HR ${pct(fin(hr)?.overall)} (held-out ${pct(fin(hr)?.holdout)}), ship ${pct(fin(sp)?.overall)} (held-out ${pct(fin(sp)?.holdout)}).`,
+      [ev("HR report", "#/run/hr_policy/report"), ev("scorecard.md", GH + "runs/hr_policy/scorecard.md", 1), ev("report.md", GH + "runs/ship_spares/report.md", 1)]],
+    ["Runnable product", "A generic runner loads any produced definition: a CLI (chat.py) and this web app — try any agent right now.",
+      "Live chat with citations and tool traces, here and on the home page.",
+      [ev("Chat with the ship agent", "#/run/ship_spares/chat"), ev("chat.py", GH + "chat.py", 1), ev("runtime.py", GH + "forgeai/runtime.py", 1)]],
+    ["Two full demonstrations", "Two deliberately different domains run end to end with every artifact committed — plus a third brief written after the factory was frozen.",
+      "HR (3 PDFs) · Ship spares (CSV + 2 PDFs + Markdown) · IT self-test (DOCX + TXT).",
+      [ev("HR run", "#/run/hr_policy"), ev("Ship run", "#/run/ship_spares"), ev("all artifacts", GHT + "runs", 1), ev("synthesis prompts", GH + "demos/SYNTHESIS_PROMPTS.md", 1)]],
+  ];
+  const stretch = [
+    ["UI and hosting", "done", "This web app, hosted free on Render (live models via Groq), plus a static backup on GitHub Pages.", [ev("Build page", "#/new"), ev("render.yaml", GH + "render.yaml", 1)]],
+    ["Human checkpoint", "done", "Without --auto the requester answers the questions, then approves or edits requirements.json before generation continues.", [ev("human_checkpoint()", GH + "forgeai/intake.py", 1)]],
+    ["Budget enforcement", "done", "Token budget (FORGE_TOKEN_BUDGET), time budget (--time-budget), and early stop after two patches that don’t pay for themselves.", [ev("optimizer.py", GH + "forgeai/optimizer.py", 1)]],
+    ["Regression mode", "partial", "--reuse-evals re-runs the old exam against a regenerated agent and writes regression.md. Implemented; no committed demo run.", [ev("forge.py", GH + "forge.py", 1)]],
+    ["Prompt tournament", "no", "Not attempted.", []],
+    ["Factory vs human baseline", "no", "Not attempted.", []],
+  ];
+  const doneStretch = stretch.filter((x) => x[1] === "done").length;
+  main.innerHTML = `
+    <div class="review">
+      <div class="eyebrow">Reviewer guide · OceanAI Jr. GenAI Engineer assignment</div>
+      <h1>Every requirement, and where to see it</h1>
+      <p class="lead" style="font-size:18px;max-width:780px">Each item below links straight to the evidence — in this app or the exact file on GitHub. Numbers are read live from the committed runs. Gaps are stated, not hidden.</p>
+      <div class="rv-summary">
+        <div class="rv-ring" style="--p:${9 / 9}"><b>9/9</b><span>core</span></div>
+        <div class="rv-ring alt" style="--p:${doneStretch / stretch.length}"><b>${doneStretch}/${stretch.length}</b><span>stretch done</span></div>
+        <div class="rv-cta"><div style="font-weight:800;font-size:18px">Review day: bring an unseen brief</div>
+          <div class="muted" style="margin:4px 0 12px">Upload any brief and documents — it runs unattended and hands back an agent and its report.</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#/new">Run an unseen brief</a><a class="btn ghost" href="#samples" onclick="location.hash='#/';setTimeout(()=>document.getElementById('samples')?.scrollIntoView({behavior:'smooth'}),400);return false">Or a one-click sample</a></div>
+          <div class="mono muted" style="font-size:12px;margin-top:10px">CLI: python forge.py --brief brief.txt --docs ./folder --out runs/review --auto</div></div>
+      </div>
+      <h3 style="margin-top:34px">Core requirements</h3>
+      <div class="rv-list">${core.map(([t, how, proof, evs], i) => `
+        <div class="rv-item"><div class="rv-n">${i + 1}</div>
+          <div class="rv-body"><div class="rv-top"><h2>${t}</h2><span class="chip pass">Done</span></div>
+            <p>${how}</p><div class="rv-proof">${esc(proof)}</div><div class="rv-ev">${evs.join("")}</div></div></div>`).join("")}</div>
+      <h3 style="margin-top:34px">Stretch goals</h3>
+      <div class="grid g3">${stretch.map(([t, st, how, evs]) => `
+        <div class="card rv-stretch ${st}"><div class="rv-top"><h2 style="font-size:17px">${t}</h2>
+          <span class="chip ${st === "done" ? "pass" : st === "partial" ? "partial" : "neutral"}">${st === "done" ? "Done" : st === "partial" ? "Implemented, not demoed" : "Not attempted"}</span></div>
+          <p>${how}</p><div class="rv-ev">${evs.join("")}</div></div>`).join("")}</div>
+    </div>`;
 }
 
 /* ---------------------------------------------------- hero agent console */
