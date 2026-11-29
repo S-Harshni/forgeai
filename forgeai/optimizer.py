@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 from .llm import USAGE, BudgetExceeded, json_call, render
 from .models import AgentDefinition, EvalCase
 from .runtime import Agent
+from .progress import NullProgress
 from .judge import Verdict, judge_case, summarize
 
 
@@ -35,10 +36,12 @@ class Fix:
 PRIORITY = ["hallucination", "retrieval_miss", "wrong_refusal", "prompt_defect"]
 
 
-def run_evals(defn: AgentDefinition, cases: list[EvalCase], docs, log=print) -> tuple[list[Verdict], list[dict]]:
+def run_evals(defn: AgentDefinition, cases: list[EvalCase], docs, log=print, on_case=None) -> tuple[list[Verdict], list[dict]]:
     agent = Agent(defn, docs)
     verdicts, transcripts = [], []
-    for c in cases:
+    for i, c in enumerate(cases, 1):
+        if on_case:
+            on_case(i, len(cases))
         resp = agent.ask(c.question)
         v = judge_case(c, resp, defn.output_contract.citations_required)
         verdicts.append(v)
@@ -133,15 +136,46 @@ def _apply(defn: AgentDefinition, category: str, failing: list[Verdict], cases: 
     return None
 
 
+def _failures(verdicts) -> list[dict]:
+    return [{"case": v.case_id, "category": v.category, "split": v.split, "reason": v.reason}
+            for v in verdicts if not v.passed]
+
+
+def definition_diff(a: AgentDefinition, b: AgentDefinition) -> list[dict]:
+    """Exactly what a patch changed: prompt lines added/removed per section, and config fields."""
+    out = []
+    for k in sorted(set(a.prompt_sections) | set(b.prompt_sections)):
+        al, bl = (a.prompt_sections.get(k) or "").split("\n"), (b.prompt_sections.get(k) or "").split("\n")
+        added, removed = [l for l in bl if l not in al], [l for l in al if l not in bl]
+        if added or removed:
+            out.append({"area": f"prompt.{k}", "added": added, "removed": removed})
+    for group in ("retrieval", "output_contract"):
+        ga, gb = getattr(a, group).model_dump(), getattr(b, group).model_dump()
+        for f in ga:
+            if ga[f] != gb[f]:
+                out.append({"area": f"{group}.{f}", "before": ga[f], "after": gb[f]})
+    return out
+
+
 def optimize(defn: AgentDefinition, cases: list[EvalCase], docs, max_iters: int = 3, log=print,
-             time_budget_s: float = 0) -> dict:
+             time_budget_s: float = 0, progress=None) -> dict:
+    progress = progress or NullProgress()
     case_map = {c.id: c for c in cases}
     t0 = time.time()
     log("\n  iteration 0 (baseline)")
-    verdicts, transcripts = run_evals(defn, cases, docs, log)
+    progress.start("evaluate", f"baseline exam: 0/{len(cases)} cases")
+    verdicts, transcripts = run_evals(defn, cases, docs, log,
+                                      on_case=lambda i, n: progress.detail("evaluate", f"baseline exam: case {i}/{n}"))
     best = {"defn": defn, "verdicts": verdicts, "summary": summarize(verdicts), "transcripts": transcripts}
+    progress.done("evaluate", f"baseline {best['summary']['passed']}/{best['summary']['total']} passed")
     iterations = [{"iteration": 0, "version": defn.version, "change": "baseline", "summary": best["summary"],
-                   "kept": True, "tokens_so_far": USAGE.prompt_tokens + USAGE.completion_tokens}]
+                   "kept": True, "failures_before": [], "failures_after": _failures(verdicts),
+                   "tokens_so_far": USAGE.prompt_tokens + USAGE.completion_tokens}]
+    progress.start("diagnose")
+    first = Counter(v.category for v in verdicts if not v.passed and v.split == "dev")
+    progress.done("diagnose", ", ".join(f"{n} {k.replace('_', ' ')}" for k, n in first.items()) or "no dev failures to diagnose")
+    if max_iters:
+        progress.start("optimize", "choosing a targeted patch")
     log(f"  baseline: {best['summary']['passed']}/{best['summary']['total']} "
         f"(dev {best['summary']['dev']}, holdout {best['summary']['holdout']}) failures={best['summary']['failures']}")
     tried: set[str] = set()
@@ -168,8 +202,10 @@ def optimize(defn: AgentDefinition, cases: list[EvalCase], docs, max_iters: int 
         new_defn, fix = patched
         targeted = [v.case_id for v in dev_fail if v.category == fix.category]
         log(f"\n  iteration {it}: fix {fix.id} -> {fix.description}")
+        progress.detail("optimize", f"iteration {it}/{max_iters}: {fix.category.replace('_', ' ')} patch — re-running exam")
         try:
-            verdicts, transcripts = run_evals(new_defn, cases, docs, log)
+            verdicts, transcripts = run_evals(new_defn, cases, docs, log, on_case=lambda i, n, it=it: progress.detail(
+                "optimize", f"iteration {it}/{max_iters}: {fix.category.replace('_', ' ')} patch — exam case {i}/{n}"))
         except BudgetExceeded as e:
             stop_reason = f"budget exhausted: {e}"
             break
@@ -188,6 +224,9 @@ def optimize(defn: AgentDefinition, cases: list[EvalCase], docs, max_iters: int 
                  "score_before": {"overall": before["overall"], "dev": before["dev"], "holdout": before["holdout"]},
                  "score_after": {"overall": summ["overall"], "dev": summ["dev"], "holdout": summ["holdout"]},
                  "summary": summ, "kept": kept,
+                 "diagnosis": {k: counts[k] for k in counts},
+                 "failures_before": _failures(best["verdicts"]), "failures_after": _failures(verdicts),
+                 "diff": definition_diff(best["defn"], new_defn),
                  "tokens_so_far": USAGE.prompt_tokens + USAGE.completion_tokens}
         iterations.append(entry)
         log(f"  -> {summ['passed']}/{summ['total']} (dev {before['dev']} -> {summ['dev']}, holdout "
@@ -202,4 +241,9 @@ def optimize(defn: AgentDefinition, cases: list[EvalCase], docs, max_iters: int 
             if not_paying >= 2 and it < max_iters:
                 stop_reason = "early stop: two consecutive patches did not improve the score"
                 break
+    if max_iters:
+        kept_n = sum(1 for i in iterations[1:] if i.get("kept"))
+        progress.done("optimize", f"{len(iterations) - 1} patch(es) tried, {kept_n} kept — {stop_reason}")
+    else:
+        progress.skip("optimize", "optimization disabled for this build (0 iterations)")
     return {"best": best, "iterations": iterations, "stop_reason": stop_reason}

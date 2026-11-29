@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark engineering console. One signal accent (orange) for actions and focus; teal for data;
+   green/amber/red/blue reserved for statuses. */
+:root {
+  --bg: 216 18% 5%;
+  --panel: 216 15% 8%;
+  --raised: 216 14% 10.5%;
+  --hover: 216 13% 13%;
+  --border: 216 13% 16%;
+  --border-strong: 216 12% 22%;
+  --fg: 216 14% 91%;
+  --muted: 216 9% 60%;
+  --faint: 216 8% 42%;
+  --accent: 17 100% 60%;
+  --accent-fg: 17 80% 8%;
+  --data: 188 46% 54%;
+  --ok: 150 48% 50%;
+  --bad: 4 82% 65%;
+  --warn: 37 74% 59%;
+  --info: 214 96% 72%;
+  color-scheme: dark;
+}
+@layer base {
+  * { @apply border-border; }
+  html, body { @apply bg-bg text-fg; font-size: 13px; }
+  body { font-family: "IBM Plex Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 1px; }
+  ::selection { background: hsl(var(--accent) / 0.3); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--border-strong)); border-radius: 6px; border: 3px solid hsl(var(--bg)); }
+  ::-webkit-scrollbar-track { background: transparent; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+@layer components {
+  .label-xs { @apply text-2xs font-medium uppercase tracking-[0.06em] text-faint; }
+  .prose-report h1 { @apply text-lg font-semibold mb-2; }
+  .prose-report h2 { @apply text-sm font-semibold mt-6 mb-2 pt-3 border-t; }
+  .prose-report p, .prose-report li { @apply text-sm text-muted leading-relaxed; }
+  .prose-report strong { @apply text-fg; }
+  .prose-report ul { @apply list-disc pl-5 my-2; }
+  .prose-report table { @apply w-full text-xs my-3 block overflow-x-auto; }
+  .prose-report th { @apply text-left font-medium text-faint border-b py-1.5 pr-3; }
+  .prose-report td { @apply border-b border-border/60 py-1.5 pr-3 align-top text-muted; }
+  .prose-report blockquote { @apply border-l-2 border-warn bg-warn/10 px-3 py-2 my-3; }
+  .prose-report code { @apply font-mono text-xs bg-raised px-1 rounded; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

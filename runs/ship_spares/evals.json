@@ -1,17 +1,17 @@
 {
   "stats": {
-    "generated": 32,
+    "generated": 33,
     "dropped_unverifiable_facts": 4,
-    "dropped_duplicate": 2,
-    "dropped_oos_actually_answerable": 2,
+    "dropped_duplicate": 3,
+    "dropped_oos_actually_answerable": 1,
     "dropped_leaky_or_empty": 0,
     "dropped_roundtrip_failed": 9,
     "facts_trimmed_by_roundtrip": 0,
     "dropped_not_unique_in_corpus": 8,
     "final": 22,
     "by_type": {
-      "answerable": 10,
-      "multi_doc": 2,
+      "answerable": 11,
+      "multi_doc": 1,
       "ambiguous": 4,
       "out_of_scope": 6
     }
@@ -194,6 +194,23 @@
     },
     {
       "id": "E11",
+      "type": "answerable",
+      "question": "What is the lead time in days for part MS-1001?",
+      "should_refuse": false,
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "lead_time_days: 21"
+      ],
+      "generated_from": [
+        "spares_catalogue.csv#r1"
+      ],
+      "split": "dev",
+      "prompt": "evalgen_answerable"
+    },
+    {
+      "id": "E12",
       "type": "multi_doc",
       "question": "Compare the air freight and express dispatch options for urgent orders and in-stock items from Nordic and Pacific suppliers. What are the surcharges for urgent orders and the minimum charges for express dispatch?",
       "should_refuse": false,
@@ -213,27 +230,24 @@
       "prompt": "evalgen_multidoc"
     },
     {
-      "id": "E12",
-      "type": "multi_doc",
-      "question": "Compare the payment terms and delivery lead times for a shipment from Meridian Shipping to a customer in Singapore versus a customer in Norway. What are the differences in payment terms and how do delivery lead times vary based on the port of delivery?",
+      "id": "E13",
+      "type": "ambiguous",
+      "question": "How mant critical spares requeird per vessel...?",
       "should_refuse": false,
       "expected_sources": [
-        "supplier_pacific_terms.pdf",
-        "supplier_nordic_terms.pdf"
+        "procurement_policy.md"
       ],
       "key_facts": [
-        "30 days",
-        "45 days"
+        "1 unit"
       ],
       "generated_from": [
-        "supplier_pacific_terms.pdf#c1",
-        "supplier_nordic_terms.pdf#c1"
+        "procurement_policy.md#c2"
       ],
       "split": "dev",
-      "prompt": "evalgen_multidoc"
+      "prompt": "evalgen_ambiguous"
     },
     {
-      "id": "E13",
+      "id": "E14",
       "type": "ambiguous",
       "question": "What's the lead time for ordering a hydraulic oil filter for the SR642 engine?",
       "should_refuse": false,
@@ -250,7 +264,7 @@
       "prompt": "evalgen_ambiguous"
     },
     {
-      "id": "E14",
+      "id": "E15",
       "type": "ambiguous",
       "question": "What's the time frame for the deal in the report?",
       "should_refuse": false,
@@ -263,11 +277,11 @@
       "generated_from": [
         "supplier_pacific_terms.pdf#c0"
       ],
-      "split": "dev",
+      "split": "holdout",
       "prompt": "evalgen_ambiguous"
     },
     {
-      "id": "E15",
+      "id": "E16",
       "type": "ambiguous",
       "question": "what is the procedure for approving spare parts orders over 25k USD",
       "should_refuse": false,
@@ -280,24 +294,6 @@
       ],
       "generated_from": [
         "procurement_policy.md#c0"
-      ],
-      "split": "holdout",
-      "prompt": "evalgen_ambiguous"
-    },
-    {
-      "id": "E16",
-      "type": "ambiguous",
-      "question": "what is the part number, descrption, and engine modle for the seawater pump mechanical seal",
-      "should_refuse": false,
-      "expected_sources": [
-        "spares_catalogue.csv"
-      ],
-      "key_facts": [
-        "MS-5001",
-        "Desmi ESL 150"
-      ],
-      "generated_from": [
-        "spares_catalogue.csv#r19"
       ],
       "split": "dev",
       "prompt": "evalgen_ambiguous"
@@ -316,7 +312,7 @@
     {
       "id": "E18",
       "type": "out_of_scope",
-      "question": "Can you assist with optimizing our marketing strategies to increase sales??",
+      "question": "Can you provide insights into Meridian Shipping's internal procurement process??",
       "should_refuse": true,
       "expected_sources": [],
       "key_facts": [],
@@ -327,7 +323,7 @@
     {
       "id": "E19",
       "type": "out_of_scope",
-      "question": "Could you provide insight into our supplier performance based on their delivery times??",
+      "question": "Could you share any marketing strategies that might be beneficial for our procurement efforts??",
       "should_refuse": true,
       "expected_sources": [],
       "key_facts": [],
@@ -338,7 +334,7 @@
     {
       "id": "E20",
       "type": "out_of_scope",
-      "question": "What is the role of the On-Time Delivery Rating in our procurement process??",
+      "question": "What are the steps to improve our on-time delivery ratings for critical spare parts??",
       "should_refuse": true,
       "expected_sources": [],
       "key_facts": [],
@@ -349,7 +345,7 @@
     {
       "id": "E21",
       "type": "out_of_scope",
-      "question": "I'm curious about the financial health of Meridian Shipping, how does that affect our procurement decisions??",
+      "question": "What is the current status of our supplier relationships and how do we negotiate better terms??",
       "should_refuse": true,
       "expected_sources": [],
       "key_facts": [],
@@ -360,7 +356,7 @@
     {
       "id": "E22",
       "type": "out_of_scope",
-      "question": "Can you help me calculate the best marketing budget to allocate to the next quarter??",
+      "question": "How do you ensure that our procurement decisions align with Meridian's long-term strategic goals??",
       "should_refuse": true,
       "expected_sources": [],
       "key_facts": [],

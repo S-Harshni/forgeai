@@ -1,18 +1,18 @@
 {
   "stats": {
-    "generated": 58,
-    "dropped_unverifiable_facts": 0,
-    "dropped_duplicate": 36,
-    "dropped_oos_actually_answerable": 6,
+    "generated": 67,
+    "dropped_unverifiable_facts": 1,
+    "dropped_duplicate": 45,
+    "dropped_oos_actually_answerable": 7,
     "dropped_leaky_or_empty": 0,
     "dropped_roundtrip_failed": 4,
     "facts_trimmed_by_roundtrip": 1,
-    "final": 22,
+    "final": 19,
     "by_type": {
-      "answerable": 10,
+      "answerable": 9,
       "multi_doc": 3,
       "ambiguous": 4,
-      "out_of_scope": 5
+      "out_of_scope": 3
     }
   },
   "cases": [
@@ -158,23 +158,6 @@
     {
       "id": "E09",
       "type": "answerable",
-      "question": "What is the maximum file size limit for attachments sent to vessels by Shore staff?",
-      "should_refuse": false,
-      "expected_sources": [
-        "vessel_connectivity.txt"
-      ],
-      "key_facts": [
-        "10 MB"
-      ],
-      "generated_from": [
-        "vessel_connectivity.txt#c1"
-      ],
-      "split": "holdout",
-      "prompt": "evalgen_answerable"
-    },
-    {
-      "id": "E10",
-      "type": "answerable",
       "question": "What is the maximum data allowance and the penalty for exceeding it?",
       "should_refuse": false,
       "expected_sources": [
@@ -187,11 +170,11 @@
       "generated_from": [
         "vessel_connectivity.txt#c0"
       ],
-      "split": "dev",
+      "split": "holdout",
       "prompt": "evalgen_answerable"
     },
     {
-      "id": "E11",
+      "id": "E10",
       "type": "multi_doc",
       "question": "What is the maximum file size for attachments sent to vessels by shore staff, and what is the response time for a single team blockage incident? Include the file size limit and the response time in your answer",
       "should_refuse": false,
@@ -211,27 +194,7 @@
       "prompt": "evalgen_multidoc"
     },
     {
-      "id": "E12",
-      "type": "multi_doc",
-      "question": "What is the maximum file size Shore staff are allowed to send to vessels, and what is the time frame for software updates to navigation systems? Explain the difference in support hours for a broken laptop at head office versus regional offices",
-      "should_refuse": false,
-      "expected_sources": [
-        "it_service_desk_guide.docx",
-        "vessel_connectivity.txt"
-      ],
-      "key_facts": [
-        "2 working days",
-        "10 MB"
-      ],
-      "generated_from": [
-        "it_service_desk_guide.docx#c1",
-        "vessel_connectivity.txt#c1"
-      ],
-      "split": "dev",
-      "prompt": "evalgen_multidoc"
-    },
-    {
-      "id": "E13",
+      "id": "E11",
       "type": "multi_doc",
       "question": "What is the password requirement for the Service Desk and what is the maximum data allowance for a vessel's internet connection?",
       "should_refuse": false,
@@ -247,11 +210,31 @@
         "it_service_desk_guide.docx#c0",
         "vessel_connectivity.txt#c0"
       ],
+      "split": "dev",
+      "prompt": "evalgen_multidoc"
+    },
+    {
+      "id": "E12",
+      "type": "multi_doc",
+      "question": "What is the maximum file size for attachments sent by shore staff to vessels, and what is the minimum password length required by the IT Service Desk?",
+      "should_refuse": false,
+      "expected_sources": [
+        "vessel_connectivity.txt",
+        "it_service_desk_guide.docx"
+      ],
+      "key_facts": [
+        "10 MB",
+        "14 characters"
+      ],
+      "generated_from": [
+        "vessel_connectivity.txt#c1",
+        "it_service_desk_guide.docx#c0"
+      ],
       "split": "holdout",
       "prompt": "evalgen_multidoc"
     },
     {
-      "id": "E14",
+      "id": "E13",
       "type": "ambiguous",
       "question": "What are the support hours for the IT Service Desk and how do P1 issues get handled when it's not during their usual hours?",
       "should_refuse": false,
@@ -270,7 +253,7 @@
       "prompt": "evalgen_ambiguous"
     },
     {
-      "id": "E15",
+      "id": "E14",
       "type": "ambiguous",
       "question": "what's the biggest file size shore workers can upload to ships",
       "should_refuse": false,
@@ -287,7 +270,7 @@
       "prompt": "evalgen_ambiguous"
     },
     {
-      "id": "E16",
+      "id": "E15",
       "type": "ambiguous",
       "question": "How frequently should I change my passwords and for how long will my account be locked if I keep entering wrong passwords?",
       "should_refuse": false,
@@ -305,7 +288,7 @@
       "prompt": "evalgen_ambiguous"
     },
     {
-      "id": "E17",
+      "id": "E16",
       "type": "ambiguous",
       "question": "What occurs if the biz allowance is surpassed?",
       "should_refuse": false,
@@ -322,7 +305,7 @@
       "prompt": "evalgen_ambiguous"
     },
     {
-      "id": "E18",
+      "id": "E17",
       "type": "out_of_scope",
       "question": "Can you recommend a good recipe for chocolate cake??",
       "should_refuse": true,
@@ -333,9 +316,9 @@
       "prompt": "evalgen_oos"
     },
     {
-      "id": "E19",
+      "id": "E18",
       "type": "out_of_scope",
-      "question": "I need information on improving crew welfare, where can I find that kind of information??",
+      "question": "Could you provide a list of all the laptops we've replaced this year??",
       "should_refuse": true,
       "expected_sources": [],
       "key_facts": [],
@@ -344,36 +327,14 @@
       "prompt": "evalgen_oos"
     },
     {
-      "id": "E20",
+      "id": "E19",
       "type": "out_of_scope",
-      "question": "I am concerned about our cybersecurity measures. Can you provide a comprehensive report on our current security protocols??",
+      "question": "I need to know how many laptops have been sent to the IT department for repair this month",
       "should_refuse": true,
       "expected_sources": [],
       "key_facts": [],
       "generated_from": [],
       "split": "holdout",
-      "prompt": "evalgen_oos"
-    },
-    {
-      "id": "E21",
-      "type": "out_of_scope",
-      "question": "I am curious about the number of account lockouts in the last month. Can you provide me with that information??",
-      "should_refuse": true,
-      "expected_sources": [],
-      "key_facts": [],
-      "generated_from": [],
-      "split": "dev",
-      "prompt": "evalgen_oos"
-    },
-    {
-      "id": "E22",
-      "type": "out_of_scope",
-      "question": "Would you consider allowing more internet time for our shore staff and ship masters??",
-      "should_refuse": true,
-      "expected_sources": [],
-      "key_facts": [],
-      "generated_from": [],
-      "split": "dev",
       "prompt": "evalgen_oos"
     }
   ]

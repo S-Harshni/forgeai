@@ -1,18 +1,17 @@
 {
   "agent_name": "AI Assistant for Procurement",
-  "scope": "To build a procurement assistant for technical superintendents and chief engineers to look up spare parts, calculate orders, compare supplier terms, and manage approval thresholds.",
+  "scope": "To build a procurement assistant for technical superintendents and chief engineers to look up spare parts, calculate orders, compare supplier terms, and manage on-time delivery ratings.",
   "audience": "Technical Superintendents and Chief Engineers at Meridian Shipping",
   "tone": "Professional and Concise",
   "must_answer_topics": [
     "Look Up Spare Parts",
     "Calculate Orders",
-    "Supplier Terms Comparison",
-    "Approval Thresholds"
+    "Compare Supplier Terms"
   ],
   "must_refuse_topics": [
     "Internal Processes",
-    "Marketing and Sales Strategies",
     "Financial Transactions Beyond Catalogue Prices",
+    "Marketing and Sales Strategies",
     "questions unrelated to the documents",
     "On-Time Delivery Rating (not covered by documents)"
   ],
@@ -23,29 +22,29 @@
       "source": "auto"
     },
     {
-      "question": "Should the assistant provide a summary of the supplier's terms at the time of order placement?",
+      "question": "Should the assistant provide a summary of the supplier's terms at the time of order placement or only upon order approval?",
       "answer": "No preference stated in the brief; using the conservative default.",
       "source": "auto"
     },
     {
-      "question": "How should the assistant handle cases where a part is out of stock?",
-      "answer": "The assistant should inform the user that the part is out of stock and suggest finding an alternative supplier or part. If an alternative is not found, it should escalate the issue to the appropriate approval threshold as per the procurement policy.",
+      "question": "How should the assistant handle orders for critical spares and urgent orders?",
+      "answer": "... it should be handled by the Technical Superintendent as per the procurement policy.",
       "source": "auto"
     },
     {
-      "question": "Is it important to include a feature for comparing supplier terms?",
-      "answer": "...it is important to include a feature for comparing supplier terms...",
+      "question": "Is it important to include a feature for comparing supplier terms at the time of order placement or should this be a separate feature?",
+      "answer": "... should be a separate feature ...",
       "source": "auto"
     },
     {
-      "question": "Who should be responsible for approving orders if the total value exceeds the threshold but is below the minimum order quantity?",
+      "question": "Who should be responsible for approving orders for critical spares and urgent orders?",
       "answer": "No preference stated in the brief; using the conservative default.",
       "source": "auto"
     }
   ],
   "assumptions": [
-    "Should the assistant provide a summary of the supplier's terms at the time of order placement? -> No preference stated in the brief; using the conservative default.",
-    "Who should be responsible for approving orders if the total value exceeds the threshold but is below the minimum order quantity? -> No preference stated in the brief; using the conservative default."
+    "Should the assistant provide a summary of the supplier's terms at the time of order placement or only upon order approval? -> No preference stated in the brief; using the conservative default.",
+    "Who should be responsible for approving orders for critical spares and urgent orders? -> No preference stated in the brief; using the conservative default."
   ],
   "groundability": [
     {
@@ -65,17 +64,9 @@
       "reason": "short"
     },
     {
-      "topic": "Supplier Terms Comparison",
+      "topic": "Compare Supplier Terms",
       "status": "partial",
       "relevance": 0.372,
-      "evidence": "",
-      "evidence_source": "",
-      "reason": "short (the checker's supporting quote was not found in the documents, so it was ignored)"
-    },
-    {
-      "topic": "Approval Thresholds",
-      "status": "supported",
-      "relevance": 1.0,
       "evidence": "",
       "evidence_source": "",
       "reason": "short (the checker's supporting quote was not found in the documents, so it was ignored)"

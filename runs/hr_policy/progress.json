@@ -1,0 +1,96 @@
+{
+ "status": "done",
+ "started_at": 1795981589.371147,
+ "ended_at": 1795982094.04458,
+ "error": null,
+ "stages": [
+  {
+   "id": "brief",
+   "label": "Inspecting brief",
+   "status": "done",
+   "detail": "73 words \u00b7 models available",
+   "started_at": 1795981589.371407,
+   "ended_at": 1795981589.382035
+  },
+  {
+   "id": "documents",
+   "label": "Inspecting documents",
+   "status": "done",
+   "detail": "3 file(s) parsed",
+   "started_at": 1795981589.382387,
+   "ended_at": 1795981589.4384809
+  },
+  {
+   "id": "requirements",
+   "label": "Generating requirements",
+   "status": "done",
+   "detail": "5 question(s) \u00b7 3 logged assumption(s)",
+   "started_at": 1795981589.4390368,
+   "ended_at": 1795981624.509108
+  },
+  {
+   "id": "groundability",
+   "label": "Groundability analysis",
+   "status": "done",
+   "detail": "2 unsupported topic(s) moved to refuse",
+   "started_at": 1795981624.5102232,
+   "ended_at": 1795981680.504527
+  },
+  {
+   "id": "index",
+   "label": "Indexing documents",
+   "status": "done",
+   "detail": "15 chunks \u00b7 size 120, overlap 24",
+   "started_at": 1795981680.505974,
+   "ended_at": 1795981680.509747
+  },
+  {
+   "id": "agent",
+   "label": "Generating agent definition",
+   "status": "done",
+   "detail": "tools: none",
+   "started_at": 1795981680.510965,
+   "ended_at": 1795981736.929054
+  },
+  {
+   "id": "evalgen",
+   "label": "Generating evaluations",
+   "status": "done",
+   "detail": "22 verified case(s)",
+   "started_at": 1795981736.9298859,
+   "ended_at": 1795981837.140084
+  },
+  {
+   "id": "evaluate",
+   "label": "Running evaluations",
+   "status": "done",
+   "detail": "baseline 16/22 passed",
+   "started_at": 1795981846.2077188,
+   "ended_at": 1795981928.436148
+  },
+  {
+   "id": "diagnose",
+   "label": "Diagnosing failures",
+   "status": "done",
+   "detail": "2 prompt defect, 1 hallucination",
+   "started_at": 1795981928.437092,
+   "ended_at": 1795981928.4378
+  },
+  {
+   "id": "optimize",
+   "label": "Optimizing",
+   "status": "done",
+   "detail": "2 patch(es) tried, 0 kept \u2014 early stop: two consecutive patches did not improve the score",
+   "started_at": 1795981928.438145,
+   "ended_at": 1795982094.039277
+  },
+  {
+   "id": "report",
+   "label": "Generating final report",
+   "status": "done",
+   "detail": "final 16/22",
+   "started_at": 1795982094.0402749,
+   "ended_at": 1795982094.044011
+  }
+ ]
+}

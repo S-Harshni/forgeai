@@ -1,0 +1,96 @@
+{
+ "status": "done",
+ "started_at": 1795982723.2741709,
+ "ended_at": 1795983036.885961,
+ "error": null,
+ "stages": [
+  {
+   "id": "brief",
+   "label": "Inspecting brief",
+   "status": "done",
+   "detail": "35 words \u00b7 models available",
+   "started_at": 1795982723.274436,
+   "ended_at": 1795982723.2859678
+  },
+  {
+   "id": "documents",
+   "label": "Inspecting documents",
+   "status": "done",
+   "detail": "2 file(s) parsed",
+   "started_at": 1795982723.286321,
+   "ended_at": 1795982723.346287
+  },
+  {
+   "id": "requirements",
+   "label": "Generating requirements",
+   "status": "done",
+   "detail": "5 question(s) \u00b7 5 logged assumption(s)",
+   "started_at": 1795982723.346758,
+   "ended_at": 1795982744.65404
+  },
+  {
+   "id": "groundability",
+   "label": "Groundability analysis",
+   "status": "done",
+   "detail": "all requested topics supported",
+   "started_at": 1795982744.655071,
+   "ended_at": 1795982753.153949
+  },
+  {
+   "id": "index",
+   "label": "Indexing documents",
+   "status": "done",
+   "detail": "3 chunks \u00b7 size 120, overlap 24",
+   "started_at": 1795982753.1574972,
+   "ended_at": 1795982753.158646
+  },
+  {
+   "id": "agent",
+   "label": "Generating agent definition",
+   "status": "done",
+   "detail": "tools: none",
+   "started_at": 1795982753.1591418,
+   "ended_at": 1795982761.3255942
+  },
+  {
+   "id": "evalgen",
+   "label": "Generating evaluations",
+   "status": "done",
+   "detail": "19 verified case(s)",
+   "started_at": 1795982761.32623,
+   "ended_at": 1795982921.4803572
+  },
+  {
+   "id": "evaluate",
+   "label": "Running evaluations",
+   "status": "done",
+   "detail": "baseline 18/19 passed",
+   "started_at": 1795982928.472618,
+   "ended_at": 1795982983.3015978
+  },
+  {
+   "id": "diagnose",
+   "label": "Diagnosing failures",
+   "status": "done",
+   "detail": "1 retrieval miss",
+   "started_at": 1795982983.302618,
+   "ended_at": 1795982983.303593
+  },
+  {
+   "id": "optimize",
+   "label": "Optimizing",
+   "status": "done",
+   "detail": "1 patch(es) tried, 1 kept \u2014 all dev cases pass - nothing left to fix without peeking at holdout",
+   "started_at": 1795982983.304069,
+   "ended_at": 1795983036.87692
+  },
+  {
+   "id": "report",
+   "label": "Generating final report",
+   "status": "done",
+   "detail": "final 19/19",
+   "started_at": 1795983036.8782809,
+   "ended_at": 1795983036.884716
+  }
+ ]
+}

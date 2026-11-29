@@ -66,18 +66,58 @@ def _agent_name(name: str) -> str:
     return name
 
 
-def interview(brief: str, docs: list[Document], interactive: bool, log=print) -> Requirements:
-    inv = inventory(docs)
-    draft = json_call(render("intake_draft", brief=brief, inventory=inv), Draft,
+def draft_requirements(brief: str, docs: list[Document]) -> Draft:
+    """First pass: draft requirements and at most five clarifying questions for the requester."""
+    draft = json_call(render("intake_draft", brief=brief, inventory=inventory(docs)), Draft,
                       fallback=lambda: _fallback_draft(brief, docs), stage="intake")
-    questions = [q for q in _strlist(draft.questions) if len(q) > 8][:MAX_QUESTIONS]
+    draft.questions = [q for q in _strlist(draft.questions) if len(q) > 8][:MAX_QUESTIONS]
+    return draft
+
+
+def finalize_requirements(brief: str, docs: list[Document], draft: Draft, qa: list[dict],
+                          assumptions: list[str]) -> Requirements:
+    """Second pass: fold the requester's answers into structured requirements."""
+    answered = [x for x in qa if x.get("answer") and x.get("source") != "open"]
+    qa_text = "\n".join(f"- {x['question']} -> {x['answer']}" for x in answered) or "(none answered)"
+    draft_json = draft.model_dump(exclude={"questions", "requested_topics"})
+    final = json_call(render("intake_final", brief=brief, inventory=inventory(docs),
+                             draft=json.dumps(draft_json, indent=1), qa=qa_text),
+                      Draft, fallback=lambda: draft, stage="intake")
+    refuse = _strlist(final.must_refuse_topics) or list(DEFAULT_REFUSE)
+    if not any("unrelated" in r.lower() or "off-topic" in r.lower() for r in refuse):
+        refuse.append("questions unrelated to the documents")
+    must = _strlist(final.must_answer_topics) or _strlist(draft.must_answer_topics)
+    # Topics the brief explicitly requested must survive to the guard even if the model
+    # "helpfully" dropped them because the documents lack them - that gap is what the guard is for.
+    for t in _strlist(draft.requested_topics):
+        # only a topic that already contains ALL of this one's words counts as covering it
+        # ("Passwords" must not swallow "Password reset" - that difference is exactly a gap).
+        tt = set(tokens(t))
+        if not any(tt and tt <= set(tokens(m)) for m in must):
+            must.append(t)
+    return Requirements(
+        agent_name=_agent_name(final.agent_name or draft.agent_name),
+        scope=final.scope or draft.scope or brief[:200],
+        audience=final.audience or draft.audience or "unspecified",
+        tone=final.tone or draft.tone,
+        must_answer_topics=must[:10],
+        must_refuse_topics=refuse[:7],
+        clarifications=qa,
+        assumptions=assumptions,
+    )
+
+
+def interview(brief: str, docs: list[Document], interactive: bool, log=print) -> Requirements:
+    """CLI intake: ask the requester (interactive) or answer conservatively and log every assumption (--auto)."""
+    inv = inventory(docs)
+    draft = draft_requirements(brief, docs)
     qa, assumptions = [], []
-    log(f"  intake: {len(questions)} clarifying question(s)")
-    for i, q in enumerate(questions, 1):
+    log(f"  intake: {len(draft.questions)} clarifying question(s)")
+    for i, q in enumerate(draft.questions, 1):
         ans, src = "", "auto"
         if interactive:
             try:
-                ans = input(f"\n  Q{i}/{len(questions)}: {q}\n  > (Enter = let ForgeAI decide) ").strip()
+                ans = input(f"\n  Q{i}/{len(draft.questions)}: {q}\n  > (Enter = let ForgeAI decide) ").strip()
                 src = "user" if ans else "auto"
             except EOFError:
                 interactive = False
@@ -92,31 +132,7 @@ def interview(brief: str, docs: list[Document], interactive: bool, log=print) ->
                 assumptions.append(f"{q} -> {ans}")
         qa.append({"question": q, "answer": ans, "source": src})
         log(f"    Q{i}: {q}\n        A ({src}): {ans}")
-
-    draft_json = draft.model_dump(exclude={"questions", "requested_topics"})
-    qa_text = "\n".join(f"- {x['question']} -> {x['answer']}" for x in qa) or "(none)"
-    final = json_call(render("intake_final", brief=brief, inventory=inv,
-                             draft=json.dumps(draft_json, indent=1), qa=qa_text),
-                      Draft, fallback=lambda: draft, stage="intake")
-    refuse = _strlist(final.must_refuse_topics) or DEFAULT_REFUSE
-    if not any("unrelated" in r.lower() or "off-topic" in r.lower() for r in refuse):
-        refuse.append("questions unrelated to the documents")
-    must = _strlist(final.must_answer_topics) or _strlist(draft.must_answer_topics)
-    # Topics the brief explicitly requested must survive to the guard even if the model
-    # "helpfully" dropped them because the documents lack them - that gap is what the guard is for.
-    for t in _strlist(draft.requested_topics):
-        if not any(jaccard(t, m) >= 0.5 for m in must):
-            must.append(t)
-    return Requirements(
-        agent_name=_agent_name(final.agent_name or draft.agent_name),
-        scope=final.scope or draft.scope or brief[:200],
-        audience=final.audience or draft.audience or "unspecified",
-        tone=final.tone or draft.tone,
-        must_answer_topics=must[:10],
-        must_refuse_topics=refuse[:7],
-        clarifications=qa,
-        assumptions=assumptions,
-    )
+    return finalize_requirements(brief, docs, draft, qa, assumptions)
 
 
 # --------------------------------------------------------------------------- guard

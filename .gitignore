@@ -1,7 +1,10 @@
+*.pyc
+.DS_Store
 .venv/
 __pycache__/
-*.pyc
-runs_*.err
-.DS_Store
-uploads/
+frontend/node_modules/
 media/
+runs/*/approved_requirements.json
+runs/*/launch.json
+runs_*.err
+uploads/

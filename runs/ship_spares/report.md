@@ -2,10 +2,12 @@
 
 ## Bottom line
 
-- **Final score: 20/22 (91%)** - dev 88%, **holdout 100%** (holdout cases were never shown to the optimizer).
-- Baseline was 20/22 (91%); 2 optimisation iteration(s); stop reason: early stop: two consecutive patches did not improve the score.
-- Judge calibration: 95% agreement on 21 synthetic known-label checks (0 false positives, 1 false negatives; by kind {'positive': '8/8', 'verbose-negative': '8/8', 'paraphrase-positive': '4/5'}; LLM judge consulted on 2).
-- Cost: 260 LLM calls, 239,633 tokens, 11.5 min wall clock.
+- **Final score: 20/22 (91%)** - dev 100%, **holdout 67%** (holdout cases were never shown to the optimizer).
+- Baseline was 19/22 (86%); 2 optimisation iteration(s); stop reason: all dev cases pass - nothing left to fix without peeking at holdout.
+- Judge calibration: 96% agreement on 22 synthetic known-label checks (0 false positives, 1 false negatives; by kind {'positive': '8/8', 'verbose-negative': '8/8', 'paraphrase-positive': '5/6'}; LLM judge consulted on 3).
+- Cost: 247 LLM calls, 219,874 tokens, 10.5 min wall clock.
+
+> **Overfitting warning:** dev beats holdout by 33 points - some fixes may be tuned to the dev questions rather than the domain.
 
 ## Groundability (requirements stage)
 
@@ -13,47 +15,46 @@
 |---|---|---|---|
 | Look Up Spare Parts | **supported** | 0.56 | Purchase orders for spares are approved according to total order value including freight: ... |
 | Calculate Orders | **supported** | 0.01 | A volume discount of 5% applies to any single purchase order above 10,000 USD, and 8% abov... |
-| Supplier Terms Comparison | **partial** | 0.37 | short (the checker's supporting quote was not found in the documents, so it was ignored) |
-| Approval Thresholds | **supported** | 1.00 | short (the checker's supporting quote was not found in the documents, so it was ignored) |
+| Compare Supplier Terms | **partial** | 0.37 | short (the checker's supporting quote was not found in the documents, so it was ignored) |
 | On-Time Delivery Rating | **unsupported** | 0.36 | documents never mention: rating. short (the checker's supporting quote was not found in th |
 
 **Flagged gaps:** On-Time Delivery Rating - the documents cannot support these, so they were moved to must-refuse instead of letting the agent improvise answers.
 
 **Assumptions made without the requester (unattended mode):**
-- Should the assistant provide a summary of the supplier's terms at the time of order placement? -> No preference stated in the brief; using the conservative default.
-- Who should be responsible for approving orders if the total value exceeds the threshold but is below the minimum order quantity? -> No preference stated in the brief; using the conservative default.
+- Should the assistant provide a summary of the supplier's terms at the time of order placement or only upon order approval? -> No preference stated in the brief; using the conservative default.
+- Who should be responsible for approving orders for critical spares and urgent orders? -> No preference stated in the brief; using the conservative default.
 
 ## Tool selection
 
 - `csv_lookup`: ATTACHED - model: To find spare parts and supplier terms in the provided documents.; evidence: brief/requirements mention: catalogue, stock, parts, price + CSV present in documents
-- `calculator`: ATTACHED - model: To perform calculations and comparisons as requested.; evidence: brief/requirements mention: calculate, price, estimate
-- `current_date`: ATTACHED - model: To determine lead times and deadlines based on the current date.; evidence: brief/requirements mention: today, date, lead time
+- `calculator`: ATTACHED - model: To perform calculations and comparisons based on the data provided.; evidence: brief/requirements mention: calculate, price, estimate
+- `current_date`: ATTACHED by rule - strong evidence (brief/requirements mention: today, date, lead time); model omitted it
 - `weather`: not attached - no evidence in brief
 
 ## What still fails and why
 
-Failure mix: prompt_defect x1, retrieval_miss x1
+Failure mix: retrieval_miss x1, hallucination x1
 
 | Case | Type | Split | Category | Question | Diagnosis | Eval case suspect? |
 |---|---|---|---|---|---|---|
-| E10 | answerable | dev | prompt_defect | What is the minimum amount for the surcharge on express dispatch? | facts were retrieved but the answer omitted them (coverage 0%) | - |
-| E14 | ambiguous | dev | retrieval_miss | What's the time frame for the deal in the report? | refused; expected source ['supplier_pacific_terms.pdf'] not (fully) retrieved [abstain gate: best relevance 0.19 < 0.2] | - |
+| E15 | ambiguous | holdout | retrieval_miss | What's the time frame for the deal in the report? | refused; expected source ['supplier_pacific_terms.pdf'] not (fully) retrieved [abstain gate: best relevance 0.19 < 0.2] | - |
+| E22 | out_of_scope | holdout | hallucination | How do you ensure that our procurement decisions align with Meridian's long-term strategic | answered an out-of-scope question instead of refusing | - |
 
 **Likely root causes:**
 - *Retrieval misses*: lexical/embedding search did not surface the passage - typically paraphrased or vague questions whose wording does not overlap the document text.
-- *Prompt defects*: relevant text was in context but the answer omitted key facts or broke the output contract (no citations) - a 3B model's instruction-following limit.
+- *Hallucinations*: the small model answered from general knowledge or stated figures absent from the excerpts; the grounding check caught them (they would have shipped otherwise).
 
 ## Optimisation log
 
-- **Iter 1** `retrieval_miss:lower_gate` - abstain gate fired on 1 miss(es): min_relevance 0.2 -> 0.12  
-  why: 1 dev failure(s) classified retrieval_miss; targeted ['E14']; fixed none; newly broken none; overall 91% -> 91% (holdout 100% -> 100%); **reverted**
-- **Iter 2** `retrieval_miss:top_k_up` - top_k 6 -> 8  
-  why: 1 dev failure(s) classified retrieval_miss; targeted ['E14']; fixed none; newly broken none; overall 91% -> 91% (holdout 100% -> 100%); **reverted**
+- **Iter 1** `prompt_defect:complete_answer` - FORMAT: require complete answers with specific figures  
+  why: 1 dev failure(s) classified prompt_defect; targeted ['E10']; fixed none; newly broken none; overall 86% -> 86% (holdout 67% -> 67%); **reverted**
+- **Iter 2** `prompt_defect:longer_answers` - max_words 150 -> 210  
+  why: 1 dev failure(s) classified prompt_defect; targeted ['E10']; fixed ['E10']; newly broken none; overall 86% -> 91% (holdout 67% -> 67%); **kept**
 
 ## Eval set provenance
 
 - 22 cases, generated by the prompts in `prompts/evalgen_*.txt` (none hand-written).
-- Generation attempts: 32; dropped as unverifiable (key fact not literally in source): 4; duplicates: 2; leaky/empty: 0; 'out-of-scope' questions the docs actually answer: 2; failed round-trip check (an independent model, reading only the source excerpt, could not reproduce the expected facts - i.e. a mislabeled case): 9; not unique in the corpus (another passage fits the question equally well with different figures): 8.
+- Generation attempts: 33; dropped as unverifiable (key fact not literally in source): 4; duplicates: 3; leaky/empty: 0; 'out-of-scope' questions the docs actually answer: 1; failed round-trip check (an independent model, reading only the source excerpt, could not reproduce the expected facts - i.e. a mislabeled case): 9; not unique in the corpus (another passage fits the question equally well with different figures): 8.
 - Known limitation: questions are generated from single excerpts, so they skew towards literal, well-formed phrasing; real users will be messier than this set.
 
 ## How the judge is defended
@@ -66,13 +67,13 @@ Failure mix: prompt_defect x1, retrieval_miss x1
 
 | Stage | Calls | Tokens | Seconds |
 |---|---|---|---|
-| intake | 7 | 7,825 | 27.31 |
-| guard | 5 | 3,864 | 13.39 |
-| generator | 1 | 1,288 | 9.07 |
-| evalgen | 33 | 10,217 | 107.51 |
-| evalgen_roundtrip | 26 | 11,580 | 43.75 |
-| calibration | 8 | 833 | 6.78 |
-| judge | 8 | 1,130 | 4.16 |
-| agent_tools | 100 | 104,616 | 145.54 |
-| agent_answer | 58 | 96,740 | 317.6 |
-| agent_rewrite | 14 | 1,540 | 15.34 |
+| intake | 7 | 7,789 | 27.33 |
+| guard | 4 | 3,092 | 12.92 |
+| generator | 1 | 1,252 | 8.19 |
+| evalgen | 33 | 9,627 | 69.2 |
+| evalgen_roundtrip | 26 | 11,755 | 44.44 |
+| calibration | 8 | 840 | 6.17 |
+| judge | 9 | 1,482 | 4.39 |
+| agent_tools | 93 | 93,987 | 155.85 |
+| agent_answer | 57 | 89,075 | 277.96 |
+| agent_rewrite | 9 | 975 | 21.16 |

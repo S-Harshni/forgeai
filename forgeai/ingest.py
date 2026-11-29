@@ -101,6 +101,53 @@ def load_folder(folder: str | Path) -> list[Document]:
     return docs
 
 
+def read_document(path: Path, name: str | None = None) -> Document:
+    """Parse one file. Raises ValueError with a human-readable reason if it can't be used."""
+    path = Path(path)
+    name = name or path.name
+    ext = path.suffix.lower()
+    if ext not in SUPPORTED:
+        raise ValueError(f"unsupported file type {ext or '(none)'}")
+    if ext == ".csv":
+        raw = path.read_text(errors="ignore")
+        reader = csv.DictReader(io.StringIO(raw))
+        rows = [{(k or "").strip(): (v or "").strip() for k, v in r.items()} for r in reader]
+        if not rows:
+            raise ValueError("CSV has no data rows")
+        return Document(name, "table", raw, rows, [c.strip() for c in (reader.fieldnames or [])])
+    if ext == ".pdf":
+        text = _unwrap(_read_pdf(path))
+    elif ext == ".docx":
+        text = _read_docx(path)
+    elif ext == ".json":
+        text = json.dumps(json.loads(path.read_text(errors="ignore")), indent=1)
+    else:
+        text = path.read_text(errors="ignore")
+    text = _clean(text)
+    if len(text) < 20:
+        raise ValueError("no extractable text (scanned PDF or empty file)")
+    return Document(name, "text", text)
+
+
+def inspect_folder(folder: str | Path) -> list[dict]:
+    """Per-file processing status for the UI: parsed size/words/rows, or the reason it was skipped."""
+    folder = Path(folder)
+    out = []
+    for path in sorted(folder.rglob("*")):
+        if not path.is_file() or path.name.startswith("."):
+            continue
+        item = {"name": str(path.relative_to(folder)), "size": path.stat().st_size,
+                "type": path.suffix.lower().lstrip(".") or "file"}
+        try:
+            d = read_document(path, item["name"])
+            item.update(status="parsed", kind=d.kind, words=len(d.text.split()) if d.kind == "text" else None,
+                        rows=len(d.rows) if d.kind == "table" else None, columns=d.columns or None)
+        except Exception as e:
+            item.update(status="skipped", error=str(e))
+        out.append(item)
+    return out
+
+
 def _sentences(text: str) -> list[str]:
     parts = re.split(r"(?<=[.!?])\s+|\n+", text)
     return [p.strip() for p in parts if p.strip()]

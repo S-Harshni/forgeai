@@ -6,33 +6,113 @@
     "verbose-negative": "8/8",
     "paraphrase-positive": "2/5"
   },
-  "llm_judge_invocations": 4,
+  "llm_judge_invocations": 6,
   "false_positives": 0,
   "false_negatives": 3,
   "details": [
     {
-      "case": "E09",
+      "case": "E05",
       "kind": "positive",
       "expected": true,
       "got": true,
       "method": "deterministic",
-      "answer": "Yes - 24 hours a day."
+      "answer": "Yes - 8 weeks."
     },
     {
-      "case": "E09",
+      "case": "E05",
       "kind": "verbose-negative",
       "expected": false,
       "got": false,
       "method": "deterministic (number missing)",
-      "answer": "31 hours a day. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This i"
+      "answer": "15 weeks. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This is cove"
     },
     {
-      "case": "E09",
+      "case": "E12",
+      "kind": "positive",
+      "expected": true,
+      "got": true,
+      "method": "deterministic",
+      "answer": "Yes - 260 USD."
+    },
+    {
+      "case": "E12",
+      "kind": "verbose-negative",
+      "expected": false,
+      "got": false,
+      "method": "deterministic (number missing)",
+      "answer": "267 USD. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This is cover"
+    },
+    {
+      "case": "E12",
+      "kind": "paraphrase-positive",
+      "expected": true,
+      "got": true,
+      "method": "llm-judge",
+      "answer": "A sum of $260 please."
+    },
+    {
+      "case": "E11",
+      "kind": "positive",
+      "expected": true,
+      "got": true,
+      "method": "deterministic",
+      "answer": "Yes - 5 unused days."
+    },
+    {
+      "case": "E11",
+      "kind": "verbose-negative",
+      "expected": false,
+      "got": false,
+      "method": "deterministic (number missing)",
+      "answer": "12 unused days. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This i"
+    },
+    {
+      "case": "E14",
+      "kind": "positive",
+      "expected": true,
+      "got": true,
+      "method": "deterministic",
+      "answer": "Yes - HR portal."
+    },
+    {
+      "case": "E14",
+      "kind": "verbose-negative",
+      "expected": false,
+      "got": false,
+      "method": "llm-judge",
+      "answer": "8 weeks. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This is cover"
+    },
+    {
+      "case": "E14",
       "kind": "paraphrase-positive",
       "expected": true,
       "got": false,
       "method": "llm-judge",
-      "answer": "24 hours continuously"
+      "answer": "Our HR platform..."
+    },
+    {
+      "case": "E13",
+      "kind": "positive",
+      "expected": true,
+      "got": true,
+      "method": "deterministic",
+      "answer": "Yes - Income Protection scheme."
+    },
+    {
+      "case": "E13",
+      "kind": "verbose-negative",
+      "expected": false,
+      "got": false,
+      "method": "llm-judge",
+      "answer": "8 weeks. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This is cover"
+    },
+    {
+      "case": "E13",
+      "kind": "paraphrase-positive",
+      "expected": true,
+      "got": false,
+      "method": "llm-judge",
+      "answer": "Our Income Security Plan"
     },
     {
       "case": "E04",
@@ -40,7 +120,7 @@
       "expected": true,
       "got": true,
       "method": "deterministic",
-      "answer": "Yes - 20 working days."
+      "answer": "Yes - 30 days."
     },
     {
       "case": "E04",
@@ -48,7 +128,7 @@
       "expected": false,
       "got": false,
       "method": "deterministic (number missing)",
-      "answer": "27 working days. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This "
+      "answer": "37 days. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This is cover"
     },
     {
       "case": "E07",
@@ -56,7 +136,7 @@
       "expected": true,
       "got": true,
       "method": "deterministic",
-      "answer": "Yes - 2 days."
+      "answer": "Yes - 18 weeks."
     },
     {
       "case": "E07",
@@ -64,119 +144,39 @@
       "expected": false,
       "got": false,
       "method": "deterministic (number missing)",
-      "answer": "9 days. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This is covere"
+      "answer": "25 weeks. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This is cove"
     },
     {
-      "case": "E15",
-      "kind": "positive",
-      "expected": true,
-      "got": true,
-      "method": "deterministic",
-      "answer": "Yes - replacement day off."
-    },
-    {
-      "case": "E15",
-      "kind": "verbose-negative",
-      "expected": false,
-      "got": false,
-      "method": "llm-judge",
-      "answer": "24 hours a day. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This i"
-    },
-    {
-      "case": "E15",
+      "case": "E07",
       "kind": "paraphrase-positive",
       "expected": true,
       "got": true,
       "method": "deterministic",
-      "answer": "replacement for a day off"
+      "answer": "After 18 weeks, please ensure all tasks are completed and reviewed."
     },
     {
-      "case": "E12",
+      "case": "E01",
       "kind": "positive",
       "expected": true,
       "got": true,
       "method": "deterministic",
-      "answer": "Yes - 24 working days."
+      "answer": "Yes - 180 USD."
     },
     {
-      "case": "E12",
+      "case": "E01",
       "kind": "verbose-negative",
       "expected": false,
       "got": false,
       "method": "deterministic (number missing)",
-      "answer": "31 working days. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This "
+      "answer": "187 USD. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This is cover"
     },
     {
-      "case": "E12",
+      "case": "E01",
       "kind": "paraphrase-positive",
       "expected": true,
       "got": false,
       "method": "llm-judge",
-      "answer": "Please ensure that you are engaged in 24 workdays."
-    },
-    {
-      "case": "E16",
-      "kind": "positive",
-      "expected": true,
-      "got": true,
-      "method": "deterministic",
-      "answer": "Yes - 24 hours a day."
-    },
-    {
-      "case": "E16",
-      "kind": "verbose-negative",
-      "expected": false,
-      "got": false,
-      "method": "deterministic (number missing)",
-      "answer": "31 hours a day. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This i"
-    },
-    {
-      "case": "E16",
-      "kind": "paraphrase-positive",
-      "expected": true,
-      "got": false,
-      "method": "llm-judge",
-      "answer": "24 hours continuously"
-    },
-    {
-      "case": "E03",
-      "kind": "positive",
-      "expected": true,
-      "got": true,
-      "method": "deterministic",
-      "answer": "Yes - 60 days."
-    },
-    {
-      "case": "E03",
-      "kind": "verbose-negative",
-      "expected": false,
-      "got": false,
-      "method": "deterministic (number missing)",
-      "answer": "67 days. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This is cover"
-    },
-    {
-      "case": "E13",
-      "kind": "positive",
-      "expected": true,
-      "got": true,
-      "method": "deterministic",
-      "answer": "Yes - 25 USD."
-    },
-    {
-      "case": "E13",
-      "kind": "verbose-negative",
-      "expected": false,
-      "got": false,
-      "method": "deterministic (number missing)",
-      "answer": "32 USD. This is covered in detail in the relevant policy, which has been carefully reviewed and is applied consistently across all teams and locations to ensure fairness and compliance. This is covere"
-    },
-    {
-      "case": "E13",
-      "kind": "paraphrase-positive",
-      "expected": true,
-      "got": true,
-      "method": "deterministic",
-      "answer": "Please charge $25 USD for this service."
+      "answer": "Please consider a budget of $180 for this project."
     }
   ]
 }

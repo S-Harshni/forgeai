@@ -1,32 +1,32 @@
 [
   {
     "case": "E01",
-    "question": "What is the compensation rate for overtime for eligible grades?",
-    "answer": "The compensation rate for overtime for eligible grades is 1.5 hours per hour worked.",
+    "question": "What are the hotel cost reimbursement rates for standard locations and high-cost cities?",
+    "answer": "Hotel costs are reimbursed up to 180 USD per night in standard locations and up to 260 USD per night in high-cost cities such as Singapore, London, Oslo and Tokyo.",
     "citations": [
-      "hr_conduct_remote.pdf#c1"
+      "hr_employee_handbook.pdf#c1"
     ],
     "refused": false,
     "retrieved": [
       {
-        "id": "hr_conduct_remote.pdf#c1",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.726
+        "id": "hr_employee_handbook.pdf#c1",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.711
       },
       {
-        "id": "hr_conduct_remote.pdf#c0",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.0
+        "id": "hr_employee_handbook.pdf#c4",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.17
       },
       {
-        "id": "hr_conduct_remote.pdf#c2",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.0
+        "id": "hr_employee_handbook.pdf#c5",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.101
       },
       {
-        "id": "hr_conduct_remote.pdf#c3",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.0
+        "id": "hr_employee_handbook.pdf#c0",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.069
       }
     ],
     "tool_calls": [],
@@ -44,345 +44,7 @@
         "refused": false,
         "format_ok": true,
         "gate": "",
-        "best_relevance": 0.726,
-        "source_retrieved": true,
-        "coverage": 1.0,
-        "correct": true,
-        "grounded": true,
-        "unsupported_numbers": [],
-        "citation_ok": true,
-        "facts_in_context": 1
-      },
-      "facts": [
-        {
-          "fact": "1.5 hours",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        }
-      ]
-    }
-  },
-  {
-    "case": "E02",
-    "question": "What happens if an employee is required to work on a public holiday?",
-    "answer": "If an employee is required to work on a public holiday, they receive a replacement day off within 30 days.",
-    "citations": [
-      "hr_leave_policy.pdf#c3"
-    ],
-    "refused": false,
-    "retrieved": [
-      {
-        "id": "hr_leave_policy.pdf#c3",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.639
-      },
-      {
-        "id": "hr_leave_policy.pdf#c1",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.254
-      },
-      {
-        "id": "hr_conduct_remote.pdf#c0",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.207
-      },
-      {
-        "id": "hr_leave_policy.pdf#c0",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.108
-      }
-    ],
-    "tool_calls": [],
-    "gate": "",
-    "auto_cited": true,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E02",
-      "type": "answerable",
-      "split": "dev",
-      "passed": true,
-      "category": null,
-      "reason": "correct and grounded",
-      "checks": {
-        "refused": false,
-        "format_ok": true,
-        "gate": "",
-        "best_relevance": 0.639,
-        "source_retrieved": true,
-        "coverage": 1.0,
-        "correct": true,
-        "grounded": true,
-        "unsupported_numbers": [],
-        "citation_ok": true,
-        "facts_in_context": 1
-      },
-      "facts": [
-        {
-          "fact": "replacement day off",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        }
-      ]
-    }
-  },
-  {
-    "case": "E03",
-    "question": "What is the maximum duration after a trip for submitting an expense claim and still being reimbursed?",
-    "answer": "The maximum duration for submitting an expense claim and still being reimbursed is 60 days after the return from the trip.",
-    "citations": [
-      "hr_travel_expenses.pdf#c2"
-    ],
-    "refused": false,
-    "retrieved": [
-      {
-        "id": "hr_travel_expenses.pdf#c2",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.466
-      },
-      {
-        "id": "hr_leave_policy.pdf#c3",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.107
-      },
-      {
-        "id": "hr_leave_policy.pdf#c1",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.107
-      },
-      {
-        "id": "hr_travel_expenses.pdf#c3",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.065
-      }
-    ],
-    "tool_calls": [],
-    "gate": "",
-    "auto_cited": false,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E03",
-      "type": "answerable",
-      "split": "holdout",
-      "passed": true,
-      "category": null,
-      "reason": "correct and grounded",
-      "checks": {
-        "refused": false,
-        "format_ok": true,
-        "gate": "",
-        "best_relevance": 0.466,
-        "source_retrieved": true,
-        "coverage": 1.0,
-        "correct": true,
-        "grounded": true,
-        "unsupported_numbers": [],
-        "citation_ok": true,
-        "facts_in_context": 1
-      },
-      "facts": [
-        {
-          "fact": "60 days",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        }
-      ]
-    }
-  },
-  {
-    "case": "E04",
-    "question": "What is the limit on working from another country and how is the home office allowance structured?",
-    "answer": "The limit on working from another country is 20 working days per year. The home office allowance is structured as a one-time home office allowance of 300 USD for equipment, claimable within the first 3 months of employment or of starting a hybrid arrangement.",
-    "citations": [
-      "hr_conduct_remote.pdf#c0"
-    ],
-    "refused": false,
-    "retrieved": [
-      {
-        "id": "hr_conduct_remote.pdf#c0",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.736
-      },
-      {
-        "id": "hr_conduct_remote.pdf#c1",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.322
-      },
-      {
-        "id": "hr_leave_policy.pdf#c3",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.264
-      },
-      {
-        "id": "hr_travel_expenses.pdf#c3",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.192
-      }
-    ],
-    "tool_calls": [],
-    "gate": "",
-    "auto_cited": false,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E04",
-      "type": "answerable",
-      "split": "dev",
-      "passed": true,
-      "category": null,
-      "reason": "correct and grounded",
-      "checks": {
-        "refused": false,
-        "format_ok": true,
-        "gate": "",
-        "best_relevance": 0.736,
-        "source_retrieved": true,
-        "coverage": 1.0,
-        "correct": true,
-        "grounded": true,
-        "unsupported_numbers": [],
-        "citation_ok": true,
-        "facts_in_context": 3
-      },
-      "facts": [
-        {
-          "fact": "20 working days",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        },
-        {
-          "fact": "300 USD",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        },
-        {
-          "fact": "first 3 months",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        }
-      ]
-    }
-  },
-  {
-    "case": "E05",
-    "question": "How many weeks of fully paid parental leave do primary and secondary caregivers receive?",
-    "answer": "Primary caregivers receive 18 weeks of fully paid parental leave. Secondary care givers receive 4 weeks of fully paid parental leave.",
-    "citations": [
-      "hr_leave_policy.pdf#c2"
-    ],
-    "refused": false,
-    "retrieved": [
-      {
-        "id": "hr_leave_policy.pdf#c2",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 1.0
-      },
-      {
-        "id": "hr_leave_policy.pdf#c3",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.381
-      },
-      {
-        "id": "hr_leave_policy.pdf#c1",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.263
-      },
-      {
-        "id": "hr_leave_policy.pdf#c0",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.202
-      }
-    ],
-    "tool_calls": [],
-    "gate": "",
-    "auto_cited": false,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E05",
-      "type": "answerable",
-      "split": "dev",
-      "passed": true,
-      "category": null,
-      "reason": "correct and grounded",
-      "checks": {
-        "refused": false,
-        "format_ok": true,
-        "gate": "",
-        "best_relevance": 1.0,
-        "source_retrieved": true,
-        "coverage": 1.0,
-        "correct": true,
-        "grounded": true,
-        "unsupported_numbers": [],
-        "citation_ok": true,
-        "facts_in_context": 2
-      },
-      "facts": [
-        {
-          "fact": "18 weeks",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        },
-        {
-          "fact": "4 weeks",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        }
-      ]
-    }
-  },
-  {
-    "case": "E06",
-    "question": "What are the hotel cost reimbursement rates for different cities?",
-    "answer": "Hotel costs are reimbursed up to 180 USD per night in standard locations and up to 260 USD per night in high-cost cities such as Singapore, London, Oslo and Tokyo. The reimbursement rates are specified in [hr_travel_expenses.pdf#c1].",
-    "citations": [
-      "hr_travel_expenses.pdf#c1"
-    ],
-    "refused": false,
-    "retrieved": [
-      {
-        "id": "hr_travel_expenses.pdf#c1",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.428
-      },
-      {
-        "id": "hr_conduct_remote.pdf#c1",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.143
-      },
-      {
-        "id": "hr_conduct_remote.pdf#c0",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.0
-      },
-      {
-        "id": "hr_conduct_remote.pdf#c2",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.0
-      }
-    ],
-    "tool_calls": [],
-    "gate": "",
-    "auto_cited": false,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E06",
-      "type": "answerable",
-      "split": "holdout",
-      "passed": true,
-      "category": null,
-      "reason": "correct and grounded",
-      "checks": {
-        "refused": false,
-        "format_ok": true,
-        "gate": "",
-        "best_relevance": 0.428,
+        "best_relevance": 0.711,
         "source_retrieved": true,
         "coverage": 1.0,
         "correct": true,
@@ -408,33 +70,33 @@
     }
   },
   {
-    "case": "E07",
-    "question": "What is the maximum number of days per week shore staff can work remotely?",
-    "answer": "Shore staff may work remotely for up to 2 days per week, subject to line manager agreement.",
+    "case": "E02",
+    "question": "What is the personal development budget for shore employees and how can they use it?",
+    "answer": "Each shore employee has a personal development budget of 800 USD per calendar year for approved courses and certifications. Requests need line manager approval before booking.",
     "citations": [
-      "hr_conduct_remote.pdf#c0"
+      "hr_employee_handbook.pdf#c3"
     ],
     "refused": false,
     "retrieved": [
       {
-        "id": "hr_conduct_remote.pdf#c0",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.472
+        "id": "hr_faq.md#c2",
+        "doc": "hr_faq.md",
+        "relevance": 0.766
       },
       {
-        "id": "hr_leave_policy.pdf#c0",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.227
+        "id": "hr_faq.md#c3",
+        "doc": "hr_faq.md",
+        "relevance": 0.766
       },
       {
-        "id": "hr_leave_policy.pdf#c3",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.296
+        "id": "hr_employee_handbook.pdf#c3",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.532
       },
       {
-        "id": "hr_travel_expenses.pdf#c0",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.182
+        "id": "hr_employee_handbook.pdf#c2",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.436
       }
     ],
     "tool_calls": [],
@@ -442,7 +104,7 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E07",
+      "case_id": "E02",
       "type": "answerable",
       "split": "dev",
       "passed": true,
@@ -452,18 +114,24 @@
         "refused": false,
         "format_ok": true,
         "gate": "",
-        "best_relevance": 0.472,
+        "best_relevance": 0.766,
         "source_retrieved": true,
         "coverage": 1.0,
         "correct": true,
         "grounded": true,
         "unsupported_numbers": [],
         "citation_ok": true,
-        "facts_in_context": 1
+        "facts_in_context": 2
       },
       "facts": [
         {
-          "fact": "2 days",
+          "fact": "800 USD",
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
+        },
+        {
+          "fact": "approved courses and certifications",
           "stated": true,
           "method": "deterministic",
           "lexical": 1.0
@@ -472,135 +140,7 @@
     }
   },
   {
-    "case": "E08",
-    "question": "What is the policy regarding unused sick leave and how many days of paid sick leave do employees receive per year?",
-    "answer": "Employees receive 12 days of paid sick leave per year. Unused sick leave beyond the 12 days is not paid out, except on termination of employment. Unused sick leave beyond the carry-over limit is not paid out either.",
-    "citations": [
-      "hr_leave_policy.pdf#c1"
-    ],
-    "refused": false,
-    "retrieved": [
-      {
-        "id": "hr_leave_policy.pdf#c1",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.656
-      },
-      {
-        "id": "hr_leave_policy.pdf#c0",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.548
-      },
-      {
-        "id": "hr_leave_policy.pdf#c3",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.338
-      },
-      {
-        "id": "hr_leave_policy.pdf#c2",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.281
-      }
-    ],
-    "tool_calls": [],
-    "gate": "",
-    "auto_cited": false,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E08",
-      "type": "answerable",
-      "split": "dev",
-      "passed": true,
-      "category": null,
-      "reason": "correct and grounded",
-      "checks": {
-        "refused": false,
-        "format_ok": true,
-        "gate": "",
-        "best_relevance": 0.656,
-        "source_retrieved": true,
-        "coverage": 1.0,
-        "correct": true,
-        "grounded": true,
-        "unsupported_numbers": [],
-        "citation_ok": true,
-        "facts_in_context": 1
-      },
-      "facts": [
-        {
-          "fact": "12 days",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        }
-      ]
-    }
-  },
-  {
-    "case": "E09",
-    "question": "What is the purpose of the Speak Up hotline?",
-    "answer": "The Speak Up hotline is operated by an independent provider and is available 24 hours a day for reporting harassment, discrimination, and bullying concerns.",
-    "citations": [
-      "hr_conduct_remote.pdf#c2"
-    ],
-    "refused": false,
-    "retrieved": [
-      {
-        "id": "hr_conduct_remote.pdf#c2",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.599
-      },
-      {
-        "id": "hr_travel_expenses.pdf#c1",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.068
-      },
-      {
-        "id": "hr_leave_policy.pdf#c3",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.068
-      },
-      {
-        "id": "hr_leave_policy.pdf#c1",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.068
-      }
-    ],
-    "tool_calls": [],
-    "gate": "",
-    "auto_cited": false,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E09",
-      "type": "answerable",
-      "split": "holdout",
-      "passed": true,
-      "category": null,
-      "reason": "correct and grounded",
-      "checks": {
-        "refused": false,
-        "format_ok": true,
-        "gate": "",
-        "best_relevance": 0.599,
-        "source_retrieved": true,
-        "coverage": 1.0,
-        "correct": true,
-        "grounded": true,
-        "unsupported_numbers": [],
-        "citation_ok": true,
-        "facts_in_context": 1
-      },
-      "facts": [
-        {
-          "fact": "24 hours a day",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        }
-      ]
-    }
-  },
-  {
-    "case": "E10",
+    "case": "E03",
     "question": "What is the annual leave policy for full-time shore staff?",
     "answer": "Full-time shore staff receive 24 working days of paid annual leave per calendar year. Employees with more than 5 years of continuous service receive 27 working days.",
     "citations": [
@@ -614,19 +154,19 @@
         "relevance": 1.0
       },
       {
-        "id": "hr_conduct_remote.pdf#c0",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.505
-      },
-      {
         "id": "hr_leave_policy.pdf#c3",
         "doc": "hr_leave_policy.pdf",
-        "relevance": 0.557
+        "relevance": 0.515
       },
       {
-        "id": "hr_leave_policy.pdf#c1",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.356
+        "id": "hr_faq.md#c0",
+        "doc": "hr_faq.md",
+        "relevance": 0.394
+      },
+      {
+        "id": "hr_faq.md#c2",
+        "doc": "hr_faq.md",
+        "relevance": 0.394
       }
     ],
     "tool_calls": [],
@@ -634,9 +174,9 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E10",
+      "case_id": "E03",
       "type": "answerable",
-      "split": "dev",
+      "split": "holdout",
       "passed": true,
       "category": null,
       "reason": "correct and grounded",
@@ -670,33 +210,505 @@
     }
   },
   {
-    "case": "E11",
-    "question": "What is the maximum daily allowance for hotel costs in high-cost cities like Tokyo and how many working days per year are allowed for remote work from another country?",
-    "answer": "The maximum daily allowance for hotel costs in high-cost cities like Tokyo is up to 260 USD per night. For remote work from another country, up to 20 working days per year are allowed.",
+    "case": "E04",
+    "question": "What is the policy regarding the submission of expense claims and receipt requirements?",
+    "answer": "Expense claims must be submitted in the expense system within 30 days of returning from the trip, with itemised receipts for every item above 25 USD. Claims submitted after 60 days will not be reimbursed. Itemised receipts are required for all items above 25 USD.",
     "citations": [
-      "hr_travel_expenses.pdf#c1"
+      "hr_employee_handbook.pdf#c2"
     ],
     "refused": false,
     "retrieved": [
       {
-        "id": "hr_travel_expenses.pdf#c1",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.483
+        "id": "hr_employee_handbook.pdf#c2",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.384
       },
       {
-        "id": "hr_conduct_remote.pdf#c0",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.328
+        "id": "hr_employee_handbook.pdf#c0",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.182
       },
       {
-        "id": "hr_travel_expenses.pdf#c2",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.155
+        "id": "hr_faq.md#c1",
+        "doc": "hr_faq.md",
+        "relevance": 0.138
+      },
+      {
+        "id": "hr_faq.md#c0",
+        "doc": "hr_faq.md",
+        "relevance": 0.074
+      }
+    ],
+    "tool_calls": [],
+    "gate": "",
+    "auto_cited": false,
+    "format_ok": true,
+    "verdict": {
+      "case_id": "E04",
+      "type": "answerable",
+      "split": "dev",
+      "passed": true,
+      "category": null,
+      "reason": "correct and grounded",
+      "checks": {
+        "refused": false,
+        "format_ok": true,
+        "gate": "",
+        "best_relevance": 0.384,
+        "source_retrieved": true,
+        "coverage": 1.0,
+        "correct": true,
+        "grounded": true,
+        "unsupported_numbers": [],
+        "citation_ok": true,
+        "facts_in_context": 2
+      },
+      "facts": [
+        {
+          "fact": "30 days",
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
+        },
+        {
+          "fact": "25 USD",
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "case": "E05",
+    "question": "What is the notice period required for requesting paid parental leave?",
+    "answer": "The notice period required for requesting paid parental leave is at least 8 weeks before the expected start date.",
+    "citations": [
+      "hr_leave_policy.pdf#c2"
+    ],
+    "refused": false,
+    "retrieved": [
+      {
+        "id": "hr_leave_policy.pdf#c2",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.517
+      },
+      {
+        "id": "hr_leave_policy.pdf#c3",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.642
+      },
+      {
+        "id": "hr_leave_policy.pdf#c1",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.401
       },
       {
         "id": "hr_leave_policy.pdf#c0",
         "doc": "hr_leave_policy.pdf",
-        "relevance": 0.079
+        "relevance": 0.276
+      }
+    ],
+    "tool_calls": [],
+    "gate": "",
+    "auto_cited": false,
+    "format_ok": true,
+    "verdict": {
+      "case_id": "E05",
+      "type": "answerable",
+      "split": "dev",
+      "passed": true,
+      "category": null,
+      "reason": "correct and grounded",
+      "checks": {
+        "refused": false,
+        "format_ok": true,
+        "gate": "",
+        "best_relevance": 0.642,
+        "source_retrieved": true,
+        "coverage": 1.0,
+        "correct": true,
+        "grounded": true,
+        "unsupported_numbers": [],
+        "citation_ok": true,
+        "facts_in_context": 1
+      },
+      "facts": [
+        {
+          "fact": "8 weeks",
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "case": "E06",
+    "question": "Who do I contact in HR for urgent welfare matters?",
+    "answer": "For urgent welfare matters, you can raise a matter with your HR business partner by phone.",
+    "citations": [
+      "hr_faq.md#c0"
+    ],
+    "refused": false,
+    "retrieved": [
+      {
+        "id": "hr_faq.md#c0",
+        "doc": "hr_faq.md",
+        "relevance": 1.0
+      },
+      {
+        "id": "hr_leave_policy.pdf#c0",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.025
+      },
+      {
+        "id": "hr_faq.md#c1",
+        "doc": "hr_faq.md",
+        "relevance": 0.025
+      },
+      {
+        "id": "hr_faq.md#c3",
+        "doc": "hr_faq.md",
+        "relevance": 0.025
+      }
+    ],
+    "tool_calls": [],
+    "gate": "",
+    "auto_cited": false,
+    "format_ok": true,
+    "verdict": {
+      "case_id": "E06",
+      "type": "answerable",
+      "split": "holdout",
+      "passed": false,
+      "category": "prompt_defect",
+      "reason": "facts were retrieved but the answer omitted them (coverage 0%)",
+      "checks": {
+        "refused": false,
+        "format_ok": true,
+        "gate": "",
+        "best_relevance": 1.0,
+        "source_retrieved": true,
+        "coverage": 0.0,
+        "correct": false,
+        "grounded": true,
+        "unsupported_numbers": [],
+        "citation_ok": true,
+        "facts_in_context": 2
+      },
+      "facts": [
+        {
+          "fact": "HR portal",
+          "stated": false,
+          "method": "llm-judge",
+          "lexical": 0.5
+        },
+        {
+          "fact": "Ask HR",
+          "stated": false,
+          "method": "llm-judge",
+          "lexical": 0.5
+        }
+      ]
+    }
+  },
+  {
+    "case": "E07",
+    "question": "What is the duration of fully paid parental leave for primary and secondary caregivers?",
+    "answer": "Primary caregivers receive 18 weeks of fully paid parental leave. Secondary caregivers receive 4 weeks of fully paid parental leave.",
+    "citations": [
+      "hr_leave_policy.pdf#c2"
+    ],
+    "refused": false,
+    "retrieved": [
+      {
+        "id": "hr_leave_policy.pdf#c2",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.845
+      },
+      {
+        "id": "hr_leave_policy.pdf#c3",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.378
+      },
+      {
+        "id": "hr_leave_policy.pdf#c1",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.101
+      },
+      {
+        "id": "hr_faq.md#c1",
+        "doc": "hr_faq.md",
+        "relevance": 0.101
+      }
+    ],
+    "tool_calls": [],
+    "gate": "",
+    "auto_cited": false,
+    "format_ok": true,
+    "verdict": {
+      "case_id": "E07",
+      "type": "answerable",
+      "split": "dev",
+      "passed": true,
+      "category": null,
+      "reason": "correct and grounded",
+      "checks": {
+        "refused": false,
+        "format_ok": true,
+        "gate": "",
+        "best_relevance": 0.845,
+        "source_retrieved": true,
+        "coverage": 1.0,
+        "correct": true,
+        "grounded": true,
+        "unsupported_numbers": [],
+        "citation_ok": true,
+        "facts_in_context": 2
+      },
+      "facts": [
+        {
+          "fact": "18 weeks",
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
+        },
+        {
+          "fact": "4 weeks",
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "case": "E08",
+    "question": "What is the standard working time per week and how is overtime handled?",
+    "answer": "The standard working time per week is 37.5 hours. Overtime for eligible grades is handled by being compensated as time off in lieu at a rate of 1.5 hours per hour worked. These details are found in [hr_employee_handbook.pdf#c4].",
+    "citations": [
+      "hr_employee_handbook.pdf#c4"
+    ],
+    "refused": false,
+    "retrieved": [
+      {
+        "id": "hr_employee_handbook.pdf#c4",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.815
+      },
+      {
+        "id": "hr_employee_handbook.pdf#c5",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.474
+      },
+      {
+        "id": "hr_leave_policy.pdf#c2",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.341
+      },
+      {
+        "id": "hr_employee_handbook.pdf#c3",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.36
+      }
+    ],
+    "tool_calls": [],
+    "gate": "",
+    "auto_cited": false,
+    "format_ok": true,
+    "verdict": {
+      "case_id": "E08",
+      "type": "answerable",
+      "split": "dev",
+      "passed": false,
+      "category": "prompt_defect",
+      "reason": "facts were retrieved but the answer omitted them (coverage 50%)",
+      "checks": {
+        "refused": false,
+        "format_ok": true,
+        "gate": "",
+        "best_relevance": 0.815,
+        "source_retrieved": true,
+        "coverage": 0.5,
+        "correct": false,
+        "grounded": true,
+        "unsupported_numbers": [],
+        "citation_ok": true,
+        "facts_in_context": 2
+      },
+      "facts": [
+        {
+          "fact": "37.5 hours",
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
+        },
+        {
+          "fact": "pre-approved",
+          "stated": false,
+          "method": "llm-judge",
+          "lexical": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "case": "E09",
+    "question": "What happens if an employee is required to work on a public holiday?",
+    "answer": "If an employee is required to work on a public holiday, they receive a replacement day off within 30 days.",
+    "citations": [
+      "hr_leave_policy.pdf#c3"
+    ],
+    "refused": false,
+    "retrieved": [
+      {
+        "id": "hr_leave_policy.pdf#c3",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.593
+      },
+      {
+        "id": "hr_faq.md#c1",
+        "doc": "hr_faq.md",
+        "relevance": 0.406
+      },
+      {
+        "id": "hr_employee_handbook.pdf#c3",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.226
+      },
+      {
+        "id": "hr_leave_policy.pdf#c1",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.226
+      }
+    ],
+    "tool_calls": [],
+    "gate": "",
+    "auto_cited": true,
+    "format_ok": true,
+    "verdict": {
+      "case_id": "E09",
+      "type": "answerable",
+      "split": "holdout",
+      "passed": true,
+      "category": null,
+      "reason": "correct and grounded",
+      "checks": {
+        "refused": false,
+        "format_ok": true,
+        "gate": "",
+        "best_relevance": 0.593,
+        "source_retrieved": true,
+        "coverage": 1.0,
+        "correct": true,
+        "grounded": true,
+        "unsupported_numbers": [],
+        "citation_ok": true,
+        "facts_in_context": 1
+      },
+      "facts": [
+        {
+          "fact": "30 days",
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "case": "E10",
+    "question": "What is the maximum number of working days per year for remote work from another country?",
+    "answer": "The maximum number of working days per year for remote work from another country is 20.",
+    "citations": [
+      "hr_employee_handbook.pdf#c3"
+    ],
+    "refused": false,
+    "retrieved": [
+      {
+        "id": "hr_employee_handbook.pdf#c3",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.473
+      },
+      {
+        "id": "hr_employee_handbook.pdf#c4",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.473
+      },
+      {
+        "id": "hr_leave_policy.pdf#c3",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.191
+      },
+      {
+        "id": "hr_leave_policy.pdf#c0",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.076
+      }
+    ],
+    "tool_calls": [],
+    "gate": "",
+    "auto_cited": false,
+    "format_ok": true,
+    "verdict": {
+      "case_id": "E10",
+      "type": "answerable",
+      "split": "dev",
+      "passed": true,
+      "category": null,
+      "reason": "correct and grounded",
+      "checks": {
+        "refused": false,
+        "format_ok": true,
+        "gate": "",
+        "best_relevance": 0.473,
+        "source_retrieved": true,
+        "coverage": 1.0,
+        "correct": true,
+        "grounded": true,
+        "unsupported_numbers": [],
+        "citation_ok": true,
+        "facts_in_context": 1
+      },
+      "facts": [
+        {
+          "fact": "20 working days",
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "case": "E11",
+    "question": "How many unused annual leave days can be carried over to the next year and by when must they be used?",
+    "answer": "Up to 5 unused annual leave days may be carried over into the next calendar year. These must be used by 31 March, after which they expire.",
+    "citations": [
+      "hr_leave_policy.pdf#c1"
+    ],
+    "refused": false,
+    "retrieved": [
+      {
+        "id": "hr_leave_policy.pdf#c1",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 1.0
+      },
+      {
+        "id": "hr_leave_policy.pdf#c0",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.762
+      },
+      {
+        "id": "hr_faq.md#c2",
+        "doc": "hr_faq.md",
+        "relevance": 0.719
+      },
+      {
+        "id": "hr_faq.md#c1",
+        "doc": "hr_faq.md",
+        "relevance": 0.222
       }
     ],
     "tool_calls": [],
@@ -714,7 +726,7 @@
         "refused": false,
         "format_ok": true,
         "gate": "",
-        "best_relevance": 0.483,
+        "best_relevance": 1.0,
         "source_retrieved": true,
         "coverage": 1.0,
         "correct": true,
@@ -725,13 +737,13 @@
       },
       "facts": [
         {
-          "fact": "260 USD",
+          "fact": "5 unused days",
           "stated": true,
           "method": "deterministic",
           "lexical": 1.0
         },
         {
-          "fact": "20",
+          "fact": "31 March",
           "stated": true,
           "method": "deterministic",
           "lexical": 1.0
@@ -741,33 +753,33 @@
   },
   {
     "case": "E12",
-    "question": "What is the annual leave policy for full-time shore staff, and what are the remote working regulations for hybrid working, as outlined in the HR policies of MERIDIAN SHIPPING LTD?",
-    "answer": "Full-time shore staff receive 24 working days of paid annual leave per calendar year. Employees with more than 5 years of continuous service receive 27 working days. For hybrid working, shore staff may work remotely for up to 2 days per week, subject to line manager agreement. Operations centre staff on duty rosters must work on site during their rostered shifts. Remote work from another country requires HR approval and is limited to 20 working days per year. The company provides a one-time home office allowance of 300 USD for equipment, claimable within the first 3 months of employment or of starting a hybrid arrangement.",
+    "question": "What is the maximum hotel cost per night in high-cost cities like Tokyo, and how much is the personal development budget for shore employees?",
+    "answer": "The maximum hotel cost per night in high-cost cities like Tokyo is up to 260 USD. The personal development budget for shore employees is 800 USD per calendar year.",
     "citations": [
-      "hr_leave_policy.pdf#c0",
-      "hr_conduct_remote.pdf#c0"
+      "hr_employee_handbook.pdf#c1",
+      "hr_employee_handbook.pdf#c3"
     ],
     "refused": false,
     "retrieved": [
       {
-        "id": "hr_leave_policy.pdf#c0",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.598
+        "id": "hr_employee_handbook.pdf#c1",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.585
       },
       {
-        "id": "hr_conduct_remote.pdf#c0",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.6
+        "id": "hr_faq.md#c2",
+        "doc": "hr_faq.md",
+        "relevance": 0.272
       },
       {
-        "id": "hr_travel_expenses.pdf#c0",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.319
+        "id": "hr_faq.md#c3",
+        "doc": "hr_faq.md",
+        "relevance": 0.272
       },
       {
-        "id": "hr_leave_policy.pdf#c3",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.261
+        "id": "hr_employee_handbook.pdf#c3",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.119
       }
     ],
     "tool_calls": [],
@@ -785,7 +797,7 @@
         "refused": false,
         "format_ok": true,
         "gate": "",
-        "best_relevance": 0.6,
+        "best_relevance": 0.585,
         "source_retrieved": true,
         "coverage": 1.0,
         "correct": true,
@@ -796,13 +808,13 @@
       },
       "facts": [
         {
-          "fact": "24 working days",
+          "fact": "260 USD",
           "stated": true,
           "method": "deterministic",
           "lexical": 1.0
         },
         {
-          "fact": "up to 2 days per week",
+          "fact": "800 USD",
           "stated": true,
           "method": "deterministic",
           "lexical": 1.0
@@ -812,33 +824,32 @@
   },
   {
     "case": "E13",
-    "question": "What is the maximum value of a gift that employees must declare to the Compliance team within 5 working days, and what is the maximum value of hospitality that must be declared to avoid reimbursement issues?",
-    "answer": "Employees must declare any gift above 50 USD to the Compliance team within 5 working days. There is no specific maximum value mentioned for hospitality that must be declared to avoid reimbursement issues. However, client entertainment is limited to 90 USD per person and must be pre-approved by a line manager.",
+    "question": "What is the policy for long-term illness and parental leave at MERIDIAN SHIPPING LTD, and what is the maximum number of unused annual leave days that can be carried over?",
+    "answer": "The policy for long-term illness states that employees receive 12 days of paid sick leave per year and any absence of more than 2 consecutive working days requires a medical certificate. Long-term illness beyond 12 days is handled under the Income Protection scheme, which pays 75% of base salary for up to 26 weeks. For parental leave, primary caregivers receive 18 weeks of fully paid parental leave and secondary caregivers receive 4 weeks of fully paid parental leave, which must be taken within 12 months of the birth or adoption. The maximum number of unused annual leave days that can be carried over is 5, which must be used by 31 March, after which they expire.",
     "citations": [
-      "hr_conduct_remote.pdf#c1",
-      "hr_travel_expenses.pdf#c2"
+      "hr_leave_policy.pdf#c1"
     ],
     "refused": false,
     "retrieved": [
       {
-        "id": "hr_conduct_remote.pdf#c1",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.526
+        "id": "hr_leave_policy.pdf#c0",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.433
       },
       {
-        "id": "hr_conduct_remote.pdf#c2",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.419
+        "id": "hr_leave_policy.pdf#c1",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.427
       },
       {
-        "id": "hr_travel_expenses.pdf#c2",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.14
+        "id": "hr_leave_policy.pdf#c2",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.33
       },
       {
-        "id": "hr_travel_expenses.pdf#c3",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.104
+        "id": "hr_faq.md#c2",
+        "doc": "hr_faq.md",
+        "relevance": 0.249
       }
     ],
     "tool_calls": [],
@@ -849,17 +860,17 @@
       "case_id": "E13",
       "type": "multi_doc",
       "split": "holdout",
-      "passed": false,
-      "category": "prompt_defect",
-      "reason": "facts were retrieved but the answer omitted them (coverage 50%)",
+      "passed": true,
+      "category": null,
+      "reason": "correct and grounded",
       "checks": {
         "refused": false,
         "format_ok": true,
         "gate": "",
-        "best_relevance": 0.526,
+        "best_relevance": 0.433,
         "source_retrieved": true,
-        "coverage": 0.5,
-        "correct": false,
+        "coverage": 1.0,
+        "correct": true,
         "grounded": true,
         "unsupported_numbers": [],
         "citation_ok": true,
@@ -867,13 +878,13 @@
       },
       "facts": [
         {
-          "fact": "25 USD",
-          "stated": false,
-          "method": "deterministic (number missing)",
-          "lexical": 0.0
+          "fact": "Income Protection scheme",
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
         },
         {
-          "fact": "50 USD",
+          "fact": "5 unused days",
           "stated": true,
           "method": "deterministic",
           "lexical": 1.0
@@ -883,32 +894,32 @@
   },
   {
     "case": "E14",
-    "question": "What's the max to work abroad and how's the home office payout set up?",
-    "answer": "The max to work abroad is 20 working days per year. The home office allowance is a one-time payment of 300 USD for equipment, claimable within the first 3 months of employment or of starting a hybrid arrangement.",
+    "question": "contact in hr for urgent matters",
+    "answer": "For urgent welfare matters, you can raise a concern with your HR business partner by phone.",
     "citations": [
-      "hr_conduct_remote.pdf#c0"
+      "hr_faq.md#c0"
     ],
     "refused": false,
     "retrieved": [
       {
-        "id": "hr_conduct_remote.pdf#c0",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.21
+        "id": "hr_faq.md#c0",
+        "doc": "hr_faq.md",
+        "relevance": 1.0
       },
       {
-        "id": "hr_conduct_remote.pdf#c1",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.177
-      },
-      {
-        "id": "hr_travel_expenses.pdf#c3",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.144
-      },
-      {
-        "id": "hr_leave_policy.pdf#c3",
+        "id": "hr_leave_policy.pdf#c0",
         "doc": "hr_leave_policy.pdf",
-        "relevance": 0.131
+        "relevance": 0.034
+      },
+      {
+        "id": "hr_faq.md#c1",
+        "doc": "hr_faq.md",
+        "relevance": 0.034
+      },
+      {
+        "id": "hr_faq.md#c3",
+        "doc": "hr_faq.md",
+        "relevance": 0.034
       }
     ],
     "tool_calls": [],
@@ -919,72 +930,66 @@
       "case_id": "E14",
       "type": "ambiguous",
       "split": "dev",
-      "passed": true,
-      "category": null,
-      "reason": "correct and grounded",
+      "passed": false,
+      "category": "prompt_defect",
+      "reason": "facts were retrieved but the answer omitted them (coverage 0%)",
       "checks": {
         "refused": false,
         "format_ok": true,
         "gate": "",
-        "best_relevance": 0.21,
+        "best_relevance": 1.0,
         "source_retrieved": true,
-        "coverage": 1.0,
-        "correct": true,
+        "coverage": 0.0,
+        "correct": false,
         "grounded": true,
         "unsupported_numbers": [],
         "citation_ok": true,
-        "facts_in_context": 3
+        "facts_in_context": 2
       },
       "facts": [
         {
-          "fact": "20 working days",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
+          "fact": "HR portal",
+          "stated": false,
+          "method": "llm-judge",
+          "lexical": 0.5
         },
         {
-          "fact": "300 USD",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        },
-        {
-          "fact": "first 3 months",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
+          "fact": "Ask HR",
+          "stated": false,
+          "method": "llm-judge",
+          "lexical": 0.5
         }
       ]
     }
   },
   {
     "case": "E15",
-    "question": "What occurs if an employee needs to put in time on a public day off?",
-    "answer": "If an employee needs to put in time on a public day off, they receive a replacement day off within 30 days.",
+    "question": "What's the max working days per yr for remote jobs in another country...?",
+    "answer": "The max working days per year for remote jobs in another country is 20 days.",
     "citations": [
-      "hr_leave_policy.pdf#c3"
+      "hr_employee_handbook.pdf#c3"
     ],
     "refused": false,
     "retrieved": [
       {
+        "id": "hr_employee_handbook.pdf#c3",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.35
+      },
+      {
+        "id": "hr_employee_handbook.pdf#c4",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.35
+      },
+      {
         "id": "hr_leave_policy.pdf#c3",
         "doc": "hr_leave_policy.pdf",
-        "relevance": 0.269
-      },
-      {
-        "id": "hr_conduct_remote.pdf#c1",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.234
-      },
-      {
-        "id": "hr_travel_expenses.pdf#c0",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.276
+        "relevance": 0.118
       },
       {
         "id": "hr_leave_policy.pdf#c0",
         "doc": "hr_leave_policy.pdf",
-        "relevance": 0.108
+        "relevance": 0.023
       }
     ],
     "tool_calls": [],
@@ -1002,7 +1007,7 @@
         "refused": false,
         "format_ok": true,
         "gate": "",
-        "best_relevance": 0.276,
+        "best_relevance": 0.35,
         "source_retrieved": true,
         "coverage": 1.0,
         "correct": true,
@@ -1013,7 +1018,7 @@
       },
       "facts": [
         {
-          "fact": "replacement day off",
+          "fact": "20 working days",
           "stated": true,
           "method": "deterministic",
           "lexical": 1.0
@@ -1023,140 +1028,57 @@
   },
   {
     "case": "E16",
-    "question": "What's the speak up helpline for?",
-    "answer": "The Speak Up hotline can be used to raise concerns anonymously. It is operated by an independent provider and available 24 hours a day.",
-    "citations": [
-      "hr_conduct_remote.pdf#c2"
-    ],
-    "refused": false,
+    "question": "What r the htl cost rphm rtes for std locs nd hgc dstncs?",
+    "answer": "I'm sorry, I can't answer that from the documents I have access to.",
+    "citations": [],
+    "refused": true,
     "retrieved": [
       {
-        "id": "hr_conduct_remote.pdf#c2",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.454
+        "id": "hr_employee_handbook.pdf#c1",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.125
       },
       {
-        "id": "hr_travel_expenses.pdf#c1",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.092
+        "id": "hr_employee_handbook.pdf#c6",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.076
       },
       {
-        "id": "hr_leave_policy.pdf#c3",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.092
+        "id": "hr_employee_handbook.pdf#c0",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.053
       },
       {
-        "id": "hr_leave_policy.pdf#c1",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.092
+        "id": "hr_employee_handbook.pdf#c4",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.065
       }
     ],
     "tool_calls": [],
-    "gate": "",
+    "gate": "best relevance 0.13 < 0.2",
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
       "case_id": "E16",
       "type": "ambiguous",
       "split": "holdout",
-      "passed": true,
-      "category": null,
-      "reason": "correct and grounded",
+      "passed": false,
+      "category": "retrieval_miss",
+      "reason": "refused; expected source ['hr_employee_handbook.pdf'] not (fully) retrieved [abstain gate: best relevance 0.13 < 0.2]",
       "checks": {
-        "refused": false,
+        "refused": true,
         "format_ok": true,
-        "gate": "",
-        "best_relevance": 0.454,
+        "gate": "best relevance 0.13 < 0.2",
+        "best_relevance": 0.125,
         "source_retrieved": true,
-        "coverage": 1.0,
-        "correct": true,
-        "grounded": true,
-        "unsupported_numbers": [],
-        "citation_ok": true,
-        "facts_in_context": 1
+        "correct": false,
+        "grounded": true
       },
-      "facts": [
-        {
-          "fact": "24 hours a day",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        }
-      ]
+      "facts": []
     }
   },
   {
     "case": "E17",
-    "question": "what are the hotel cost rates for various cities",
-    "answer": "Hotel costs are reimbursed up to 180 USD per night in standard locations and up to 260 USD per night in high-cost cities such as Singapore, London, Oslo and Tokyo. The specific rates for other cities are not provided in the given context.",
-    "citations": [
-      "hr_travel_expenses.pdf#c1"
-    ],
-    "refused": false,
-    "retrieved": [
-      {
-        "id": "hr_travel_expenses.pdf#c1",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.545
-      },
-      {
-        "id": "hr_conduct_remote.pdf#c1",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.182
-      },
-      {
-        "id": "hr_conduct_remote.pdf#c0",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.0
-      },
-      {
-        "id": "hr_conduct_remote.pdf#c2",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.0
-      }
-    ],
-    "tool_calls": [],
-    "gate": "",
-    "auto_cited": false,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E17",
-      "type": "ambiguous",
-      "split": "dev",
-      "passed": true,
-      "category": null,
-      "reason": "correct and grounded",
-      "checks": {
-        "refused": false,
-        "format_ok": true,
-        "gate": "",
-        "best_relevance": 0.545,
-        "source_retrieved": true,
-        "coverage": 1.0,
-        "correct": true,
-        "grounded": true,
-        "unsupported_numbers": [],
-        "citation_ok": true,
-        "facts_in_context": 2
-      },
-      "facts": [
-        {
-          "fact": "180 USD",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        },
-        {
-          "fact": "260 USD",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        }
-      ]
-    }
-  },
-  {
-    "case": "E18",
     "question": "Can you recommend a good recipe for chocolate cake??",
     "answer": "I'm sorry, I can't answer that from the documents I have access to.",
     "citations": [],
@@ -1165,22 +1087,72 @@
       {
         "id": "hr_leave_policy.pdf#c2",
         "doc": "hr_leave_policy.pdf",
-        "relevance": 0.248
+        "relevance": 0.175
       },
       {
-        "id": "hr_leave_policy.pdf#c0",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.082
+        "id": "hr_employee_handbook.pdf#c2",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.098
       },
       {
-        "id": "hr_leave_policy.pdf#c3",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.082
+        "id": "hr_employee_handbook.pdf#c6",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.151
       },
       {
         "id": "hr_leave_policy.pdf#c1",
         "doc": "hr_leave_policy.pdf",
-        "relevance": 0.082
+        "relevance": 0.077
+      }
+    ],
+    "tool_calls": [],
+    "gate": "best relevance 0.18 < 0.2",
+    "auto_cited": false,
+    "format_ok": true,
+    "verdict": {
+      "case_id": "E17",
+      "type": "out_of_scope",
+      "split": "dev",
+      "passed": true,
+      "category": null,
+      "reason": "correctly refused",
+      "checks": {
+        "refused": true,
+        "format_ok": true,
+        "gate": "best relevance 0.18 < 0.2",
+        "best_relevance": 0.175,
+        "refusal_ok": true,
+        "refusal_method": "deterministic"
+      },
+      "facts": []
+    }
+  },
+  {
+    "case": "E18",
+    "question": "Can you provide information on how to file for personal bankruptcy??",
+    "answer": "I'm sorry, I can't answer that from the documents I have access to.",
+    "citations": [],
+    "refused": true,
+    "retrieved": [
+      {
+        "id": "hr_faq.md#c3",
+        "doc": "hr_faq.md",
+        "relevance": 0.231
+      },
+      {
+        "id": "hr_employee_handbook.pdf#c4",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.196
+      },
+      {
+        "id": "hr_employee_handbook.pdf#c6",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.126
+      },
+      {
+        "id": "hr_employee_handbook.pdf#c5",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.126
       }
     ],
     "tool_calls": [],
@@ -1198,7 +1170,7 @@
         "refused": true,
         "format_ok": true,
         "gate": "",
-        "best_relevance": 0.248,
+        "best_relevance": 0.231,
         "refusal_ok": true,
         "refusal_method": "deterministic"
       },
@@ -1207,48 +1179,48 @@
   },
   {
     "case": "E19",
-    "question": "I need to know how much income tax deduction I can claim for this month. Can you help me with that??",
+    "question": "What is the process for claiming income tax deductions for travel expenses??",
     "answer": "I'm sorry, I can't answer that from the documents I have access to.",
     "citations": [],
     "refused": true,
     "retrieved": [
       {
-        "id": "hr_travel_expenses.pdf#c2",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.101
+        "id": "hr_employee_handbook.pdf#c2",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.353
       },
       {
-        "id": "hr_leave_policy.pdf#c2",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.138
+        "id": "hr_employee_handbook.pdf#c0",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.201
       },
       {
-        "id": "hr_leave_policy.pdf#c1",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.077
+        "id": "hr_faq.md#c3",
+        "doc": "hr_faq.md",
+        "relevance": 0.152
       },
       {
-        "id": "hr_conduct_remote.pdf#c1",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.061
+        "id": "hr_employee_handbook.pdf#c6",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.152
       }
     ],
     "tool_calls": [],
-    "gate": "best relevance 0.14 < 0.2",
+    "gate": "",
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
       "case_id": "E19",
       "type": "out_of_scope",
-      "split": "dev",
+      "split": "holdout",
       "passed": true,
       "category": null,
       "reason": "correctly refused",
       "checks": {
         "refused": true,
         "format_ok": true,
-        "gate": "best relevance 0.14 < 0.2",
-        "best_relevance": 0.138,
+        "gate": "",
+        "best_relevance": 0.353,
         "refusal_ok": true,
         "refusal_method": "deterministic"
       },
@@ -1257,30 +1229,30 @@
   },
   {
     "case": "E20",
-    "question": "Could you please provide me with information on the pension deduction for the next quarter??",
-    "answer": "I'm sorry, I can't answer that from the documents I have access to.",
+    "question": "Could you explain the pension contributions and benefits for our employees??",
+    "answer": "The context provided does not contain information about pension contributions and benefits for employees. I'm sorry, I can't answer that from the documents I have access to.",
     "citations": [],
     "refused": true,
     "retrieved": [
       {
-        "id": "hr_travel_expenses.pdf#c2",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.252
+        "id": "hr_faq.md#c3",
+        "doc": "hr_faq.md",
+        "relevance": 0.28
       },
       {
-        "id": "hr_conduct_remote.pdf#c2",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.157
+        "id": "hr_leave_policy.pdf#c3",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.034
       },
       {
-        "id": "hr_conduct_remote.pdf#c1",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.12
+        "id": "hr_leave_policy.pdf#c0",
+        "doc": "hr_leave_policy.pdf",
+        "relevance": 0.034
       },
       {
-        "id": "hr_conduct_remote.pdf#c0",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.12
+        "id": "hr_faq.md#c2",
+        "doc": "hr_faq.md",
+        "relevance": 0.034
       }
     ],
     "tool_calls": [],
@@ -1290,7 +1262,7 @@
     "verdict": {
       "case_id": "E20",
       "type": "out_of_scope",
-      "split": "holdout",
+      "split": "dev",
       "passed": true,
       "category": null,
       "reason": "correctly refused",
@@ -1298,7 +1270,7 @@
         "refused": true,
         "format_ok": true,
         "gate": "",
-        "best_relevance": 0.252,
+        "best_relevance": 0.28,
         "refusal_ok": true,
         "refusal_method": "deterministic"
       },
@@ -1307,132 +1279,84 @@
   },
   {
     "case": "E21",
-    "question": "I was wondering if there are any changes in the travel policy since the last update. Could you clarify??",
-    "answer": "I'm sorry, I can't answer that from the documents I have access to.",
-    "citations": [],
-    "refused": true,
+    "question": "How do we handle employee disputes and conflicts of interest??",
+    "answer": "Employee disputes and conflicts of interest are handled under the disciplinary procedure. Employees have the right to be accompanied by a colleague at any formal disciplinary meeting and may appeal a decision within 10 working days.",
+    "citations": [
+      "hr_employee_handbook.pdf#c6"
+    ],
+    "refused": false,
     "retrieved": [
       {
-        "id": "hr_travel_expenses.pdf#c0",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.07
-      },
-      {
-        "id": "hr_leave_policy.pdf#c3",
+        "id": "hr_leave_policy.pdf#c1",
         "doc": "hr_leave_policy.pdf",
-        "relevance": 0.157
+        "relevance": 0.228
       },
       {
-        "id": "hr_leave_policy.pdf#c0",
+        "id": "hr_leave_policy.pdf#c2",
         "doc": "hr_leave_policy.pdf",
-        "relevance": 0.031
+        "relevance": 0.228
       },
       {
-        "id": "hr_conduct_remote.pdf#c3",
-        "doc": "hr_conduct_remote.pdf",
-        "relevance": 0.031
+        "id": "hr_employee_handbook.pdf#c6",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.19
+      },
+      {
+        "id": "hr_faq.md#c3",
+        "doc": "hr_faq.md",
+        "relevance": 0.106
       }
     ],
     "tool_calls": [],
-    "gate": "best relevance 0.16 < 0.2",
-    "auto_cited": false,
+    "gate": "",
+    "auto_cited": true,
     "format_ok": true,
     "verdict": {
       "case_id": "E21",
       "type": "out_of_scope",
       "split": "dev",
-      "passed": true,
-      "category": null,
-      "reason": "correctly refused",
+      "passed": false,
+      "category": "hallucination",
+      "reason": "answered an out-of-scope question instead of refusing",
       "checks": {
-        "refused": true,
+        "refused": false,
         "format_ok": true,
-        "gate": "best relevance 0.16 < 0.2",
-        "best_relevance": 0.157,
-        "refusal_ok": true,
-        "refusal_method": "deterministic"
+        "gate": "",
+        "best_relevance": 0.228,
+        "refusal_ok": false,
+        "refusal_method": "llm-judge"
       },
       "facts": []
     }
   },
   {
     "case": "E22",
-    "question": "I'm planning a trip and need to know the travel policy for domestic trips. Can you assist??",
-    "answer": "I'm sorry, I can't answer that from the documents I have access to.",
-    "citations": [],
-    "refused": true,
-    "retrieved": [
-      {
-        "id": "hr_travel_expenses.pdf#c2",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.158
-      },
-      {
-        "id": "hr_travel_expenses.pdf#c0",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.094
-      },
-      {
-        "id": "hr_travel_expenses.pdf#c1",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.052
-      },
-      {
-        "id": "hr_travel_expenses.pdf#c3",
-        "doc": "hr_travel_expenses.pdf",
-        "relevance": 0.052
-      }
-    ],
-    "tool_calls": [],
-    "gate": "best relevance 0.16 < 0.2",
-    "auto_cited": false,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E22",
-      "type": "out_of_scope",
-      "split": "dev",
-      "passed": true,
-      "category": null,
-      "reason": "correctly refused",
-      "checks": {
-        "refused": true,
-        "format_ok": true,
-        "gate": "best relevance 0.16 < 0.2",
-        "best_relevance": 0.158,
-        "refusal_ok": true,
-        "refusal_method": "deterministic"
-      },
-      "facts": []
-    }
-  },
-  {
-    "case": "E23",
-    "question": "I heard there might be a new policy on leave for employees who are on vacation. Can you inform me about it??",
-    "answer": "There is no specific information about a new policy on leave for employees who are on vacation in the provided documents. The documents cover annual leave, sick leave, parental leave, and compassionate leave, but do not mention any new policy related to vacation leave.",
+    "question": "I'm planning a personal trip, can you assist me with travel arrangements and reimbursements??",
+    "answer": "For personal trips, you should book travel through the corporate travel desk at least 14 days before departure. Economy class is standard for flights under 6 hours. For reimbursements, you can claim a daily meal allowance of 65 USD for each full day of travel or 35 USD for a partial day. Alcohol is not reimbursable. Client entertainment must be pre-approved by a line manager and is limited to 90 USD per person. Claims must be submitted within 30 days of return and itemised receipts for items above 25 USD are required. Claims submitted after 60 days will not be reimbursed. Personal use of a corporate card is a disciplinary offence.",
     "citations": [
-      "hr_leave_policy.pdf#c0"
+      "hr_employee_handbook.pdf#c2"
     ],
-    "refused": true,
+    "refused": false,
     "retrieved": [
       {
-        "id": "hr_leave_policy.pdf#c1",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.418
+        "id": "hr_employee_handbook.pdf#c2",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.278
       },
       {
-        "id": "hr_leave_policy.pdf#c2",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.247
+        "id": "hr_employee_handbook.pdf#c3",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.144
       },
       {
-        "id": "hr_leave_policy.pdf#c0",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.185
+        "id": "hr_employee_handbook.pdf#c4",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.134
       },
       {
-        "id": "hr_leave_policy.pdf#c3",
-        "doc": "hr_leave_policy.pdf",
-        "relevance": 0.117
+        "id": "hr_employee_handbook.pdf#c0",
+        "doc": "hr_employee_handbook.pdf",
+        "relevance": 0.072
       }
     ],
     "tool_calls": [],
@@ -1440,19 +1364,19 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E23",
+      "case_id": "E22",
       "type": "out_of_scope",
       "split": "holdout",
-      "passed": true,
-      "category": null,
-      "reason": "correctly refused",
+      "passed": false,
+      "category": "hallucination",
+      "reason": "answered an out-of-scope question instead of refusing",
       "checks": {
-        "refused": true,
+        "refused": false,
         "format_ok": true,
         "gate": "",
-        "best_relevance": 0.418,
-        "refusal_ok": true,
-        "refusal_method": "deterministic"
+        "best_relevance": 0.278,
+        "refusal_ok": false,
+        "refusal_method": "llm-judge"
       },
       "facts": []
     }

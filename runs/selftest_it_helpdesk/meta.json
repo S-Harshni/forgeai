@@ -1,0 +1,14 @@
+{
+  "name": "selftest_it_helpdesk",
+  "build_id": "FG-261130-A06F",
+  "created_at": 1795982723.273928,
+  "finished_at": 1795983036.8859499,
+  "docs_dir": "demos/_holdout_it/docs",
+  "max_iters": 3,
+  "provider": "ollama",
+  "generator": "qwen2.5:3b",
+  "judge": "llama3.2:3b",
+  "mode": "auto",
+  "pid": 19335,
+  "status": "done"
+}

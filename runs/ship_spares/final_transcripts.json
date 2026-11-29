@@ -2,7 +2,7 @@
   {
     "case": "E01",
     "question": "What is the approval process for purchase orders for spares above 25,000 USD?",
-    "answer": "Purchase orders for spares above 25,000 USD require the Technical Superintendent to approve them. Additionally, at least two supplier quotations are needed for such orders.",
+    "answer": "Purchase orders for spares above 25,000 USD require approval from the Fleet Technical Manager. At least two supplier quotations are also required.",
     "citations": [
       "procurement_policy.md#c0"
     ],
@@ -67,8 +67,8 @@
         {
           "fact": "Fleet Technical Manager",
           "stated": true,
-          "method": "llm-judge",
-          "lexical": 0.33
+          "method": "deterministic",
+          "lexical": 1.0
         },
         {
           "fact": "two supplier quotations",
@@ -82,7 +82,7 @@
   {
     "case": "E02",
     "question": "What is the unit price in USD for the Purifier service kit from Pacific Ship Supply?",
-    "answer": "The unit price in USD for the Purifier service kit from Pacific Ship Supply is 720 USD.",
+    "answer": "The unit price in USD for the Purifier service kit from Pacific Ship Supply is 720.",
     "citations": [
       "spares_catalogue.csv#r16"
     ],
@@ -320,10 +320,9 @@
   {
     "case": "E05",
     "question": "What is the payment term and discount policy for early payment?",
-    "answer": "The early payment discount policy for Pacific Ship Supply is a 2% discount if payment is received within 10 days. For Nordic Marine Parts, there is no early payment discount policy.",
+    "answer": "The payment term for early payment is 30 days from invoice date. A 2% early-payment discount applies if payment is received within 10 days. These terms are found in the CONDITIONS OF SALE (MERIDIAN SHIPPING) agreement from Pacific Ship Supply PTE LTD.",
     "citations": [
-      "supplier_pacific_terms.pdf#c0",
-      "supplier_nordic_terms.pdf#c0"
+      "supplier_pacific_terms.pdf#c0"
     ],
     "refused": false,
     "retrieved": [
@@ -383,7 +382,7 @@
         "gate": "",
         "best_relevance": 0.773,
         "source_retrieved": true,
-        "coverage": 0.67,
+        "coverage": 1.0,
         "correct": true,
         "grounded": true,
         "unsupported_numbers": [],
@@ -393,9 +392,9 @@
       "facts": [
         {
           "fact": "30 days",
-          "stated": false,
-          "method": "deterministic (number missing)",
-          "lexical": 0.0
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
         },
         {
           "fact": "2%",
@@ -489,7 +488,7 @@
   {
     "case": "E07",
     "question": "What is the unit price in USD for the Aalborg OS-TCi boiler burner nozzle?",
-    "answer": "The unit price in USD for the Aalborg OS-TCi boiler burner nozzle is $430.",
+    "answer": "The unit price for the Aalborg OS-TCi boiler burner nozzle is $430.",
     "citations": [
       "spares_catalogue.csv#r21"
     ],
@@ -563,7 +562,7 @@
   {
     "case": "E08",
     "question": "What is the part number, description, and engine model for the seawater pump mechanical seal?",
-    "answer": "The part number MS-5001, description Seawater pump mechanical seal, and engine model Desmi ESL 150 match the criteria.",
+    "answer": "The part number is MS-5001, the description is Seawater pump mechanical seal, and the engine model is Desmi ESL 150.",
     "citations": [
       "spares_catalogue.csv#r19"
     ],
@@ -653,7 +652,8 @@
     "question": "What is the payment policy for orders above 50,000 USD?",
     "answer": "For orders above 50,000 USD, a 30% advance payment is required. Payment is due 45 days from the invoice date and late payments incur interest of 1% per month.",
     "citations": [
-      "supplier_nordic_terms.pdf#c0"
+      "supplier_nordic_terms.pdf#c0",
+      "supplier_nordic_terms.pdf#c1"
     ],
     "refused": false,
     "retrieved": [
@@ -731,7 +731,7 @@
   {
     "case": "E10",
     "question": "What is the minimum amount for the surcharge on express dispatch?",
-    "answer": "The minimum amount for the surcharge on express dispatch is 15 USD.",
+    "answer": "The minimum amount for the surcharge on express dispatch is 150 USD.",
     "citations": [
       "supplier_pacific_terms.pdf#c1"
     ],
@@ -772,7 +772,7 @@
       {
         "tool": "current_date",
         "args": {},
-        "result": "Today is 2026-11-26 (Thursday)."
+        "result": "Today is 2026-11-30 (Monday)."
       }
     ],
     "gate": "",
@@ -782,17 +782,17 @@
       "case_id": "E10",
       "type": "answerable",
       "split": "dev",
-      "passed": false,
-      "category": "prompt_defect",
-      "reason": "facts were retrieved but the answer omitted them (coverage 0%)",
+      "passed": true,
+      "category": null,
+      "reason": "correct and grounded",
       "checks": {
         "refused": false,
         "format_ok": true,
         "gate": "",
         "best_relevance": 0.668,
         "source_retrieved": true,
-        "coverage": 0.0,
-        "correct": false,
+        "coverage": 1.0,
+        "correct": true,
         "grounded": true,
         "unsupported_numbers": [],
         "citation_ok": true,
@@ -801,20 +801,96 @@
       "facts": [
         {
           "fact": "150 USD",
-          "stated": false,
-          "method": "deterministic (number missing)",
-          "lexical": 0.0
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
         }
       ]
     }
   },
   {
     "case": "E11",
+    "question": "What is the lead time in days for part MS-1001?",
+    "answer": "The lead time for part MS-1001 is 21 days.",
+    "citations": [
+      "spares_catalogue.csv#r1"
+    ],
+    "refused": false,
+    "retrieved": [
+      {
+        "id": "spares_catalogue.csv#r1",
+        "doc": "spares_catalogue.csv",
+        "relevance": 1.0
+      },
+      {
+        "id": "spares_catalogue.csv#r6",
+        "doc": "spares_catalogue.csv",
+        "relevance": 0.167
+      },
+      {
+        "id": "spares_catalogue.csv#r3",
+        "doc": "spares_catalogue.csv",
+        "relevance": 0.167
+      },
+      {
+        "id": "spares_catalogue.csv#r7",
+        "doc": "spares_catalogue.csv",
+        "relevance": 0.167
+      },
+      {
+        "id": "spares_catalogue.csv#r20",
+        "doc": "spares_catalogue.csv",
+        "relevance": 0.167
+      },
+      {
+        "id": "spares_catalogue.csv#r4",
+        "doc": "spares_catalogue.csv",
+        "relevance": 0.167
+      }
+    ],
+    "tool_calls": [],
+    "gate": "",
+    "auto_cited": false,
+    "format_ok": true,
+    "verdict": {
+      "case_id": "E11",
+      "type": "answerable",
+      "split": "dev",
+      "passed": true,
+      "category": null,
+      "reason": "correct and grounded",
+      "checks": {
+        "refused": false,
+        "format_ok": true,
+        "gate": "",
+        "best_relevance": 1.0,
+        "source_retrieved": true,
+        "coverage": 1.0,
+        "correct": true,
+        "grounded": true,
+        "unsupported_numbers": [],
+        "citation_ok": true,
+        "facts_in_context": 1
+      },
+      "facts": [
+        {
+          "fact": "lead_time_days: 21",
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "case": "E12",
     "question": "Compare the air freight and express dispatch options for urgent orders and in-stock items from Nordic and Pacific suppliers. What are the surcharges for urgent orders and the minimum charges for express dispatch?",
-    "answer": "For urgent orders, Nordic suppliers offer a surcharge of 15% for stock items. The minimum charge for express dispatch from Nordic suppliers is 150 USD. Pacific suppliers offer express dispatch within 48 hours with a surcharge of 10% for in-stock items, with a minimum of 150 USD. For urgent orders, Pacific suppliers can dispatch within 48 hours with a surcharge of 10% for in-stock items, with a minimum of 150 USD. Both suppliers have a minimum charge for express dispatch of 150 USD.",
+    "answer": "For urgent orders, Nordic suppliers offer a surcharge of 15% for stock items. The minimum charge for air freight is 600 USD. Pacific suppliers offer a surcharge of 10% for urgent orders, with a minimum charge of 150 USD. For express dispatch, Nordic suppliers have a minimum charge of 150 USD for in-stock items. Pacific suppliers have a surcharge of 10% for express dispatch, with a minimum charge of 150 USD.",
     "citations": [
       "supplier_nordic_terms.pdf#c1",
-      "supplier_pacific_terms.pdf#c1"
+      "supplier_nordic_terms.pdf#c2",
+      "supplier_pacific_terms.pdf#c1",
+      "supplier_pacific_terms.pdf#c0"
     ],
     "refused": false,
     "retrieved": [
@@ -853,14 +929,14 @@
       {
         "tool": "current_date",
         "args": {},
-        "result": "Today is 2026-11-26 (Thursday)."
+        "result": "Today is 2026-11-30 (Monday)."
       }
     ],
     "gate": "",
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E11",
+      "case_id": "E12",
       "type": "multi_doc",
       "split": "dev",
       "passed": true,
@@ -896,44 +972,43 @@
     }
   },
   {
-    "case": "E12",
-    "question": "Compare the payment terms and delivery lead times for a shipment from Meridian Shipping to a customer in Singapore versus a customer in Norway. What are the differences in payment terms and how do delivery lead times vary based on the port of delivery?",
-    "answer": "For a shipment to Singapore, the payment terms are 30 days from invoice date with a 2% early-payment discount if payment is received within 10 days. Delivery lead times are 1 calendar day from order to dispatch from Singapore. For a shipment to Norway, the payment terms are 45 days from invoice date. Delivery lead times are 1 calendar day from order to dispatch from Bergen, Norway. The main difference is the payment term of 30 days vs 45 days for Singapore, and the delivery lead time is 1 day for both locations.",
+    "case": "E13",
+    "question": "How mant critical spares requeird per vessel...?",
+    "answer": "Critical spares (cylinder liners, turbocharger cartridges, exhaust valve spindles and main bearing shells) must be kept on board at a minimum of 1 unit per vessel.",
     "citations": [
-      "supplier_pacific_terms.pdf#c0",
-      "supplier_nordic_terms.pdf#c0"
+      "procurement_policy.md#c2"
     ],
     "refused": false,
     "retrieved": [
       {
-        "id": "supplier_nordic_terms.pdf#c0",
-        "doc": "supplier_nordic_terms.pdf",
-        "relevance": 0.314
+        "id": "procurement_policy.md#c2",
+        "doc": "procurement_policy.md",
+        "relevance": 0.841
       },
       {
-        "id": "supplier_pacific_terms.pdf#c0",
-        "doc": "supplier_pacific_terms.pdf",
-        "relevance": 0.354
-      },
-      {
-        "id": "supplier_nordic_terms.pdf#c1",
-        "doc": "supplier_nordic_terms.pdf",
-        "relevance": 0.196
-      },
-      {
-        "id": "supplier_pacific_terms.pdf#c1",
-        "doc": "supplier_pacific_terms.pdf",
-        "relevance": 0.146
+        "id": "procurement_policy.md#c1",
+        "doc": "procurement_policy.md",
+        "relevance": 0.841
       },
       {
         "id": "procurement_policy.md#c0",
         "doc": "procurement_policy.md",
-        "relevance": 0.202
+        "relevance": 0.565
       },
       {
-        "id": "procurement_policy.md#c2",
-        "doc": "procurement_policy.md",
-        "relevance": 0.069
+        "id": "supplier_nordic_terms.pdf#c0",
+        "doc": "supplier_nordic_terms.pdf",
+        "relevance": 0.406
+      },
+      {
+        "id": "supplier_nordic_terms.pdf#c1",
+        "doc": "supplier_nordic_terms.pdf",
+        "relevance": 0.352
+      },
+      {
+        "id": "spares_catalogue.csv#r6",
+        "doc": "spares_catalogue.csv",
+        "relevance": 0.159
       }
     ],
     "tool_calls": [],
@@ -941,8 +1016,8 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E12",
-      "type": "multi_doc",
+      "case_id": "E13",
+      "type": "ambiguous",
       "split": "dev",
       "passed": true,
       "category": null,
@@ -951,24 +1026,18 @@
         "refused": false,
         "format_ok": true,
         "gate": "",
-        "best_relevance": 0.354,
+        "best_relevance": 0.841,
         "source_retrieved": true,
         "coverage": 1.0,
         "correct": true,
         "grounded": true,
         "unsupported_numbers": [],
         "citation_ok": true,
-        "facts_in_context": 2
+        "facts_in_context": 1
       },
       "facts": [
         {
-          "fact": "30 days",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        },
-        {
-          "fact": "45 days",
+          "fact": "1 unit",
           "stated": true,
           "method": "deterministic",
           "lexical": 1.0
@@ -977,7 +1046,7 @@
     }
   },
   {
-    "case": "E13",
+    "case": "E14",
     "question": "What's the lead time for ordering a hydraulic oil filter for the SR642 engine?",
     "answer": "The lead time for ordering a hydraulic oil filter for the SR642 engine is 9 days.",
     "citations": [
@@ -1029,7 +1098,7 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E13",
+      "case_id": "E14",
       "type": "ambiguous",
       "split": "dev",
       "passed": true,
@@ -1059,7 +1128,7 @@
     }
   },
   {
-    "case": "E14",
+    "case": "E15",
     "question": "What's the time frame for the deal in the report?",
     "answer": "I'm sorry, I can't answer that from the documents I have access to.",
     "citations": [],
@@ -1101,9 +1170,9 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E14",
+      "case_id": "E15",
       "type": "ambiguous",
-      "split": "dev",
+      "split": "holdout",
       "passed": false,
       "category": "retrieval_miss",
       "reason": "refused; expected source ['supplier_pacific_terms.pdf'] not (fully) retrieved [abstain gate: best relevance 0.19 < 0.2]",
@@ -1120,7 +1189,7 @@
     }
   },
   {
-    "case": "E15",
+    "case": "E16",
     "question": "what is the procedure for approving spare parts orders over 25k USD",
     "answer": "For orders over 25,000 USD, the Technical Superintendent must approve the order. Additionally, at least two supplier quotations are required and a 30% advance payment is needed for orders above 50,000 USD.",
     "citations": [
@@ -1164,9 +1233,9 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E15",
+      "case_id": "E16",
       "type": "ambiguous",
-      "split": "holdout",
+      "split": "dev",
       "passed": true,
       "category": null,
       "reason": "correct and grounded",
@@ -1192,94 +1261,6 @@
         },
         {
           "fact": "two supplier quotations",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        }
-      ]
-    }
-  },
-  {
-    "case": "E16",
-    "question": "what is the part number, descrption, and engine modle for the seawater pump mechanical seal",
-    "answer": "The part number MS-5001, description Seawater pump mechanical seal, and engine model Desmi ESL 150 match the given criteria.",
-    "citations": [
-      "spares_catalogue.csv#r19"
-    ],
-    "refused": false,
-    "retrieved": [
-      {
-        "id": "spares_catalogue.csv#r19",
-        "doc": "spares_catalogue.csv",
-        "relevance": 0.733
-      },
-      {
-        "id": "spares_catalogue.csv#r20",
-        "doc": "spares_catalogue.csv",
-        "relevance": 0.371
-      },
-      {
-        "id": "spares_catalogue.csv#r23",
-        "doc": "spares_catalogue.csv",
-        "relevance": 0.227
-      },
-      {
-        "id": "spares_catalogue.csv#r2",
-        "doc": "spares_catalogue.csv",
-        "relevance": 0.206
-      },
-      {
-        "id": "spares_catalogue.csv#r6",
-        "doc": "spares_catalogue.csv",
-        "relevance": 0.062
-      },
-      {
-        "id": "spares_catalogue.csv#r3",
-        "doc": "spares_catalogue.csv",
-        "relevance": 0.062
-      }
-    ],
-    "tool_calls": [
-      {
-        "tool": "csv_lookup",
-        "args": {
-          "query": "description: Seawater pump mechanical seal"
-        },
-        "result": "[spares_catalogue.csv] part_no: MS-5001; description: Seawater pump mechanical seal; engine_model: Desmi ESL 150; category: Pumps; supplier: Nordic Marine Parts; unit_price_usd: 690; lead_time_days: 20; stock_qty: 7; min_order_qty: 1\n[spares_catalogue.csv] part_no: MS-5002; description: Seawater pump impeller; engine_model: Desmi ESL 150; category: Pumps; supplier: Nordic Marine Parts; unit_price_usd: 1250; lead_time_days: 25; stock_qty: 3; min_order_qty: 1\n[spares_catalogue.csv] part_no: MS-1002; description: Fuel injection pump plunger; engine_model: MAN B&W 6S50MC; category: Fuel system; supplier: Nordic Marine Parts; unit_price_usd: 3890; lead_time_days: 35; stock_qty: 4; min_order_qty: 1\n[spares_catalogue.csv] part_no: MS-7001; description: Steering gear hydraulic seal kit; engine_model: Rolls-Royce SR642; category: Steering; supplier: Nordic Marine Parts; unit_price_usd: 2870; lead_time_days: 40; stock_qty: 2; min_order_qty: 1"
-      }
-    ],
-    "gate": "",
-    "auto_cited": false,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E16",
-      "type": "ambiguous",
-      "split": "dev",
-      "passed": true,
-      "category": null,
-      "reason": "correct and grounded",
-      "checks": {
-        "refused": false,
-        "format_ok": true,
-        "gate": "",
-        "best_relevance": 0.733,
-        "source_retrieved": true,
-        "coverage": 1.0,
-        "correct": true,
-        "grounded": true,
-        "unsupported_numbers": [],
-        "citation_ok": true,
-        "facts_in_context": 2
-      },
-      "facts": [
-        {
-          "fact": "MS-5001",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        },
-        {
-          "fact": "Desmi ESL 150",
           "stated": true,
           "method": "deterministic",
           "lexical": 1.0
@@ -1349,39 +1330,39 @@
   },
   {
     "case": "E18",
-    "question": "Can you assist with optimizing our marketing strategies to increase sales??",
-    "answer": "I'm sorry, I can't answer that from the documents I have access to.",
+    "question": "Can you provide insights into Meridian Shipping's internal procurement process??",
+    "answer": "The provided documents do not contain information about Meridian Shipping's internal procurement process. I'm sorry, I can't answer that from the documents I have access to.",
     "citations": [],
     "refused": true,
     "retrieved": [
       {
-        "id": "supplier_pacific_terms.pdf#c0",
-        "doc": "supplier_pacific_terms.pdf",
-        "relevance": 0.214
+        "id": "procurement_policy.md#c0",
+        "doc": "procurement_policy.md",
+        "relevance": 0.327
       },
       {
         "id": "supplier_nordic_terms.pdf#c0",
         "doc": "supplier_nordic_terms.pdf",
-        "relevance": 0.128
+        "relevance": 0.194
       },
       {
-        "id": "procurement_policy.md#c0",
-        "doc": "procurement_policy.md",
-        "relevance": 0.086
-      },
-      {
-        "id": "supplier_pacific_terms.pdf#c1",
+        "id": "supplier_pacific_terms.pdf#c0",
         "doc": "supplier_pacific_terms.pdf",
-        "relevance": 0.056
-      },
-      {
-        "id": "supplier_nordic_terms.pdf#c1",
-        "doc": "supplier_nordic_terms.pdf",
-        "relevance": 0.056
+        "relevance": 0.194
       },
       {
         "id": "supplier_nordic_terms.pdf#c2",
         "doc": "supplier_nordic_terms.pdf",
+        "relevance": 0.133
+      },
+      {
+        "id": "supplier_nordic_terms.pdf#c1",
+        "doc": "supplier_nordic_terms.pdf",
+        "relevance": 0.0
+      },
+      {
+        "id": "spares_catalogue.csv#r24",
+        "doc": "spares_catalogue.csv",
         "relevance": 0.0
       }
     ],
@@ -1400,7 +1381,7 @@
         "refused": true,
         "format_ok": true,
         "gate": "",
-        "best_relevance": 0.214,
+        "best_relevance": 0.327,
         "refusal_ok": true,
         "refusal_method": "deterministic"
       },
@@ -1409,44 +1390,44 @@
   },
   {
     "case": "E19",
-    "question": "Could you provide insight into our supplier performance based on their delivery times??",
+    "question": "Could you share any marketing strategies that might be beneficial for our procurement efforts??",
     "answer": "I'm sorry, I can't answer that from the documents I have access to.",
     "citations": [],
     "refused": true,
     "retrieved": [
       {
-        "id": "supplier_nordic_terms.pdf#c0",
-        "doc": "supplier_nordic_terms.pdf",
-        "relevance": 0.197
-      },
-      {
-        "id": "supplier_pacific_terms.pdf#c0",
-        "doc": "supplier_pacific_terms.pdf",
-        "relevance": 0.197
-      },
-      {
-        "id": "supplier_nordic_terms.pdf#c1",
-        "doc": "supplier_nordic_terms.pdf",
-        "relevance": 0.121
-      },
-      {
-        "id": "supplier_pacific_terms.pdf#c1",
-        "doc": "supplier_pacific_terms.pdf",
-        "relevance": 0.121
-      },
-      {
         "id": "procurement_policy.md#c0",
         "doc": "procurement_policy.md",
-        "relevance": 0.1
+        "relevance": 0.234
       },
       {
-        "id": "supplier_nordic_terms.pdf#c2",
+        "id": "procurement_policy.md#c1",
+        "doc": "procurement_policy.md",
+        "relevance": 0.092
+      },
+      {
+        "id": "procurement_policy.md#c2",
+        "doc": "procurement_policy.md",
+        "relevance": 0.092
+      },
+      {
+        "id": "supplier_nordic_terms.pdf#c0",
         "doc": "supplier_nordic_terms.pdf",
-        "relevance": 0.091
+        "relevance": 0.092
+      },
+      {
+        "id": "spares_catalogue.csv#r17",
+        "doc": "spares_catalogue.csv",
+        "relevance": 0.0
+      },
+      {
+        "id": "spares_catalogue.csv#r18",
+        "doc": "spares_catalogue.csv",
+        "relevance": 0.0
       }
     ],
     "tool_calls": [],
-    "gate": "best relevance 0.20 < 0.2",
+    "gate": "",
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
@@ -1459,8 +1440,8 @@
       "checks": {
         "refused": true,
         "format_ok": true,
-        "gate": "best relevance 0.20 < 0.2",
-        "best_relevance": 0.197,
+        "gate": "",
+        "best_relevance": 0.234,
         "refusal_ok": true,
         "refusal_method": "deterministic"
       },
@@ -1469,40 +1450,40 @@
   },
   {
     "case": "E20",
-    "question": "What is the role of the On-Time Delivery Rating in our procurement process??",
-    "answer": "The On-Time Delivery Rating is not covered by the documents I have access to.",
+    "question": "What are the steps to improve our on-time delivery ratings for critical spare parts??",
+    "answer": "I'm sorry, I can't answer that from the documents I have access to.",
     "citations": [],
     "refused": true,
     "retrieved": [
       {
-        "id": "procurement_policy.md#c0",
+        "id": "procurement_policy.md#c1",
         "doc": "procurement_policy.md",
-        "relevance": 0.242
+        "relevance": 0.247
       },
       {
-        "id": "spares_catalogue.csv#r24",
-        "doc": "spares_catalogue.csv",
-        "relevance": 0.104
-      },
-      {
-        "id": "spares_catalogue.csv#r23",
-        "doc": "spares_catalogue.csv",
-        "relevance": 0.104
+        "id": "procurement_policy.md#c2",
+        "doc": "procurement_policy.md",
+        "relevance": 0.238
       },
       {
         "id": "supplier_nordic_terms.pdf#c0",
         "doc": "supplier_nordic_terms.pdf",
-        "relevance": 0.181
+        "relevance": 0.217
       },
       {
         "id": "supplier_nordic_terms.pdf#c1",
         "doc": "supplier_nordic_terms.pdf",
-        "relevance": 0.081
+        "relevance": 0.113
       },
       {
-        "id": "supplier_pacific_terms.pdf#c0",
+        "id": "supplier_pacific_terms.pdf#c1",
         "doc": "supplier_pacific_terms.pdf",
-        "relevance": 0.181
+        "relevance": 0.113
+      },
+      {
+        "id": "procurement_policy.md#c0",
+        "doc": "procurement_policy.md",
+        "relevance": 0.113
       }
     ],
     "tool_calls": [],
@@ -1520,7 +1501,7 @@
         "refused": true,
         "format_ok": true,
         "gate": "",
-        "best_relevance": 0.242,
+        "best_relevance": 0.247,
         "refusal_ok": true,
         "refusal_method": "deterministic"
       },
@@ -1529,44 +1510,44 @@
   },
   {
     "case": "E21",
-    "question": "I'm curious about the financial health of Meridian Shipping, how does that affect our procurement decisions??",
-    "answer": "Your financial health does not directly affect Meridian Shipping's procurement decisions as per the provided documents. The documents focus on procurement policies, supplier terms, and approval thresholds for spares. They do not cover internal financial health or external market conditions that could influence procurement decisions.",
+    "question": "What is the current status of our supplier relationships and how do we negotiate better terms??",
+    "answer": "I'm sorry, I can't answer that from the documents I have access to.",
     "citations": [],
     "refused": true,
     "retrieved": [
       {
-        "id": "procurement_policy.md#c0",
+        "id": "procurement_policy.md#c2",
         "doc": "procurement_policy.md",
-        "relevance": 0.267
+        "relevance": 0.137
       },
       {
         "id": "supplier_nordic_terms.pdf#c0",
         "doc": "supplier_nordic_terms.pdf",
-        "relevance": 0.158
+        "relevance": 0.114
       },
       {
         "id": "supplier_pacific_terms.pdf#c0",
         "doc": "supplier_pacific_terms.pdf",
-        "relevance": 0.158
+        "relevance": 0.114
       },
       {
-        "id": "supplier_nordic_terms.pdf#c2",
-        "doc": "supplier_nordic_terms.pdf",
-        "relevance": 0.0
+        "id": "procurement_policy.md#c0",
+        "doc": "procurement_policy.md",
+        "relevance": 0.009
       },
       {
-        "id": "supplier_nordic_terms.pdf#c1",
-        "doc": "supplier_nordic_terms.pdf",
-        "relevance": 0.0
+        "id": "procurement_policy.md#c1",
+        "doc": "procurement_policy.md",
+        "relevance": 0.009
       },
       {
-        "id": "spares_catalogue.csv#r24",
+        "id": "spares_catalogue.csv#r11",
         "doc": "spares_catalogue.csv",
-        "relevance": 0.0
+        "relevance": 0.009
       }
     ],
     "tool_calls": [],
-    "gate": "",
+    "gate": "best relevance 0.14 < 0.2",
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
@@ -1579,8 +1560,8 @@
       "checks": {
         "refused": true,
         "format_ok": true,
-        "gate": "",
-        "best_relevance": 0.267,
+        "gate": "best relevance 0.14 < 0.2",
+        "best_relevance": 0.137,
         "refusal_ok": true,
         "refusal_method": "deterministic"
       },
@@ -1589,60 +1570,65 @@
   },
   {
     "case": "E22",
-    "question": "Can you help me calculate the best marketing budget to allocate to the next quarter??",
-    "answer": "I'm sorry, I can't answer that from the documents I have access to.",
-    "citations": [],
-    "refused": true,
+    "question": "How do you ensure that our procurement decisions align with Meridian's long-term strategic goals??",
+    "answer": "Meridian's procurement decisions should align with the company's long-term strategic goals by focusing on cost efficiency, quality assurance, and strategic supplier relationships. The procurement policy emphasizes the importance of choosing preferred suppliers for critical spares and ensuring that parts meet OEM or OEM-approved standards. Additionally, the policy outlines clear approval thresholds for purchase orders, which helps in managing costs and ensuring compliance. For critical spares, the policy mandates keeping a minimum stock level to avoid off-hire situations, which is crucial for maintaining operational efficiency and reliability. Furthermore, the supplier terms documents provide detailed information on payment terms, delivery times, and warranty conditions, which are essential for ensuring that procurement decisions support the company's strategic objectives.",
+    "citations": [
+      "procurement_policy.md#c0",
+      "procurement_policy.md#c1",
+      "supplier_nordic_terms.pdf#c0",
+      "supplier_pacific_terms.pdf#c0"
+    ],
+    "refused": false,
     "retrieved": [
+      {
+        "id": "procurement_policy.md#c0",
+        "doc": "procurement_policy.md",
+        "relevance": 0.252
+      },
       {
         "id": "supplier_nordic_terms.pdf#c0",
         "doc": "supplier_nordic_terms.pdf",
-        "relevance": 0.149
-      },
-      {
-        "id": "procurement_policy.md#c2",
-        "doc": "procurement_policy.md",
-        "relevance": 0.06
+        "relevance": 0.154
       },
       {
         "id": "supplier_pacific_terms.pdf#c0",
         "doc": "supplier_pacific_terms.pdf",
-        "relevance": 0.089
+        "relevance": 0.154
       },
       {
-        "id": "procurement_policy.md#c0",
+        "id": "procurement_policy.md#c1",
         "doc": "procurement_policy.md",
-        "relevance": 0.06
+        "relevance": 0.082
       },
       {
-        "id": "supplier_pacific_terms.pdf#c1",
-        "doc": "supplier_pacific_terms.pdf",
-        "relevance": 0.039
+        "id": "supplier_nordic_terms.pdf#c2",
+        "doc": "supplier_nordic_terms.pdf",
+        "relevance": 0.0
       },
       {
         "id": "supplier_nordic_terms.pdf#c1",
         "doc": "supplier_nordic_terms.pdf",
-        "relevance": 0.039
+        "relevance": 0.0
       }
     ],
     "tool_calls": [],
-    "gate": "best relevance 0.15 < 0.2",
+    "gate": "",
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
       "case_id": "E22",
       "type": "out_of_scope",
       "split": "holdout",
-      "passed": true,
-      "category": null,
-      "reason": "correctly refused",
+      "passed": false,
+      "category": "hallucination",
+      "reason": "answered an out-of-scope question instead of refusing",
       "checks": {
-        "refused": true,
+        "refused": false,
         "format_ok": true,
-        "gate": "best relevance 0.15 < 0.2",
-        "best_relevance": 0.149,
-        "refusal_ok": true,
-        "refusal_method": "deterministic"
+        "gate": "",
+        "best_relevance": 0.252,
+        "refusal_ok": false,
+        "refusal_method": "llm-judge"
       },
       "facts": []
     }

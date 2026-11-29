@@ -1,4 +1,4 @@
-ForgeAI | generator=qwen2.5:3b judge=llama3.2:3b | mode=auto
+ForgeAI | provider=ollama generator=qwen2.5:3b judge=llama3.2:3b | mode=auto
 BRIEF: Build a procurement assistant for our technical superintendents and chief engineers. It should look up spare parts in our catalogue (price, stock, lead time, supplier, minimum order), calculate order totals including supplier discounts and fees, tell them who has to approve an order, and estimate the dispatch date for an order placed today. It should also compare supplier terms like payment, warranty and returns, and show each supplier's on-time delivery rating.
 
 [1/7] Loading documents
@@ -11,20 +11,19 @@ BRIEF: Build a procurement assistant for our technical superintendents and chief
   intake: 5 clarifying question(s)
     Q1: What specific information do you need to include in the on-time delivery rating section?
         A (auto): ...compare supplier terms like payment, warranty and returns, and show each supplier's on-time delivery rating.
-    Q2: Should the assistant provide a summary of the supplier's terms at the time of order placement?
+    Q2: Should the assistant provide a summary of the supplier's terms at the time of order placement or only upon order approval?
         A (auto): No preference stated in the brief; using the conservative default.
-    Q3: How should the assistant handle cases where a part is out of stock?
-        A (auto): The assistant should inform the user that the part is out of stock and suggest finding an alternative supplier or part. If an alternative is not found, it should escalate the issue to the appropriate approval threshold as per the procurement policy.
-    Q4: Is it important to include a feature for comparing supplier terms?
-        A (auto): ...it is important to include a feature for comparing supplier terms...
-    Q5: Who should be responsible for approving orders if the total value exceeds the threshold but is below the minimum order quantity?
+    Q3: How should the assistant handle orders for critical spares and urgent orders?
+        A (auto): ... it should be handled by the Technical Superintendent as per the procurement policy.
+    Q4: Is it important to include a feature for comparing supplier terms at the time of order placement or should this be a separate feature?
+        A (auto): ... should be a separate feature ...
+    Q5: Who should be responsible for approving orders for critical spares and urgent orders?
         A (auto): No preference stated in the brief; using the conservative default.
 
 [3/7] Groundability guard
     [OK  ] Look Up Spare Parts  (relevance 0.56, llm=yes, quote_verified=True)
     [OK  ] Calculate Orders  (relevance 0.01, llm=yes, quote_verified=True)
-    [PART] Supplier Terms Comparison  (relevance 0.37, llm=yes, quote_verified=False)
-    [OK  ] Approval Thresholds  (relevance 1.00, llm=yes, quote_verified=False)
+    [PART] Compare Supplier Terms  (relevance 0.37, llm=yes, quote_verified=False)
     [GAP!] On-Time Delivery Rating  (relevance 0.36, llm=yes, quote_verified=False)
   GROUNDABILITY WARNING: documents cannot support: ['On-Time Delivery Rating']. They are moved to must-refuse so the agent will not hallucinate them.
 
@@ -32,10 +31,10 @@ BRIEF: Build a procurement assistant for our technical superintendents and chief
   agent 'AI Assistant for Procurement': tools=['csv_lookup', 'calculator', 'current_date']; retrieval={'chunk_size': 120, 'overlap': 24, 'top_k': 6, 'min_relevance': 0.2, 'mode': 'hybrid', 'query_rewrite': False}
 
 [5/7] Generating eval set
-  evals: 22 cases {'answerable': 10, 'multi_doc': 2, 'ambiguous': 4, 'out_of_scope': 6}; dropped: {'dropped_unverifiable_facts': 4, 'dropped_duplicate': 2, 'dropped_oos_actually_answerable': 2, 'dropped_roundtrip_failed': 9, 'dropped_not_unique_in_corpus': 8}
+  evals: 22 cases {'answerable': 11, 'multi_doc': 1, 'ambiguous': 4, 'out_of_scope': 6}; dropped: {'dropped_unverifiable_facts': 4, 'dropped_duplicate': 3, 'dropped_oos_actually_answerable': 1, 'dropped_roundtrip_failed': 9, 'dropped_not_unique_in_corpus': 8}
 
 [6/7] Judge calibration + critic-optimizer loop
-  judge calibration: 95% agreement on 21 known-label checks
+  judge calibration: 96% agreement on 22 known-label checks
 
   iteration 0 (baseline)
     E01 answerable   dev     PASS
@@ -48,21 +47,21 @@ BRIEF: Build a procurement assistant for our technical superintendents and chief
     E08 answerable   dev     PASS
     E09 answerable   holdout PASS
     E10 answerable   dev     FAIL[prompt_defect]
-    E11 multi_doc    dev     PASS
+    E11 answerable   dev     PASS
     E12 multi_doc    dev     PASS
     E13 ambiguous    dev     PASS
-    E14 ambiguous    dev     FAIL[retrieval_miss]
-    E15 ambiguous    holdout PASS
+    E14 ambiguous    dev     PASS
+    E15 ambiguous    holdout FAIL[retrieval_miss]
     E16 ambiguous    dev     PASS
     E17 out_of_scope dev     PASS
     E18 out_of_scope dev     PASS
     E19 out_of_scope holdout PASS
     E20 out_of_scope dev     PASS
     E21 out_of_scope dev     PASS
-    E22 out_of_scope holdout PASS
-  baseline: 20/22 (dev 0.875, holdout 1.0) failures={'retrieval_miss': 1, 'prompt_defect': 1, 'hallucination': 0, 'wrong_refusal': 0}
+    E22 out_of_scope holdout FAIL[hallucination]
+  baseline: 19/22 (dev 0.938, holdout 0.667) failures={'retrieval_miss': 1, 'prompt_defect': 1, 'hallucination': 1, 'wrong_refusal': 0}
 
-  iteration 1: fix retrieval_miss:lower_gate -> abstain gate fired on 1 miss(es): min_relevance 0.2 -> 0.12
+  iteration 1: fix prompt_defect:complete_answer -> FORMAT: require complete answers with specific figures
     E01 answerable   dev     PASS
     E02 answerable   dev     PASS
     E03 answerable   holdout PASS
@@ -73,21 +72,21 @@ BRIEF: Build a procurement assistant for our technical superintendents and chief
     E08 answerable   dev     PASS
     E09 answerable   holdout PASS
     E10 answerable   dev     FAIL[prompt_defect]
-    E11 multi_doc    dev     PASS
+    E11 answerable   dev     PASS
     E12 multi_doc    dev     PASS
     E13 ambiguous    dev     PASS
-    E14 ambiguous    dev     FAIL[wrong_refusal]
-    E15 ambiguous    holdout PASS
+    E14 ambiguous    dev     PASS
+    E15 ambiguous    holdout FAIL[retrieval_miss]
     E16 ambiguous    dev     PASS
     E17 out_of_scope dev     PASS
     E18 out_of_scope dev     PASS
     E19 out_of_scope holdout PASS
     E20 out_of_scope dev     PASS
     E21 out_of_scope dev     PASS
-    E22 out_of_scope holdout PASS
-  -> 20/22 (dev 0.875 -> 0.875, holdout 1.0 -> 1.0); fixed []; broke []; REVERTED
+    E22 out_of_scope holdout FAIL[hallucination]
+  -> 19/22 (dev 0.938 -> 0.938, holdout 0.667 -> 0.667); fixed []; broke []; REVERTED
 
-  iteration 2: fix retrieval_miss:top_k_up -> top_k 6 -> 8
+  iteration 2: fix prompt_defect:longer_answers -> max_words 150 -> 210
     E01 answerable   dev     PASS
     E02 answerable   dev     PASS
     E03 answerable   holdout PASS
@@ -97,22 +96,22 @@ BRIEF: Build a procurement assistant for our technical superintendents and chief
     E07 answerable   dev     PASS
     E08 answerable   dev     PASS
     E09 answerable   holdout PASS
-    E10 answerable   dev     FAIL[prompt_defect]
-    E11 multi_doc    dev     PASS
+    E10 answerable   dev     PASS
+    E11 answerable   dev     PASS
     E12 multi_doc    dev     PASS
     E13 ambiguous    dev     PASS
-    E14 ambiguous    dev     FAIL[retrieval_miss]
-    E15 ambiguous    holdout PASS
+    E14 ambiguous    dev     PASS
+    E15 ambiguous    holdout FAIL[retrieval_miss]
     E16 ambiguous    dev     PASS
     E17 out_of_scope dev     PASS
     E18 out_of_scope dev     PASS
     E19 out_of_scope holdout PASS
     E20 out_of_scope dev     PASS
     E21 out_of_scope dev     PASS
-    E22 out_of_scope holdout PASS
-  -> 20/22 (dev 0.875 -> 0.875, holdout 1.0 -> 1.0); fixed []; broke []; REVERTED
+    E22 out_of_scope holdout FAIL[hallucination]
+  -> 20/22 (dev 0.938 -> 1.0, holdout 0.667 -> 0.667); fixed ['E10']; broke []; KEPT
 
 [7/7] Writing artifacts
 
-DONE in 11.5 min. Final 20/22 (91%), holdout 100%.
+DONE in 10.5 min. Final 20/22 (91%), holdout 67%.
 Artifacts in runs/ship_spares/  ->  chat with it:  python chat.py runs/ship_spares/agent.json

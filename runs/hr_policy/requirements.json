@@ -1,64 +1,58 @@
 {
-  "agent_name": "Assistant",
-  "scope": "To configure an AI assistant for answering HR policy questions for shore staff, including leave, travel, and hybrid working policies.",
+  "agent_name": "HRAssistant",
+  "scope": "To provide HR policy answers for shore staff, including leave, travel, expense claims, hybrid working, and the code of conduct.",
   "audience": "Shore staff of MERIDIAN SHIPPING LTD",
   "tone": "Informative and concise",
   "must_answer_topics": [
-    "Hybrid Working",
     "Annual Leave",
     "Sick Leave",
     "Parental Leave",
-    "Travel Expenses",
-    "Code of Conduct"
+    "Travel Booking",
+    "Hybrid Working",
+    "Code of Conduct",
+    "Expense Claims"
   ],
   "must_refuse_topics": [
-    "Income Tax Deduction",
-    "Pension Deduction",
+    "Personal Legal Advice",
+    "Income Tax Deductions",
+    "Pension Deductions",
     "questions unrelated to the documents",
-    "Income Tax Deduction (not covered by documents)"
+    "Income Tax Deduction (not covered by documents)",
+    "Pension Deduction (not covered by documents)"
   ],
   "clarifications": [
     {
-      "question": "Could you specify if there are any specific scenarios or questions you want the assistant to handle with extra care?",
-      "answer": "The provided documents cover hybrid working, leave policies, and travel expenses. There is no specific mention of scenarios or questions that require extra care. Therefore, I am assuming there are no such scenarios or questions.",
+      "question": "How detailed should the answers be? Should I include any legal advice or personal recommendations?",
+      "answer": "The answers should be short and point to the policy they come from. It must never give personal legal advice or personal recommendations.",
       "source": "auto"
     },
     {
-      "question": "Is it important for the assistant to provide links to the relevant policies or documents for further reading?",
-      "answer": "No preference stated in the brief; using the conservative default.",
+      "question": "Should I include information about income tax and pension deductions in the answers? If so, how detailed should it be?",
+      "answer": "The provided documents do not contain information about income tax and pension deductions. Therefore, it is reasonable to assume that such information is not covered by the current documents and should not be included in the answers. The most conservative default is to mark this as an assumption.",
       "source": "auto"
     },
     {
-      "question": "Should the assistant include information on how to escalate issues not covered by the current policies?",
-      "answer": "The provided documents do not include information on how to escalate issues not covered by the current policies. Therefore, the most conservative reasonable default is to assume such information is not available and should not be included.",
+      "question": "Who should I escalate to if an employee asks about a policy that is not covered here?",
+      "answer": "If an employee asks about a policy that is not covered here, they should escalate to their HR business partner or contact the HR team via hr.shore@meridian-shipping.example or raise a ticket in the HR portal under 'Ask HR'.",
       "source": "auto"
     },
     {
-      "question": "Is it acceptable for the assistant to provide general guidance on tax and pension deductions, or should it refer to the policy?",
-      "answer": "...it must never give personal legal advice...",
+      "question": "Should I use a formal or informal tone in my answers?",
+      "answer": "The provided documents do not explicitly address the tone of communication for HR policy questions. Therefore, I am making an assumption that a formal tone should be used in the answers as it is more appropriate for HR policies and guidelines.",
       "source": "auto"
     },
     {
-      "question": "Do you have any preferences on the level of detail for the answers, such as including specific examples or references?",
-      "answer": "No preference stated in the brief; using the conservative default.",
+      "question": "Should I include examples or scenarios in my answers to make them more relatable to the employees?",
+      "answer": "Based on the provided documents, there is no specific guidance on whether to include examples or scenarios in answers. The documents focus on providing direct references to policies and do not mention the inclusion of examples or scenarios. Therefore, the most conservative reasonable default is to not include examples or scenarios.",
       "source": "auto"
     }
   ],
   "assumptions": [
-    "Is it important for the assistant to provide links to the relevant policies or documents for further reading? -> No preference stated in the brief; using the conservative default.",
-    "Should the assistant include information on how to escalate issues not covered by the current policies? -> The provided documents do not include information on how to escalate issues not covered by the current policies. Therefore, the most conservative reasonable default is to assume such information is not available and should not be included.",
-    "Is it acceptable for the assistant to provide general guidance on tax and pension deductions, or should it refer to the policy? -> ...it must never give personal legal advice...",
-    "Do you have any preferences on the level of detail for the answers, such as including specific examples or references? -> No preference stated in the brief; using the conservative default."
+    "Should I include information about income tax and pension deductions in the answers? If so, how detailed should it be? -> The provided documents do not contain information about income tax and pension deductions. Therefore, it is reasonable to assume that such information is not covered by the current documents and should not be included in the answers. The most conservative default is to mark this as an assumption.",
+    "Should I use a formal or informal tone in my answers? -> The provided documents do not explicitly address the tone of communication for HR policy questions. Therefore, I am making an assumption that a formal tone should be used in the answers as it is more appropriate for HR policies and guidelines.",
+    "Should I include examples or scenarios in my answers to make them more relatable to the employees? -> Based on the provided documents, there is no specific guidance on whether to include examples or scenarios in answers. The documents focus on providing direct references to policies and do not mention the inclusion of examples or scenarios. Therefore, the most conservative reasonable default is to not include examples or scenarios."
   ],
   "groundability": [
-    {
-      "topic": "Hybrid Working",
-      "status": "supported",
-      "relevance": 1.0,
-      "evidence": "Shore staff may work remotely for up to 2 days per week, subject to line manager agreement.",
-      "evidence_source": "hr_conduct_remote.pdf",
-      "reason": "short"
-    },
     {
       "topic": "Annual Leave",
       "status": "supported",
@@ -84,7 +78,15 @@
       "reason": "short"
     },
     {
-      "topic": "Travel Expenses",
+      "topic": "Travel Booking",
+      "status": "supported",
+      "relevance": 1.0,
+      "evidence": "All business travel must be booked through the corporate travel desk at least 14 days before departure where possible.",
+      "evidence_source": "hr_employee_handbook.pdf",
+      "reason": "short"
+    },
+    {
+      "topic": "Hybrid Working",
       "status": "supported",
       "relevance": 1.0,
       "evidence": "",
@@ -100,16 +102,33 @@
       "reason": "short (the checker's supporting quote was not found in the documents, so it was ignored)"
     },
     {
+      "topic": "Expense Claims",
+      "status": "supported",
+      "relevance": 1.0,
+      "evidence": "Expense claims must be submitted in the expense system within 30 days of returning from the trip, with itemised receipts for every item above 25 USD",
+      "evidence_source": "hr_employee_handbook.pdf",
+      "reason": "short"
+    },
+    {
       "topic": "Income Tax Deduction",
       "status": "unsupported",
-      "relevance": 0.24,
+      "relevance": 0.283,
       "evidence": "",
       "evidence_source": "",
-      "reason": "documents never mention: tax, deduction. short"
+      "reason": "documents never mention: deduction. short"
+    },
+    {
+      "topic": "Pension Deduction",
+      "status": "unsupported",
+      "relevance": 0.396,
+      "evidence": "",
+      "evidence_source": "",
+      "reason": "documents never mention: deduction. short"
     }
   ],
   "unsupported_topics": [
-    "Income Tax Deduction"
+    "Income Tax Deduction",
+    "Pension Deduction"
   ],
   "approved_by": "auto"
 }

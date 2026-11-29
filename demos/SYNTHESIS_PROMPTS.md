@@ -5,16 +5,18 @@ All demo documents are fictional and were **synthesized by an LLM (Claude)**. Th
 PDFs are rendered from them with `demos/make_pdfs.sh` (macOS `cupsfilter`), so the factory has
 to deal with real PDF extraction quirks such as broken words and hard line wraps.
 
-## Demo 1 - HR policy assistant (3 PDFs)
+## Demo 1 - HR policy assistant (leave policy PDF, employee handbook PDF, HR FAQ Markdown)
 
-> Write three short HR policy documents (300-400 words each) for a fictional shipping company,
-> "Meridian Shipping Ltd", covering its shore (office) staff: (1) a leave policy covering annual,
-> sick, parental and compassionate leave, and public holidays; (2) a travel and expenses policy covering
-> booking classes, hotel caps, meal allowances, claim deadlines and mileage; (3) a hybrid work and
-> code of conduct policy covering remote days, core hours, gifts, speak-up and disciplinary appeals.
-> Use numbered sections and include concrete numbers (days, USD amounts, deadlines) so that
-> answers can be checked exactly. Do NOT include payroll, tax or pension information.
+> Write HR documents for a fictional shipping company, "Meridian Shipping Ltd", covering its shore (office)
+> staff: (1) a leave policy covering annual, sick, parental and compassionate leave, and public holidays;
+> (2) an employee handbook in two parts: travel and expenses (booking classes, hotel caps, meal allowances,
+> claim deadlines, mileage) and hybrid work and code of conduct (remote days, core hours, gifts, speak-up,
+> disciplinary appeals); (3) a short HR FAQ (HR contacts, bank details, salary date, sickness reporting,
+> leave sale, reference letters, training budget, employee assistance programme, payslip queries).
+> Use numbered sections and concrete numbers (days, USD amounts, deadlines) so answers can be checked exactly.
+> Do NOT include tax or pension calculations anywhere.
 
+The handbook was assembled from the travel and conduct sources in `demos/_src/` (`hr_employee_handbook.txt`).
 The brief deliberately also asks for **payslip tax and pension deductions**, which the documents do
 not contain. The groundability guard should flag that.
 

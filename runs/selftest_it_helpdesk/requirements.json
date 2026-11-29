@@ -8,7 +8,8 @@
     "Passwords",
     "Laptop Replacement",
     "Internet Allowances",
-    "Support Hours"
+    "Support Hours",
+    "Password Reset"
   ],
   "must_refuse_topics": [
     "Crew Welfare Internet",
@@ -88,6 +89,14 @@
       "evidence": "",
       "evidence_source": "",
       "reason": "short (the checker's supporting quote was not found in the documents, so it was ignored)"
+    },
+    {
+      "topic": "Password Reset",
+      "status": "supported",
+      "relevance": 0.5,
+      "evidence": "Passwords must be at least 14 characters and are changed every 180 days.",
+      "evidence_source": "it_service_desk_guide.docx",
+      "reason": "short"
     }
   ],
   "unsupported_topics": [],

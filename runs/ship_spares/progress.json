@@ -1,0 +1,96 @@
+{
+ "status": "done",
+ "started_at": 1795982094.5558221,
+ "ended_at": 1795982722.9114828,
+ "error": null,
+ "stages": [
+  {
+   "id": "brief",
+   "label": "Inspecting brief",
+   "status": "done",
+   "detail": "71 words \u00b7 models available",
+   "started_at": 1795982094.556105,
+   "ended_at": 1795982094.569087
+  },
+  {
+   "id": "documents",
+   "label": "Inspecting documents",
+   "status": "done",
+   "detail": "4 file(s) parsed",
+   "started_at": 1795982094.569442,
+   "ended_at": 1795982094.638502
+  },
+  {
+   "id": "requirements",
+   "label": "Generating requirements",
+   "status": "done",
+   "detail": "5 question(s) \u00b7 2 logged assumption(s)",
+   "started_at": 1795982094.6389382,
+   "ended_at": 1795982121.972425
+  },
+  {
+   "id": "groundability",
+   "label": "Groundability analysis",
+   "status": "done",
+   "detail": "1 unsupported topic(s) moved to refuse",
+   "started_at": 1795982121.9737442,
+   "ended_at": 1795982134.921401
+  },
+  {
+   "id": "index",
+   "label": "Indexing documents",
+   "status": "done",
+   "detail": "33 chunks \u00b7 size 120, overlap 24",
+   "started_at": 1795982134.9220932,
+   "ended_at": 1795982134.923118
+  },
+  {
+   "id": "agent",
+   "label": "Generating agent definition",
+   "status": "done",
+   "detail": "tools: csv_lookup, calculator, current_date",
+   "started_at": 1795982134.923568,
+   "ended_at": 1795982143.116249
+  },
+  {
+   "id": "evalgen",
+   "label": "Generating evaluations",
+   "status": "done",
+   "detail": "22 verified case(s)",
+   "started_at": 1795982143.1168709,
+   "ended_at": 1795982256.97533
+  },
+  {
+   "id": "evaluate",
+   "label": "Running evaluations",
+   "status": "done",
+   "detail": "baseline 19/22 passed",
+   "started_at": 1795982264.469944,
+   "ended_at": 1795982409.2605288
+  },
+  {
+   "id": "diagnose",
+   "label": "Diagnosing failures",
+   "status": "done",
+   "detail": "1 prompt defect",
+   "started_at": 1795982409.262004,
+   "ended_at": 1795982409.263362
+  },
+  {
+   "id": "optimize",
+   "label": "Optimizing",
+   "status": "done",
+   "detail": "2 patch(es) tried, 1 kept \u2014 all dev cases pass - nothing left to fix without peeking at holdout",
+   "started_at": 1795982409.264065,
+   "ended_at": 1795982722.907066
+  },
+  {
+   "id": "report",
+   "label": "Generating final report",
+   "status": "done",
+   "detail": "final 20/22",
+   "started_at": 1795982722.9076962,
+   "ended_at": 1795982722.910967
+  }
+ ]
+}

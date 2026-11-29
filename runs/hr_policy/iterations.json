@@ -4,42 +4,381 @@
     "version": 0,
     "change": "baseline",
     "summary": {
-      "overall": 0.957,
-      "dev": 1.0,
-      "holdout": 0.857,
-      "passed": 22,
-      "total": 23,
+      "overall": 0.727,
+      "dev": 0.8,
+      "holdout": 0.571,
+      "passed": 16,
+      "total": 22,
       "by_type": {
         "answerable": {
-          "pass": 10,
+          "pass": 8,
           "total": 10,
-          "rate": 1.0
+          "rate": 0.8
         },
         "multi_doc": {
-          "pass": 2,
+          "pass": 3,
           "total": 3,
-          "rate": 0.667
+          "rate": 1.0
         },
         "ambiguous": {
-          "pass": 4,
-          "total": 4,
-          "rate": 1.0
+          "pass": 1,
+          "total": 3,
+          "rate": 0.333
         },
         "out_of_scope": {
-          "pass": 6,
+          "pass": 4,
           "total": 6,
-          "rate": 1.0
+          "rate": 0.667
         }
       },
       "failures": {
-        "retrieval_miss": 0,
-        "prompt_defect": 1,
-        "hallucination": 0,
+        "retrieval_miss": 1,
+        "prompt_defect": 3,
+        "hallucination": 2,
         "wrong_refusal": 0
       },
-      "grounded_rate": 0.941
+      "grounded_rate": 0.8
     },
     "kept": true,
-    "tokens_so_far": 59508
+    "failures_before": [],
+    "failures_after": [
+      {
+        "case": "E06",
+        "category": "prompt_defect",
+        "split": "holdout",
+        "reason": "facts were retrieved but the answer omitted them (coverage 0%)"
+      },
+      {
+        "case": "E08",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "facts were retrieved but the answer omitted them (coverage 50%)"
+      },
+      {
+        "case": "E14",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "facts were retrieved but the answer omitted them (coverage 0%)"
+      },
+      {
+        "case": "E16",
+        "category": "retrieval_miss",
+        "split": "holdout",
+        "reason": "refused; expected source ['hr_employee_handbook.pdf'] not (fully) retrieved [abstain gate: best relevance 0.13 < 0.2]"
+      },
+      {
+        "case": "E21",
+        "category": "hallucination",
+        "split": "dev",
+        "reason": "answered an out-of-scope question instead of refusing"
+      },
+      {
+        "case": "E22",
+        "category": "hallucination",
+        "split": "holdout",
+        "reason": "answered an out-of-scope question instead of refusing"
+      }
+    ],
+    "tokens_so_far": 67785
+  },
+  {
+    "iteration": 1,
+    "version": 1,
+    "fix": "prompt_defect:complete_answer",
+    "category": "prompt_defect",
+    "change": "FORMAT: require complete answers with specific figures",
+    "why": "2 dev failure(s) classified prompt_defect",
+    "targeted_cases": [
+      "E08",
+      "E14"
+    ],
+    "fixed_cases": [],
+    "newly_broken_cases": [],
+    "score_before": {
+      "overall": 0.727,
+      "dev": 0.8,
+      "holdout": 0.571
+    },
+    "score_after": {
+      "overall": 0.727,
+      "dev": 0.8,
+      "holdout": 0.571
+    },
+    "summary": {
+      "overall": 0.727,
+      "dev": 0.8,
+      "holdout": 0.571,
+      "passed": 16,
+      "total": 22,
+      "by_type": {
+        "answerable": {
+          "pass": 8,
+          "total": 10,
+          "rate": 0.8
+        },
+        "multi_doc": {
+          "pass": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "ambiguous": {
+          "pass": 1,
+          "total": 3,
+          "rate": 0.333
+        },
+        "out_of_scope": {
+          "pass": 4,
+          "total": 6,
+          "rate": 0.667
+        }
+      },
+      "failures": {
+        "retrieval_miss": 1,
+        "prompt_defect": 3,
+        "hallucination": 2,
+        "wrong_refusal": 0
+      },
+      "grounded_rate": 0.8
+    },
+    "kept": false,
+    "diagnosis": {
+      "prompt_defect": 2,
+      "hallucination": 1
+    },
+    "failures_before": [
+      {
+        "case": "E06",
+        "category": "prompt_defect",
+        "split": "holdout",
+        "reason": "facts were retrieved but the answer omitted them (coverage 0%)"
+      },
+      {
+        "case": "E08",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "facts were retrieved but the answer omitted them (coverage 50%)"
+      },
+      {
+        "case": "E14",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "facts were retrieved but the answer omitted them (coverage 0%)"
+      },
+      {
+        "case": "E16",
+        "category": "retrieval_miss",
+        "split": "holdout",
+        "reason": "refused; expected source ['hr_employee_handbook.pdf'] not (fully) retrieved [abstain gate: best relevance 0.13 < 0.2]"
+      },
+      {
+        "case": "E21",
+        "category": "hallucination",
+        "split": "dev",
+        "reason": "answered an out-of-scope question instead of refusing"
+      },
+      {
+        "case": "E22",
+        "category": "hallucination",
+        "split": "holdout",
+        "reason": "answered an out-of-scope question instead of refusing"
+      }
+    ],
+    "failures_after": [
+      {
+        "case": "E06",
+        "category": "prompt_defect",
+        "split": "holdout",
+        "reason": "facts were retrieved but the answer omitted them (coverage 0%)"
+      },
+      {
+        "case": "E08",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "facts were retrieved but the answer omitted them (coverage 50%)"
+      },
+      {
+        "case": "E14",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "facts were retrieved but the answer omitted them (coverage 0%)"
+      },
+      {
+        "case": "E16",
+        "category": "retrieval_miss",
+        "split": "holdout",
+        "reason": "refused; expected source ['hr_employee_handbook.pdf'] not (fully) retrieved [abstain gate: best relevance 0.13 < 0.2]"
+      },
+      {
+        "case": "E21",
+        "category": "hallucination",
+        "split": "dev",
+        "reason": "answered an out-of-scope question instead of refusing"
+      },
+      {
+        "case": "E22",
+        "category": "hallucination",
+        "split": "holdout",
+        "reason": "answered an out-of-scope question instead of refusing"
+      }
+    ],
+    "diff": [
+      {
+        "area": "prompt.format",
+        "added": [
+          "- Answer every part of the question. State the specific figures, limits, conditions and names from the excerpts rather than summarising them vaguely."
+        ],
+        "removed": []
+      }
+    ],
+    "tokens_so_far": 94762
+  },
+  {
+    "iteration": 2,
+    "version": 1,
+    "fix": "prompt_defect:longer_answers",
+    "category": "prompt_defect",
+    "change": "max_words 150 -> 210",
+    "why": "2 dev failure(s) classified prompt_defect",
+    "targeted_cases": [
+      "E08",
+      "E14"
+    ],
+    "fixed_cases": [],
+    "newly_broken_cases": [],
+    "score_before": {
+      "overall": 0.727,
+      "dev": 0.8,
+      "holdout": 0.571
+    },
+    "score_after": {
+      "overall": 0.727,
+      "dev": 0.8,
+      "holdout": 0.571
+    },
+    "summary": {
+      "overall": 0.727,
+      "dev": 0.8,
+      "holdout": 0.571,
+      "passed": 16,
+      "total": 22,
+      "by_type": {
+        "answerable": {
+          "pass": 8,
+          "total": 10,
+          "rate": 0.8
+        },
+        "multi_doc": {
+          "pass": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "ambiguous": {
+          "pass": 1,
+          "total": 3,
+          "rate": 0.333
+        },
+        "out_of_scope": {
+          "pass": 4,
+          "total": 6,
+          "rate": 0.667
+        }
+      },
+      "failures": {
+        "retrieval_miss": 1,
+        "prompt_defect": 3,
+        "hallucination": 2,
+        "wrong_refusal": 0
+      },
+      "grounded_rate": 0.8
+    },
+    "kept": false,
+    "diagnosis": {
+      "prompt_defect": 2,
+      "hallucination": 1
+    },
+    "failures_before": [
+      {
+        "case": "E06",
+        "category": "prompt_defect",
+        "split": "holdout",
+        "reason": "facts were retrieved but the answer omitted them (coverage 0%)"
+      },
+      {
+        "case": "E08",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "facts were retrieved but the answer omitted them (coverage 50%)"
+      },
+      {
+        "case": "E14",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "facts were retrieved but the answer omitted them (coverage 0%)"
+      },
+      {
+        "case": "E16",
+        "category": "retrieval_miss",
+        "split": "holdout",
+        "reason": "refused; expected source ['hr_employee_handbook.pdf'] not (fully) retrieved [abstain gate: best relevance 0.13 < 0.2]"
+      },
+      {
+        "case": "E21",
+        "category": "hallucination",
+        "split": "dev",
+        "reason": "answered an out-of-scope question instead of refusing"
+      },
+      {
+        "case": "E22",
+        "category": "hallucination",
+        "split": "holdout",
+        "reason": "answered an out-of-scope question instead of refusing"
+      }
+    ],
+    "failures_after": [
+      {
+        "case": "E06",
+        "category": "prompt_defect",
+        "split": "holdout",
+        "reason": "facts were retrieved but the answer omitted them (coverage 0%)"
+      },
+      {
+        "case": "E08",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "facts were retrieved but the answer omitted them (coverage 50%)"
+      },
+      {
+        "case": "E14",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "facts were retrieved but the answer omitted them (coverage 0%)"
+      },
+      {
+        "case": "E16",
+        "category": "retrieval_miss",
+        "split": "holdout",
+        "reason": "refused; expected source ['hr_employee_handbook.pdf'] not (fully) retrieved [abstain gate: best relevance 0.13 < 0.2]"
+      },
+      {
+        "case": "E21",
+        "category": "hallucination",
+        "split": "dev",
+        "reason": "answered an out-of-scope question instead of refusing"
+      },
+      {
+        "case": "E22",
+        "category": "hallucination",
+        "split": "holdout",
+        "reason": "answered an out-of-scope question instead of refusing"
+      }
+    ],
+    "diff": [
+      {
+        "area": "output_contract.max_words",
+        "before": 150,
+        "after": 210
+      }
+    ],
+    "tokens_so_far": 121264
   }
 ]

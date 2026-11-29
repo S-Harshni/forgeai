@@ -1,56 +1,56 @@
 {
-  "calls": 99,
-  "prompt_tokens": 55444,
-  "completion_tokens": 4064,
-  "total_tokens": 59508,
-  "seconds": 238.9,
-  "json_failures_recovered": 0,
+  "calls": 179,
+  "prompt_tokens": 112704,
+  "completion_tokens": 8560,
+  "total_tokens": 121264,
+  "seconds": 503.9,
+  "json_failures_recovered": 3,
   "server_stalls_retried": 0,
   "by_stage": {
     "intake": {
       "calls": 7,
-      "tokens": 6858,
-      "seconds": 26.71
+      "tokens": 7624,
+      "seconds": 35.06
     },
     "guard": {
-      "calls": 7,
-      "tokens": 5618,
-      "seconds": 12.23
+      "calls": 9,
+      "tokens": 7454,
+      "seconds": 55.9
     },
     "generator": {
-      "calls": 1,
-      "tokens": 1164,
-      "seconds": 9.46
+      "calls": 3,
+      "tokens": 4648,
+      "seconds": 56.4
     },
     "evalgen": {
-      "calls": 24,
-      "tokens": 6659,
-      "seconds": 50.67
+      "calls": 31,
+      "tokens": 8609,
+      "seconds": 59.64
     },
     "evalgen_roundtrip": {
       "calls": 25,
-      "tokens": 11403,
-      "seconds": 43.87
+      "tokens": 11508,
+      "seconds": 40.44
     },
     "calibration": {
       "calls": 8,
-      "tokens": 825,
-      "seconds": 7.0
+      "tokens": 816,
+      "seconds": 6.21
     },
     "judge": {
-      "calls": 4,
-      "tokens": 517,
-      "seconds": 2.08
+      "calls": 27,
+      "tokens": 3953,
+      "seconds": 12.09
     },
     "agent_answer": {
-      "calls": 20,
-      "tokens": 26122,
-      "seconds": 84.18
+      "calls": 60,
+      "tokens": 75653,
+      "seconds": 229.84
     },
     "agent_rewrite": {
-      "calls": 3,
-      "tokens": 342,
-      "seconds": 2.67
+      "calls": 9,
+      "tokens": 999,
+      "seconds": 8.35
     }
   }
 }

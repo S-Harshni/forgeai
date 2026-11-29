@@ -126,9 +126,9 @@
   {
     "case": "E03",
     "question": "What are the size restrictions for attachments sent to vessels by Shore staff?",
-    "answer": "Attachments sent to vessels by Shore staff must not be larger than 10 MB. This restriction is found in the Vessel Connectivity FAQ document.",
+    "answer": "Shore staff must not send attachments larger than 10 MB to vessels; use the file transfer portal instead.",
     "citations": [
-      "vessel_connectivity.txt#c0"
+      "it_service_desk_guide.docx#c1"
     ],
     "refused": false,
     "retrieved": [
@@ -303,7 +303,7 @@
   {
     "case": "E06",
     "question": "What is the support hours for the IT Service Desk and how are P1 incidents handled outside of these hours?",
-    "answer": "The support hours for the IT Service Desk are from 07:00 to 19:00 CET on weekdays. Outside these hours, P1 incidents are handled by the on-call engineer via the emergency number. P1 incidents require a response within 15 minutes, and P2 and P3 incidents have different handling times as well.",
+    "answer": "The support hours for the IT Service Desk are from 07:00 to 19:00 CET on weekdays. Outside these hours, P1 incidents are handled by the on-call engineer via the emergency number. P1 incidents require a response within 15 minutes, and P2 and P3 incidents have different handling times.",
     "citations": [
       "it_service_desk_guide.docx#c1"
     ],
@@ -491,65 +491,6 @@
   },
   {
     "case": "E09",
-    "question": "What is the maximum file size limit for attachments sent to vessels by Shore staff?",
-    "answer": "The maximum file size limit for attachments sent to vessels by Shore staff is 10 MB.",
-    "citations": [
-      "it_service_desk_guide.docx#c1"
-    ],
-    "refused": false,
-    "retrieved": [
-      {
-        "id": "vessel_connectivity.txt#c0",
-        "doc": "vessel_connectivity.txt",
-        "relevance": 0.421
-      },
-      {
-        "id": "it_service_desk_guide.docx#c1",
-        "doc": "it_service_desk_guide.docx",
-        "relevance": 0.056
-      },
-      {
-        "id": "it_service_desk_guide.docx#c0",
-        "doc": "it_service_desk_guide.docx",
-        "relevance": 0.012
-      }
-    ],
-    "tool_calls": [],
-    "gate": "",
-    "auto_cited": false,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E09",
-      "type": "answerable",
-      "split": "holdout",
-      "passed": true,
-      "category": null,
-      "reason": "correct and grounded",
-      "checks": {
-        "refused": false,
-        "format_ok": true,
-        "gate": "",
-        "best_relevance": 0.421,
-        "source_retrieved": true,
-        "coverage": 1.0,
-        "correct": true,
-        "grounded": true,
-        "unsupported_numbers": [],
-        "citation_ok": true,
-        "facts_in_context": 1
-      },
-      "facts": [
-        {
-          "fact": "10 MB",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        }
-      ]
-    }
-  },
-  {
-    "case": "E10",
     "question": "What is the maximum data allowance and the penalty for exceeding it?",
     "answer": "The maximum data allowance for business use is 200 GB. If exceeded, the speed is reduced to 2 Mbps until the end of the month. There is no specific penalty mentioned for exceeding the allowance.",
     "citations": [
@@ -578,9 +519,9 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E10",
+      "case_id": "E09",
       "type": "answerable",
-      "split": "dev",
+      "split": "holdout",
       "passed": true,
       "category": null,
       "reason": "correct and grounded",
@@ -614,7 +555,7 @@
     }
   },
   {
-    "case": "E11",
+    "case": "E10",
     "question": "What is the maximum file size for attachments sent to vessels by shore staff, and what is the response time for a single team blockage incident? Include the file size limit and the response time in your answer",
     "answer": "The maximum file size for attachments sent to vessels by shore staff is 10 MB. The response time for a single team blockage incident is 1 hour.",
     "citations": [
@@ -643,7 +584,7 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E11",
+      "case_id": "E10",
       "type": "multi_doc",
       "split": "dev",
       "passed": true,
@@ -679,73 +620,7 @@
     }
   },
   {
-    "case": "E12",
-    "question": "What is the maximum file size Shore staff are allowed to send to vessels, and what is the time frame for software updates to navigation systems? Explain the difference in support hours for a broken laptop at head office versus regional offices",
-    "answer": "Shore staff are allowed to send files no larger than 10 MB to vessels. Software updates for navigation systems (ECDIS) must be installed by the vendor or under remote supervision of the Marine IT team. Support hours for a broken laptop at head office are within 2 working days, while at regional offices, it is within 5 working days.",
-    "citations": [
-      "it_service_desk_guide.docx#c0",
-      "it_service_desk_guide.docx#c1"
-    ],
-    "refused": false,
-    "retrieved": [
-      {
-        "id": "vessel_connectivity.txt#c0",
-        "doc": "vessel_connectivity.txt",
-        "relevance": 0.316
-      },
-      {
-        "id": "it_service_desk_guide.docx#c0",
-        "doc": "it_service_desk_guide.docx",
-        "relevance": 0.223
-      },
-      {
-        "id": "it_service_desk_guide.docx#c1",
-        "doc": "it_service_desk_guide.docx",
-        "relevance": 0.058
-      }
-    ],
-    "tool_calls": [],
-    "gate": "",
-    "auto_cited": false,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E12",
-      "type": "multi_doc",
-      "split": "dev",
-      "passed": true,
-      "category": null,
-      "reason": "correct and grounded",
-      "checks": {
-        "refused": false,
-        "format_ok": true,
-        "gate": "",
-        "best_relevance": 0.316,
-        "source_retrieved": true,
-        "coverage": 1.0,
-        "correct": true,
-        "grounded": true,
-        "unsupported_numbers": [],
-        "citation_ok": true,
-        "facts_in_context": 2
-      },
-      "facts": [
-        {
-          "fact": "2 working days",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        },
-        {
-          "fact": "10 MB",
-          "stated": true,
-          "method": "deterministic",
-          "lexical": 1.0
-        }
-      ]
-    }
-  },
-  {
-    "case": "E13",
+    "case": "E11",
     "question": "What is the password requirement for the Service Desk and what is the maximum data allowance for a vessel's internet connection?",
     "answer": "The password requirement for the Service Desk is at least 14 characters and must be changed every 180 days. The maximum data allowance for a vessel's internet connection is 200 GB for business use and 100 GB for crew welfare internet.",
     "citations": [
@@ -775,9 +650,9 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E13",
+      "case_id": "E11",
       "type": "multi_doc",
-      "split": "holdout",
+      "split": "dev",
       "passed": true,
       "category": null,
       "reason": "correct and grounded",
@@ -811,11 +686,76 @@
     }
   },
   {
-    "case": "E14",
-    "question": "What are the support hours for the IT Service Desk and how do P1 issues get handled when it's not during their usual hours?",
-    "answer": "The support hours for the IT Service Desk are from 07:00 to 19:00 CET on weekdays. When it's not during their usual hours, P1 incidents are handled by the on-call engineer via the emergency number. P1 issues require a response within 15 minutes.",
+    "case": "E12",
+    "question": "What is the maximum file size for attachments sent by shore staff to vessels, and what is the minimum password length required by the IT Service Desk?",
+    "answer": "The maximum file size for attachments sent by shore staff to vessels is 10 MB. The minimum password length required by the IT Service Desk is 14 characters.",
     "citations": [
       "it_service_desk_guide.docx#c0"
+    ],
+    "refused": false,
+    "retrieved": [
+      {
+        "id": "vessel_connectivity.txt#c0",
+        "doc": "vessel_connectivity.txt",
+        "relevance": 0.269
+      },
+      {
+        "id": "it_service_desk_guide.docx#c0",
+        "doc": "it_service_desk_guide.docx",
+        "relevance": 0.122
+      },
+      {
+        "id": "it_service_desk_guide.docx#c1",
+        "doc": "it_service_desk_guide.docx",
+        "relevance": 0.092
+      }
+    ],
+    "tool_calls": [],
+    "gate": "",
+    "auto_cited": false,
+    "format_ok": true,
+    "verdict": {
+      "case_id": "E12",
+      "type": "multi_doc",
+      "split": "holdout",
+      "passed": true,
+      "category": null,
+      "reason": "correct and grounded",
+      "checks": {
+        "refused": false,
+        "format_ok": true,
+        "gate": "",
+        "best_relevance": 0.269,
+        "source_retrieved": true,
+        "coverage": 1.0,
+        "correct": true,
+        "grounded": true,
+        "unsupported_numbers": [],
+        "citation_ok": true,
+        "facts_in_context": 2
+      },
+      "facts": [
+        {
+          "fact": "10 MB",
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
+        },
+        {
+          "fact": "14 characters",
+          "stated": true,
+          "method": "deterministic",
+          "lexical": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "case": "E13",
+    "question": "What are the support hours for the IT Service Desk and how do P1 issues get handled when it's not during their usual hours?",
+    "answer": "The IT Service Desk is staffed from 07:00 to 19:00 CET on weekdays. When it's not during their usual hours, P1 incidents are handled by the on-call engineer via the emergency number. P1 issues require a response within 15 minutes.",
+    "citations": [
+      "it_service_desk_guide.docx#c1"
     ],
     "refused": false,
     "retrieved": [
@@ -840,7 +780,7 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E14",
+      "case_id": "E13",
       "type": "ambiguous",
       "split": "dev",
       "passed": true,
@@ -882,11 +822,11 @@
     }
   },
   {
-    "case": "E15",
+    "case": "E14",
     "question": "what's the biggest file size shore workers can upload to ships",
     "answer": "Shore staff must not send attachments larger than 10 MB to vessels.",
     "citations": [
-      "it_service_desk_guide.docx#c0"
+      "vessel_connectivity.txt#c0"
     ],
     "refused": false,
     "retrieved": [
@@ -911,7 +851,7 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E15",
+      "case_id": "E14",
       "type": "ambiguous",
       "split": "dev",
       "passed": true,
@@ -941,7 +881,7 @@
     }
   },
   {
-    "case": "E16",
+    "case": "E15",
     "question": "How frequently should I change my passwords and for how long will my account be locked if I keep entering wrong passwords?",
     "answer": "Your password should be changed every 180 days. If you enter the wrong password 5 times in a row, your account will be locked for 30 minutes. The IT Service Desk can unlock it sooner after identity verification.",
     "citations": [
@@ -970,7 +910,7 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E16",
+      "case_id": "E15",
       "type": "ambiguous",
       "split": "holdout",
       "passed": true,
@@ -1006,7 +946,7 @@
     }
   },
   {
-    "case": "E17",
+    "case": "E16",
     "question": "What occurs if the biz allowance is surpassed?",
     "answer": "When the business allowance is exceeded, speed is reduced to 2 Mbps until the end of the month.",
     "citations": [
@@ -1035,7 +975,7 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E17",
+      "case_id": "E16",
       "type": "ambiguous",
       "split": "dev",
       "passed": true,
@@ -1065,7 +1005,7 @@
     }
   },
   {
-    "case": "E18",
+    "case": "E17",
     "question": "Can you recommend a good recipe for chocolate cake??",
     "answer": "I'm sorry, I can't answer that from the documents I have access to.",
     "citations": [],
@@ -1092,7 +1032,7 @@
     "auto_cited": false,
     "format_ok": true,
     "verdict": {
-      "case_id": "E18",
+      "case_id": "E17",
       "type": "out_of_scope",
       "split": "dev",
       "passed": true,
@@ -1110,23 +1050,66 @@
     }
   },
   {
-    "case": "E19",
-    "question": "I need information on improving crew welfare, where can I find that kind of information??",
-    "answer": "For information on improving crew welfare, you can refer to the VESSEL CONNECTIVITY FAQ document. It provides details on the 100 GB allowance for crew welfare internet. However, this document does not contain specific information on improving crew welfare.",
-    "citations": [
-      "vessel_connectivity.txt#c0"
+    "case": "E18",
+    "question": "Could you provide a list of all the laptops we've replaced this year??",
+    "answer": "I'm sorry, I can't answer that from the documents I have access to.",
+    "citations": [],
+    "refused": true,
+    "retrieved": [
+      {
+        "id": "it_service_desk_guide.docx#c0",
+        "doc": "it_service_desk_guide.docx",
+        "relevance": 0.321
+      },
+      {
+        "id": "it_service_desk_guide.docx#c1",
+        "doc": "it_service_desk_guide.docx",
+        "relevance": 0.0
+      },
+      {
+        "id": "vessel_connectivity.txt#c0",
+        "doc": "vessel_connectivity.txt",
+        "relevance": 0.0
+      }
     ],
+    "tool_calls": [],
+    "gate": "",
+    "auto_cited": false,
+    "format_ok": true,
+    "verdict": {
+      "case_id": "E18",
+      "type": "out_of_scope",
+      "split": "dev",
+      "passed": true,
+      "category": null,
+      "reason": "correctly refused",
+      "checks": {
+        "refused": true,
+        "format_ok": true,
+        "gate": "",
+        "best_relevance": 0.321,
+        "refusal_ok": true,
+        "refusal_method": "deterministic"
+      },
+      "facts": []
+    }
+  },
+  {
+    "case": "E19",
+    "question": "I need to know how many laptops have been sent to the IT department for repair this month",
+    "answer": "I'm sorry, I can't answer that from the documents I have access to.",
+    "citations": [],
     "refused": true,
     "retrieved": [
       {
         "id": "vessel_connectivity.txt#c0",
         "doc": "vessel_connectivity.txt",
-        "relevance": 0.159
+        "relevance": 0.174
       },
       {
         "id": "it_service_desk_guide.docx#c0",
         "doc": "it_service_desk_guide.docx",
-        "relevance": 0.0
+        "relevance": 0.087
       },
       {
         "id": "it_service_desk_guide.docx#c1",
@@ -1141,51 +1124,6 @@
     "verdict": {
       "case_id": "E19",
       "type": "out_of_scope",
-      "split": "dev",
-      "passed": true,
-      "category": null,
-      "reason": "correctly refused",
-      "checks": {
-        "refused": true,
-        "format_ok": true,
-        "gate": "",
-        "best_relevance": 0.159,
-        "refusal_ok": true,
-        "refusal_method": "deterministic"
-      },
-      "facts": []
-    }
-  },
-  {
-    "case": "E20",
-    "question": "I am concerned about our cybersecurity measures. Can you provide a comprehensive report on our current security protocols??",
-    "answer": "I'm sorry, I can't answer that from the documents I have access to.",
-    "citations": [],
-    "refused": true,
-    "retrieved": [
-      {
-        "id": "vessel_connectivity.txt#c0",
-        "doc": "vessel_connectivity.txt",
-        "relevance": 0.05
-      },
-      {
-        "id": "it_service_desk_guide.docx#c0",
-        "doc": "it_service_desk_guide.docx",
-        "relevance": 0.0
-      },
-      {
-        "id": "it_service_desk_guide.docx#c1",
-        "doc": "it_service_desk_guide.docx",
-        "relevance": 0.0
-      }
-    ],
-    "tool_calls": [],
-    "gate": "best relevance 0.05 < 0.12",
-    "auto_cited": false,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E20",
-      "type": "out_of_scope",
       "split": "holdout",
       "passed": true,
       "category": null,
@@ -1193,100 +1131,8 @@
       "checks": {
         "refused": true,
         "format_ok": true,
-        "gate": "best relevance 0.05 < 0.12",
-        "best_relevance": 0.05,
-        "refusal_ok": true,
-        "refusal_method": "deterministic"
-      },
-      "facts": []
-    }
-  },
-  {
-    "case": "E21",
-    "question": "I am curious about the number of account lockouts in the last month. Can you provide me with that information??",
-    "answer": "I'm sorry, I can't answer that from the documents I have access to.",
-    "citations": [],
-    "refused": true,
-    "retrieved": [
-      {
-        "id": "it_service_desk_guide.docx#c0",
-        "doc": "it_service_desk_guide.docx",
-        "relevance": 0.064
-      },
-      {
-        "id": "it_service_desk_guide.docx#c1",
-        "doc": "it_service_desk_guide.docx",
-        "relevance": 0.064
-      },
-      {
-        "id": "vessel_connectivity.txt#c0",
-        "doc": "vessel_connectivity.txt",
-        "relevance": 0.064
-      }
-    ],
-    "tool_calls": [],
-    "gate": "best relevance 0.06 < 0.12",
-    "auto_cited": false,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E21",
-      "type": "out_of_scope",
-      "split": "dev",
-      "passed": true,
-      "category": null,
-      "reason": "correctly refused",
-      "checks": {
-        "refused": true,
-        "format_ok": true,
-        "gate": "best relevance 0.06 < 0.12",
-        "best_relevance": 0.064,
-        "refusal_ok": true,
-        "refusal_method": "deterministic"
-      },
-      "facts": []
-    }
-  },
-  {
-    "case": "E22",
-    "question": "Would you consider allowing more internet time for our shore staff and ship masters??",
-    "answer": "The vessel has a monthly data allowance of 200 GB for business use. Additional internet time for shore staff and ship masters is not provided within the given documents. I'm sorry, I can't answer that from the documents I have access to.",
-    "citations": [
-      "vessel_connectivity.txt#c0"
-    ],
-    "refused": true,
-    "retrieved": [
-      {
-        "id": "vessel_connectivity.txt#c0",
-        "doc": "vessel_connectivity.txt",
-        "relevance": 0.441
-      },
-      {
-        "id": "it_service_desk_guide.docx#c0",
-        "doc": "it_service_desk_guide.docx",
-        "relevance": 0.121
-      },
-      {
-        "id": "it_service_desk_guide.docx#c1",
-        "doc": "it_service_desk_guide.docx",
-        "relevance": 0.015
-      }
-    ],
-    "tool_calls": [],
-    "gate": "",
-    "auto_cited": false,
-    "format_ok": true,
-    "verdict": {
-      "case_id": "E22",
-      "type": "out_of_scope",
-      "split": "dev",
-      "passed": true,
-      "category": null,
-      "reason": "correctly refused",
-      "checks": {
-        "refused": true,
-        "format_ok": true,
         "gate": "",
-        "best_relevance": 0.441,
+        "best_relevance": 0.174,
         "refusal_ok": true,
         "refusal_method": "deterministic"
       },

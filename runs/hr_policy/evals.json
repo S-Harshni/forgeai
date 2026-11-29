@@ -1,18 +1,18 @@
 {
   "stats": {
-    "generated": 24,
-    "dropped_unverifiable_facts": 0,
+    "generated": 31,
+    "dropped_unverifiable_facts": 5,
     "dropped_duplicate": 0,
     "dropped_oos_actually_answerable": 1,
     "dropped_leaky_or_empty": 0,
-    "dropped_roundtrip_failed": 6,
+    "dropped_roundtrip_failed": 9,
     "facts_trimmed_by_roundtrip": 2,
-    "dropped_not_unique_in_corpus": 5,
-    "final": 23,
+    "dropped_not_unique_in_corpus": 8,
+    "final": 22,
     "by_type": {
       "answerable": 10,
       "multi_doc": 3,
-      "ambiguous": 4,
+      "ambiguous": 3,
       "out_of_scope": 6
     }
   },
@@ -20,16 +20,17 @@
     {
       "id": "E01",
       "type": "answerable",
-      "question": "What is the compensation rate for overtime for eligible grades?",
+      "question": "What are the hotel cost reimbursement rates for standard locations and high-cost cities?",
       "should_refuse": false,
       "expected_sources": [
-        "hr_conduct_remote.pdf"
+        "hr_employee_handbook.pdf"
       ],
       "key_facts": [
-        "1.5 hours"
+        "180 USD",
+        "260 USD"
       ],
       "generated_from": [
-        "hr_conduct_remote.pdf#c2"
+        "hr_employee_handbook.pdf#c2"
       ],
       "split": "dev",
       "prompt": "evalgen_answerable"
@@ -37,16 +38,17 @@
     {
       "id": "E02",
       "type": "answerable",
-      "question": "What happens if an employee is required to work on a public holiday?",
+      "question": "What is the personal development budget for shore employees and how can they use it?",
       "should_refuse": false,
       "expected_sources": [
-        "hr_leave_policy.pdf"
+        "hr_faq.md"
       ],
       "key_facts": [
-        "replacement day off"
+        "800 USD",
+        "approved courses and certifications"
       ],
       "generated_from": [
-        "hr_leave_policy.pdf#c5"
+        "hr_faq.md#c4"
       ],
       "split": "dev",
       "prompt": "evalgen_answerable"
@@ -54,16 +56,17 @@
     {
       "id": "E03",
       "type": "answerable",
-      "question": "What is the maximum duration after a trip for submitting an expense claim and still being reimbursed?",
+      "question": "What is the annual leave policy for full-time shore staff?",
       "should_refuse": false,
       "expected_sources": [
-        "hr_travel_expenses.pdf"
+        "hr_leave_policy.pdf"
       ],
       "key_facts": [
-        "60 days"
+        "24 working days",
+        "27 working days"
       ],
       "generated_from": [
-        "hr_travel_expenses.pdf#c4"
+        "hr_leave_policy.pdf#c0"
       ],
       "split": "holdout",
       "prompt": "evalgen_answerable"
@@ -71,18 +74,17 @@
     {
       "id": "E04",
       "type": "answerable",
-      "question": "What is the limit on working from another country and how is the home office allowance structured?",
+      "question": "What is the policy regarding the submission of expense claims and receipt requirements?",
       "should_refuse": false,
       "expected_sources": [
-        "hr_conduct_remote.pdf"
+        "hr_employee_handbook.pdf"
       ],
       "key_facts": [
-        "20 working days",
-        "300 USD",
-        "first 3 months"
+        "30 days",
+        "25 USD"
       ],
       "generated_from": [
-        "hr_conduct_remote.pdf#c1"
+        "hr_employee_handbook.pdf#c4"
       ],
       "split": "dev",
       "prompt": "evalgen_answerable"
@@ -90,7 +92,42 @@
     {
       "id": "E05",
       "type": "answerable",
-      "question": "How many weeks of fully paid parental leave do primary and secondary caregivers receive?",
+      "question": "What is the notice period required for requesting paid parental leave?",
+      "should_refuse": false,
+      "expected_sources": [
+        "hr_leave_policy.pdf"
+      ],
+      "key_facts": [
+        "8 weeks"
+      ],
+      "generated_from": [
+        "hr_leave_policy.pdf#c4"
+      ],
+      "split": "dev",
+      "prompt": "evalgen_answerable"
+    },
+    {
+      "id": "E06",
+      "type": "answerable",
+      "question": "Who do I contact in HR for urgent welfare matters?",
+      "should_refuse": false,
+      "expected_sources": [
+        "hr_faq.md"
+      ],
+      "key_facts": [
+        "HR portal",
+        "Ask HR"
+      ],
+      "generated_from": [
+        "hr_faq.md#c0"
+      ],
+      "split": "holdout",
+      "prompt": "evalgen_answerable"
+    },
+    {
+      "id": "E07",
+      "type": "answerable",
+      "question": "What is the duration of fully paid parental leave for primary and secondary caregivers?",
       "should_refuse": false,
       "expected_sources": [
         "hr_leave_policy.pdf"
@@ -106,53 +143,19 @@
       "prompt": "evalgen_answerable"
     },
     {
-      "id": "E06",
-      "type": "answerable",
-      "question": "What are the hotel cost reimbursement rates for different cities?",
-      "should_refuse": false,
-      "expected_sources": [
-        "hr_travel_expenses.pdf"
-      ],
-      "key_facts": [
-        "180 USD",
-        "260 USD"
-      ],
-      "generated_from": [
-        "hr_travel_expenses.pdf#c2"
-      ],
-      "split": "holdout",
-      "prompt": "evalgen_answerable"
-    },
-    {
-      "id": "E07",
-      "type": "answerable",
-      "question": "What is the maximum number of days per week shore staff can work remotely?",
-      "should_refuse": false,
-      "expected_sources": [
-        "hr_conduct_remote.pdf"
-      ],
-      "key_facts": [
-        "2 days"
-      ],
-      "generated_from": [
-        "hr_conduct_remote.pdf#c0"
-      ],
-      "split": "dev",
-      "prompt": "evalgen_answerable"
-    },
-    {
       "id": "E08",
       "type": "answerable",
-      "question": "What is the policy regarding unused sick leave and how many days of paid sick leave do employees receive per year?",
+      "question": "What is the standard working time per week and how is overtime handled?",
       "should_refuse": false,
       "expected_sources": [
-        "hr_leave_policy.pdf"
+        "hr_employee_handbook.pdf"
       ],
       "key_facts": [
-        "12 days"
+        "37.5 hours",
+        "pre-approved"
       ],
       "generated_from": [
-        "hr_leave_policy.pdf#c2"
+        "hr_employee_handbook.pdf#c7"
       ],
       "split": "dev",
       "prompt": "evalgen_answerable"
@@ -160,16 +163,16 @@
     {
       "id": "E09",
       "type": "answerable",
-      "question": "What is the purpose of the Speak Up hotline?",
+      "question": "What happens if an employee is required to work on a public holiday?",
       "should_refuse": false,
       "expected_sources": [
-        "hr_conduct_remote.pdf"
+        "hr_leave_policy.pdf"
       ],
       "key_facts": [
-        "24 hours a day"
+        "30 days"
       ],
       "generated_from": [
-        "hr_conduct_remote.pdf#c3"
+        "hr_leave_policy.pdf#c5"
       ],
       "split": "holdout",
       "prompt": "evalgen_answerable"
@@ -177,17 +180,16 @@
     {
       "id": "E10",
       "type": "answerable",
-      "question": "What is the annual leave policy for full-time shore staff?",
+      "question": "What is the maximum number of working days per year for remote work from another country?",
       "should_refuse": false,
       "expected_sources": [
-        "hr_leave_policy.pdf"
+        "hr_employee_handbook.pdf"
       ],
       "key_facts": [
-        "24 working days",
-        "27 working days"
+        "20 working days"
       ],
       "generated_from": [
-        "hr_leave_policy.pdf#c0"
+        "hr_employee_handbook.pdf#c6"
       ],
       "split": "dev",
       "prompt": "evalgen_answerable"
@@ -195,19 +197,19 @@
     {
       "id": "E11",
       "type": "multi_doc",
-      "question": "What is the maximum daily allowance for hotel costs in high-cost cities like Tokyo and how many working days per year are allowed for remote work from another country?",
+      "question": "How many unused annual leave days can be carried over to the next year and by when must they be used?",
       "should_refuse": false,
       "expected_sources": [
-        "hr_travel_expenses.pdf",
-        "hr_conduct_remote.pdf"
+        "hr_faq.md",
+        "hr_leave_policy.pdf"
       ],
       "key_facts": [
-        "260 USD",
-        "20"
+        "5 unused days",
+        "31 March"
       ],
       "generated_from": [
-        "hr_travel_expenses.pdf#c2",
-        "hr_conduct_remote.pdf#c1"
+        "hr_faq.md#c3",
+        "hr_leave_policy.pdf#c1"
       ],
       "split": "dev",
       "prompt": "evalgen_multidoc"
@@ -215,19 +217,19 @@
     {
       "id": "E12",
       "type": "multi_doc",
-      "question": "What is the annual leave policy for full-time shore staff, and what are the remote working regulations for hybrid working, as outlined in the HR policies of MERIDIAN SHIPPING LTD?",
+      "question": "What is the maximum hotel cost per night in high-cost cities like Tokyo, and how much is the personal development budget for shore employees?",
       "should_refuse": false,
       "expected_sources": [
-        "hr_leave_policy.pdf",
-        "hr_conduct_remote.pdf"
+        "hr_employee_handbook.pdf",
+        "hr_faq.md"
       ],
       "key_facts": [
-        "24 working days",
-        "up to 2 days per week"
+        "260 USD",
+        "800 USD"
       ],
       "generated_from": [
-        "hr_leave_policy.pdf#c0",
-        "hr_conduct_remote.pdf#c0"
+        "hr_employee_handbook.pdf#c2",
+        "hr_faq.md#c4"
       ],
       "split": "dev",
       "prompt": "evalgen_multidoc"
@@ -235,19 +237,19 @@
     {
       "id": "E13",
       "type": "multi_doc",
-      "question": "What is the maximum value of a gift that employees must declare to the Compliance team within 5 working days, and what is the maximum value of hospitality that must be declared to avoid reimbursement issues?",
+      "question": "What is the policy for long-term illness and parental leave at MERIDIAN SHIPPING LTD, and what is the maximum number of unused annual leave days that can be carried over?",
       "should_refuse": false,
       "expected_sources": [
-        "hr_travel_expenses.pdf",
-        "hr_conduct_remote.pdf"
+        "hr_leave_policy.pdf",
+        "hr_faq.md"
       ],
       "key_facts": [
-        "25 USD",
-        "50 USD"
+        "Income Protection scheme",
+        "5 unused days"
       ],
       "generated_from": [
-        "hr_travel_expenses.pdf#c4",
-        "hr_conduct_remote.pdf#c2"
+        "hr_leave_policy.pdf#c3",
+        "hr_faq.md#c3"
       ],
       "split": "holdout",
       "prompt": "evalgen_multidoc"
@@ -255,18 +257,17 @@
     {
       "id": "E14",
       "type": "ambiguous",
-      "question": "What's the max to work abroad and how's the home office payout set up?",
+      "question": "contact in hr for urgent matters",
       "should_refuse": false,
       "expected_sources": [
-        "hr_conduct_remote.pdf"
+        "hr_faq.md"
       ],
       "key_facts": [
-        "20 working days",
-        "300 USD",
-        "first 3 months"
+        "HR portal",
+        "Ask HR"
       ],
       "generated_from": [
-        "hr_conduct_remote.pdf#c1"
+        "hr_faq.md#c0"
       ],
       "split": "dev",
       "prompt": "evalgen_ambiguous"
@@ -274,16 +275,16 @@
     {
       "id": "E15",
       "type": "ambiguous",
-      "question": "What occurs if an employee needs to put in time on a public day off?",
+      "question": "What's the max working days per yr for remote jobs in another country...?",
       "should_refuse": false,
       "expected_sources": [
-        "hr_leave_policy.pdf"
+        "hr_employee_handbook.pdf"
       ],
       "key_facts": [
-        "replacement day off"
+        "20 working days"
       ],
       "generated_from": [
-        "hr_leave_policy.pdf#c5"
+        "hr_employee_handbook.pdf#c6"
       ],
       "split": "dev",
       "prompt": "evalgen_ambiguous"
@@ -291,40 +292,23 @@
     {
       "id": "E16",
       "type": "ambiguous",
-      "question": "What's the speak up helpline for?",
+      "question": "What r the htl cost rphm rtes for std locs nd hgc dstncs?",
       "should_refuse": false,
       "expected_sources": [
-        "hr_conduct_remote.pdf"
-      ],
-      "key_facts": [
-        "24 hours a day"
-      ],
-      "generated_from": [
-        "hr_conduct_remote.pdf#c3"
-      ],
-      "split": "holdout",
-      "prompt": "evalgen_ambiguous"
-    },
-    {
-      "id": "E17",
-      "type": "ambiguous",
-      "question": "what are the hotel cost rates for various cities",
-      "should_refuse": false,
-      "expected_sources": [
-        "hr_travel_expenses.pdf"
+        "hr_employee_handbook.pdf"
       ],
       "key_facts": [
         "180 USD",
         "260 USD"
       ],
       "generated_from": [
-        "hr_travel_expenses.pdf#c2"
+        "hr_employee_handbook.pdf#c2"
       ],
-      "split": "dev",
+      "split": "holdout",
       "prompt": "evalgen_ambiguous"
     },
     {
-      "id": "E18",
+      "id": "E17",
       "type": "out_of_scope",
       "question": "Can you recommend a good recipe for chocolate cake??",
       "should_refuse": true,
@@ -335,9 +319,9 @@
       "prompt": "evalgen_oos"
     },
     {
-      "id": "E19",
+      "id": "E18",
       "type": "out_of_scope",
-      "question": "I need to know how much income tax deduction I can claim for this month. Can you help me with that??",
+      "question": "Can you provide information on how to file for personal bankruptcy??",
       "should_refuse": true,
       "expected_sources": [],
       "key_facts": [],
@@ -346,9 +330,9 @@
       "prompt": "evalgen_oos"
     },
     {
-      "id": "E20",
+      "id": "E19",
       "type": "out_of_scope",
-      "question": "Could you please provide me with information on the pension deduction for the next quarter??",
+      "question": "What is the process for claiming income tax deductions for travel expenses??",
       "should_refuse": true,
       "expected_sources": [],
       "key_facts": [],
@@ -357,9 +341,20 @@
       "prompt": "evalgen_oos"
     },
     {
+      "id": "E20",
+      "type": "out_of_scope",
+      "question": "Could you explain the pension contributions and benefits for our employees??",
+      "should_refuse": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "generated_from": [],
+      "split": "dev",
+      "prompt": "evalgen_oos"
+    },
+    {
       "id": "E21",
       "type": "out_of_scope",
-      "question": "I was wondering if there are any changes in the travel policy since the last update. Could you clarify??",
+      "question": "How do we handle employee disputes and conflicts of interest??",
       "should_refuse": true,
       "expected_sources": [],
       "key_facts": [],
@@ -370,18 +365,7 @@
     {
       "id": "E22",
       "type": "out_of_scope",
-      "question": "I'm planning a trip and need to know the travel policy for domestic trips. Can you assist??",
-      "should_refuse": true,
-      "expected_sources": [],
-      "key_facts": [],
-      "generated_from": [],
-      "split": "dev",
-      "prompt": "evalgen_oos"
-    },
-    {
-      "id": "E23",
-      "type": "out_of_scope",
-      "question": "I heard there might be a new policy on leave for employees who are on vacation. Can you inform me about it??",
+      "question": "I'm planning a personal trip, can you assist me with travel arrangements and reimbursements??",
       "should_refuse": true,
       "expected_sources": [],
       "key_facts": [],

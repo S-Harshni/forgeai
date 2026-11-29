@@ -1,0 +1,13 @@
+{
+  "name": "hr_policy",
+  "build_id": "FG-261130-A0A7",
+  "created_at": 1795981589.3709178,
+  "finished_at": 1795982094.0445728,
+  "docs_dir": "demos/hr_policy/docs",
+  "max_iters": 3,
+  "provider": "ollama",
+  "generator": "qwen2.5:3b",
+  "judge": "llama3.2:3b",
+  "mode": "auto",
+  "status": "done"
+}

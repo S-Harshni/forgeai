@@ -39,26 +39,32 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 **Review day:** run `sh review.sh "<brief text or brief.txt>" <docs_folder>`. It checks Ollama and the models, runs the deterministic tests, then the factory, and prints the report summary.
 
-## Web app
+## Agent Engineering Workbench (web app)
 
 ```bash
-.venv/bin/pip install fastapi uvicorn python-multipart
 .venv/bin/python server.py        # open http://localhost:8765
 ```
 
-| Page | What it shows |
+The `web/` folder holds the built frontend, which is committed, so no Node is needed to run it. To change the UI:
+
+```bash
+cd frontend && npm install && npx vite build   # writes ../web/
+```
+
+| Page | What it does |
 |---|---|
-| **Build an agent** | Write a brief, drop in documents, and watch the 7 stages run live with the factory log streaming beside them. |
-| **Overview** | Final and held-out scores, judge agreement, and cost; the pipeline with what each stage concluded; which requested topics the documents can and cannot support; every tool decision and its evidence; what still fails. |
-| **Exam** | Every generated test case, filterable by result, type and dev/held-out split. Click a case to see the agent's answer, the judge's verdict on each expected fact, and what retrieval surfaced. |
-| **Repairs** | Score per iteration (dev, held-out, overall); each patch with why it was tried, what it fixed or broke, and whether it was kept or reverted; a diff of the final prompt against the first draft. |
-| **Agent** | The shipped system prompt, retrieval settings, output contract, tools and version history. Download `agent.json`. |
-| **Try it** | Chat with the produced agent. Answers show clickable citations (with the cited text), the tool-call trace, and abstentions. |
-| **Report** | The full `report.md`. |
+| **Factory Overview** | KPIs: total builds, ready, needs review, failed, average score, average iterations. The review rules are shown, not hidden. A build table, and an activity feed built from the pipeline's own stage timestamps. |
+| **New Agent Build** | Brief and document upload (with per-file parse status), then requirements extraction with up to 5 clarifying questions that *you* answer. Unanswered questions stay **open** and are never invented. Then a groundability table with evidence quotes and warnings for unsupported topics. You edit the topics, re-check, and build. Bundled demo inputs load as real files. |
+| **Build History** | Search, filters and sorting. Each build opens an inspection view: live 11-stage progress (read from `progress.json`), errors with retry, requirements, document inventory with previews, agent definition, generated evaluation set with provenance, evaluation results, optimization log, final report, and a filterable build log. A zip export holds all the artifacts. |
+| **Evaluation Lab** | Case counts by category, passed and failed, and grounding, correctness and refusal scores, with each formula shown in a tooltip. Test-case table: ID, category, question, expected behavior, actual result, score, status. Each case opens a panel with the expected facts and source, the actual response, the retrieved chunks with text, the three judgments, the failure class and the judge's rationale. **Re-run evaluation** measures an edited agent against the same exam. |
+| **Agent Configurations** | System prompt (editable; saving creates a new version flagged "not yet evaluated"), requirements, retrieval (the actual parameters and the method in use), tools with attach and reject reasons, the output contract and schema, and evaluation settings and judge defences. Exports `agent.json`. |
+| **Optimization Trace** | Per iteration: the score before, the failed cases, the diagnosis by category, the exact targeted change as a diff, the score after, improvement or regression, and kept or reverted. |
+| **Agent Playground** | Agent details, attached tools, document sources and the config summary, beside a chat that runs the generated definition: same retrieval, same tools, citations you can expand, and honest "not in the documents" declines. |
+| **Tool Registry** | The four tools: category, arguments, status, which builds attached each one, and the evidence rules that gate selection. |
 
-The frontend is plain HTML, CSS and native ES modules in `web/` (`web/js/core.js`, a shared conversation component, an SVG chart and one module per page), with no build step. The API is in `server.py`.
+**Stack:** React with Vite and Tailwind. The components are shadcn-style on Radix primitives (tabs, select, dialog, tooltip). The command palette uses cmdk (⌘K: pages, builds and every exam question). Toasts use Sonner, the mobile navigation and panels use Vaul, and the KPIs use NumberFlow. The decorative-effect libraries (Magic UI, Aceternity) were deliberately not used: the product shows real process state, not animation.
 
-To refresh the hosted demo after new runs, run `.venv/bin/python export_static.py` and commit `docs/`. GitHub Pages serves `main:/docs`.
+To refresh the static copy after new builds, run `.venv/bin/python export_static.py` and commit `docs/`; GitHub Pages serves `main:/docs`. The static copy shows every read-only view. Anything that needs a model points to the live app.
 
 Leave out `--auto` to get the interactive mode. You then answer up to 5 clarifying questions (press Enter to let ForgeAI decide), and you approve or edit `requirements.json` before generation continues (the human checkpoint).
 
@@ -186,7 +192,8 @@ The 7B model gained one case for 2–2.7× the latency, so the default stays 3B:
 ## Repository layout
 ```
 forge.py            factory CLI          chat.py         generic chat runner (CLI)
-server.py           web API + app        web/            frontend: index.html, styles.css, js/ modules (no build step)
+server.py           workbench API        frontend/       React workbench source  web/  built frontend (committed)
+forgeai/progress.py 11-stage progress written to progress.json
 forgeai/llm.py      Ollama client, JSON validation/retry, budget
 forgeai/ingest.py   pdf/txt/md/csv/docx/json loading + chunking
 forgeai/retrieval.py BM25 + optional embeddings, absolute relevance score
