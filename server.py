@@ -234,6 +234,15 @@ def health():
             "available": sorted(models) if llm.PROVIDER == "openai" else []}
 
 
+@app.middleware("http")
+async def revalidate(request, call_next):
+    """Browsers must revalidate the app shell and assets (ETag), so a deploy is visible immediately."""
+    resp = await call_next(request)
+    if not request.url.path.startswith("/api/"):
+        resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+
 app.mount("/assets", StaticFiles(directory=WEB), name="assets")
 
 
